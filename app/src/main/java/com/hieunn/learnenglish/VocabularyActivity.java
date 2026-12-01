@@ -18,6 +18,7 @@ import com.yuyakaido.android.cardstackview.CardStackView;
 import com.yuyakaido.android.cardstackview.Direction;
 import com.yuyakaido.android.cardstackview.SwipeAnimationSetting;
 
+import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -113,6 +114,26 @@ public class VocabularyActivity extends AppCompatActivity {
 
         VocabCardAdapter adapter = new VocabCardAdapter(items);
         cardStackView.setAdapter(adapter);
+
+        android.view.View btnAiHelper = findViewById(R.id.btnAiHelper);
+        if (btnAiHelper != null) {
+            btnAiHelper.setOnClickListener(v -> {
+                int pos = layoutManager.getTopPosition();
+                if (pos >= 0 && pos < items.size()) {
+                    VocabItem current = items.get(pos);
+                    GeminiStudyAssistant.explainVocab(
+                            this,
+                            current.getEnglishWord(),
+                            current.getVietnameseMeaning(),
+                            current.getPhonetic(),
+                            current.getWordType(),
+                            current.isJapanese()
+                    );
+                } else {
+                    Toast.makeText(this, "Đã hết thẻ từ vựng!", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
 
         ImageButton btnSkip = findViewById(R.id.btnSkip);
         btnSkip.setOnClickListener(v -> {

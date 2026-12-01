@@ -25,6 +25,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -157,6 +159,28 @@ public class KanjiDetailActivity extends AppCompatActivity {
         btnSpeakCard = findViewById(R.id.btnSpeakCard);
         btnPrevCard = findViewById(R.id.btnPrevCard);
         btnNextCard = findViewById(R.id.btnNextCard);
+
+        View btnAiKanji = findViewById(R.id.btnAiKanji);
+        if (btnAiKanji != null) {
+            btnAiKanji.setOnClickListener(v -> {
+                if (lesson == null || lesson.getKanjis() == null || lesson.getKanjis().isEmpty()) {
+                    Toast.makeText(this, "Bài này không có thẻ Kanji để giải thích.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                int idx = Math.max(0, Math.min(currentCardIndex, lesson.getKanjis().size() - 1));
+                KanjiItem k = lesson.getKanjis().get(idx);
+                String examplesStr = (k.getExamples() != null && !k.getExamples().isEmpty())
+                        ? String.join(", ", k.getExamples()) : "";
+                GeminiStudyAssistant.explainKanji(
+                        this,
+                        k.getKanji(),
+                        k.getHanViet(),
+                        k.getOnyomi(),
+                        k.getKunyomi(),
+                        examplesStr
+                );
+            });
+        }
     }
 
     private void setupHeader() {

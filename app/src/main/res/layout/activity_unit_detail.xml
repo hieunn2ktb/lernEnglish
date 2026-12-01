@@ -27,7 +27,24 @@
             android:src="@drawable/ic_arrow_back"
             app:tint="#1F2937" />
 
+        <TextView
+            android:id="@+id/btnAiExplainCard"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/btnStarUnit"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_ai_banner_speaking"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="✨ Hỏi AI"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
         <ImageButton
+            android:id="@+id/btnStarUnit"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_alignParentEnd="true"
@@ -220,6 +237,53 @@
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
+
+                <!-- Trợ lý AI Gemini cho bộ từ vựng này -->
+                <TextView
+                    android:id="@+id/btnOptionAiStory"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_card_rounded_quizlet"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:text="✨ AI Tạo truyện ngắn ôn từ vựng"
+                    android:textColor="#4F46E5"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnOptionAiSpeak"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_ai_banner_speaking"
+                        android:gravity="center"
+                        android:text="🎙️ Luyện nói bộ từ"
+                        android:textColor="@android:color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnOptionAiWrite"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_ai_banner_writing"
+                        android:gravity="center"
+                        android:text="✍️ Luyện viết bộ từ"
+                        android:textColor="@android:color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- List Header -->

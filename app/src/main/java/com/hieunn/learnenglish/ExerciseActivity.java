@@ -22,6 +22,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.GrammarQuizEntity;
 
@@ -128,6 +129,27 @@ public class ExerciseActivity extends AppCompatActivity {
         // Nút quay lại và Cài đặt
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnSettings).setOnClickListener(v -> showSettingsDialog());
+
+        // Nút Gia sư AI giải thích ngữ pháp câu hiện tại
+        View btnAiHelper = findViewById(R.id.btnAiHelper);
+        if (btnAiHelper != null) {
+            btnAiHelper.setOnClickListener(v -> {
+                if (currentQuestion == null) return;
+                String[] opts = new String[]{
+                        currentQuestion.optionA,
+                        currentQuestion.optionB,
+                        currentQuestion.optionC,
+                        currentQuestion.optionD
+                };
+                GeminiStudyAssistant.explainEnglishGrammarQuiz(
+                        this,
+                        currentQuestion.question,
+                        opts,
+                        currentQuestion.correctAnswer,
+                        answered
+                );
+            });
+        }
 
         // Phát âm
         if (btnAudio != null) {

@@ -18,6 +18,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
+
 import java.util.Locale;
 
 public class JapaneseGrammarPointStudyActivity extends AppCompatActivity {
@@ -97,6 +99,21 @@ public class JapaneseGrammarPointStudyActivity extends AppCompatActivity {
             intent.putExtra("isComprehensive", false);
             startActivity(intent);
         });
+
+        View btnAiGrammarTutor = findViewById(R.id.btnAiGrammarTutor);
+        if (btnAiGrammarTutor != null) {
+            btnAiGrammarTutor.setOnClickListener(v -> {
+                if (currentPoint == null || currentLesson == null) return;
+                GeminiStudyAssistant.explainJapaneseGrammarPoint(
+                        this,
+                        "Bài " + lessonNumber + " – " + currentLesson.getTitle(),
+                        currentPoint.getTitle(),
+                        currentPoint.getMeaning(),
+                        currentPoint.getStructure(),
+                        currentPoint.getExplanation()
+                );
+            });
+        }
     }
 
     private void initTTS() {

@@ -3,6 +3,19 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="true"
@@ -43,6 +56,8 @@
         <activity android:name=".JapaneseGrammarPointStudyActivity" android:exported="false" />
         <activity android:name=".JapaneseGrammarPracticeActivity" android:exported="false" />
         <activity android:name=".JapaneseChoukaiActivity" android:exported="false" />
+        <activity android:name=".AiSpeakingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AiWritingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
 
     </application>
 

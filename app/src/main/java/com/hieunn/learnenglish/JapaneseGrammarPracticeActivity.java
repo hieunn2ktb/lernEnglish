@@ -20,6 +20,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.widget.NestedScrollView;
 
+import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -118,6 +120,26 @@ public class JapaneseGrammarPracticeActivity extends AppCompatActivity {
         tvFeedbackExplanation = findViewById(R.id.tvFeedbackExplanation);
 
         llCompletionView = findViewById(R.id.llCompletionView);
+
+        View btnAiExplainQuiz = findViewById(R.id.btnAiExplainQuiz);
+        if (btnAiExplainQuiz != null) {
+            btnAiExplainQuiz.setOnClickListener(v -> {
+                if (quizList == null || currentQuizIndex < 0 || currentQuizIndex >= quizList.size()) return;
+                GrammarQuiz q = quizList.get(currentQuizIndex);
+                List<String> opts = q.getOptions();
+                String correct = (q.getCorrectIndex() >= 0 && q.getCorrectIndex() < opts.size())
+                        ? opts.get(q.getCorrectIndex()) : "";
+                GeminiStudyAssistant.explainJapaneseGrammarQuiz(
+                        this,
+                        q.getQuestion(),
+                        q.getMeaning(),
+                        opts,
+                        correct,
+                        q.getExplanation(),
+                        hasAnsweredCurrentQuestion
+                );
+            });
+        }
         tvCompletionTitle = findViewById(R.id.tvCompletionTitle);
         tvCompletionSubtitle = findViewById(R.id.tvCompletionSubtitle);
         tvCompletionScore = findViewById(R.id.tvCompletionScore);

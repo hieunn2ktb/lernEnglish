@@ -18,6 +18,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.hieunn.learnenglish.ai.GeminiConfig;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.DatabaseSeeder;
 import com.hieunn.learnenglish.db.LessonEntity;
@@ -83,6 +84,30 @@ public class MainActivity extends AppCompatActivity {
             btnLearnAll.setOnClickListener(v -> {
                 showSelectLessonsDialog();
             });
+        }
+
+        // Luyện Nói & Luyện Viết với AI Gemini
+        View btnAiSpeaking = findViewById(R.id.btnAiSpeaking);
+        if (btnAiSpeaking != null) {
+            btnAiSpeaking.setOnClickListener(v -> {
+                Intent intent = new Intent(this, AiSpeakingActivity.class);
+                intent.putExtra(AiSpeakingActivity.EXTRA_LANGUAGE, isJapaneseTab ? "ja" : "en");
+                startActivity(intent);
+            });
+        }
+
+        View btnAiWriting = findViewById(R.id.btnAiWriting);
+        if (btnAiWriting != null) {
+            btnAiWriting.setOnClickListener(v -> {
+                Intent intent = new Intent(this, AiWritingActivity.class);
+                intent.putExtra(AiWritingActivity.EXTRA_LANGUAGE, isJapaneseTab ? "ja" : "en");
+                startActivity(intent);
+            });
+        }
+
+        View btnAiSettings = findViewById(R.id.btnAiSettings);
+        if (btnAiSettings != null) {
+            btnAiSettings.setOnClickListener(v -> GeminiConfig.showSettingsDialog(this, null));
         }
 
         updateTabUI();

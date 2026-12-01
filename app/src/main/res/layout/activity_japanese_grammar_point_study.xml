@@ -291,17 +291,33 @@
         android:layout_height="wrap_content"
         android:background="@android:color/white"
         android:elevation="8dp"
-        android:padding="16dp">
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <Button
+            android:id="@+id/btnAiGrammarTutor"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_ai_banner_speaking"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="✨ Hỏi AI"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/btnPracticeNow"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
             android:background="@drawable/bg_button_blue"
             android:text="Luyện tập ngay (3 câu) →"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
     </LinearLayout>

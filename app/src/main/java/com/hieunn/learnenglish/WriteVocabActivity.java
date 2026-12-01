@@ -17,6 +17,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -86,6 +87,21 @@ public class WriteVocabActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         btnSubmit.setOnClickListener(v -> onSubmitClicked());
+
+        View btnAiHelper = findViewById(R.id.btnAiHelper);
+        if (btnAiHelper != null) {
+            btnAiHelper.setOnClickListener(v -> {
+                if (currentWord == null) return;
+                GeminiStudyAssistant.explainVocab(
+                        this,
+                        currentWord.getEnglishWord(),
+                        currentWord.getVietnameseMeaning(),
+                        currentWord.getPhonetic(),
+                        currentWord.getWordType(),
+                        currentWord.isJapanese()
+                );
+            });
+        }
 
         loadData();
     }

@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -33,6 +34,9 @@ public class UnitDetailActivity extends AppCompatActivity {
     private TextView tvUnitTitle;
     private TextToSpeech tts;
     private int lessonId = -1;
+    private final List<VocabItem> loadedItems = new ArrayList<>();
+    private String loadedUnitTitle = "";
+    private boolean isJapaneseUnit = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,6 +106,47 @@ public class UnitDetailActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        // AI Gemini hỗ trợ học từ vựng
+        android.view.View btnAiExplainCard = findViewById(R.id.btnAiExplainCard);
+        if (btnAiExplainCard != null) {
+            btnAiExplainCard.setOnClickListener(v -> {
+                if (loadedItems.isEmpty()) return;
+                int pos = Math.max(0, Math.min(viewPagerCards.getCurrentItem(), loadedItems.size() - 1));
+                VocabItem item = loadedItems.get(pos);
+                GeminiStudyAssistant.explainVocab(
+                        this,
+                        item.getEnglishWord(),
+                        item.getVietnameseMeaning(),
+                        item.getPhonetic(),
+                        item.getWordType(),
+                        item.isJapanese()
+                );
+            });
+        }
+
+        android.view.View btnOptionAiStory = findViewById(R.id.btnOptionAiStory);
+        if (btnOptionAiStory != null) {
+            btnOptionAiStory.setOnClickListener(v -> {
+                if (loadedItems.isEmpty()) return;
+                GeminiStudyAssistant.createVocabStory(
+                        this,
+                        loadedUnitTitle,
+                        buildVocabSummary(14),
+                        isJapaneseUnit
+                );
+            });
+        }
+
+        android.view.View btnOptionAiSpeak = findViewById(R.id.btnOptionAiSpeak);
+        if (btnOptionAiSpeak != null) {
+            btnOptionAiSpeak.setOnClickListener(v -> openAiActivityWithUnit(AiSpeakingActivity.class));
+        }
+
+        android.view.View btnOptionAiWrite = findViewById(R.id.btnOptionAiWrite);
+        if (btnOptionAiWrite != null) {
+            btnOptionAiWrite.setOnClickListener(v -> openAiActivityWithUnit(AiWritingActivity.class));
+        }
+
         TextView btnOptionGrammar = findViewById(R.id.btnOptionGrammar);
         TextView btnOptionKaiteOboeru = findViewById(R.id.btnOptionKaiteOboeru);
         TextView btnOptionChoukai = findViewById(R.id.btnOptionChoukai);
@@ -163,14 +208,23 @@ public class UnitDetailActivity extends AppCompatActivity {
         if (lessonId > 0) {
             AppDatabase db = AppDatabase.getInstance(this);
             com.hieunn.learnenglish.db.LessonEntity lesson = db.lessonDao().getLessonById(lessonId);
-            if (lesson != null && tvUnitTitle != null) {
-                tvUnitTitle.setText(lesson.title);
+            if (lesson != null) {
+                loadedUnitTitle = lesson.title != null ? lesson.title : "";
+                isJapaneseUnit = MainActivity.isJapaneseLesson(lesson);
+                if (tvUnitTitle != null) {
+                    tvUnitTitle.setText(lesson.title);
+                }
             }
 
             List<VocabEntity> dbItems = db.vocabDao().getVocabByLessonId(lessonId);
             List<VocabItem> items = new ArrayList<>();
             for (VocabEntity e : dbItems) {
                 items.add(new VocabItem(e.english, e.vietnamese, e.phonetic, e.wordType));
+            }
+            loadedItems.clear();
+            loadedItems.addAll(items);
+            if (!isJapaneseUnit && !items.isEmpty()) {
+                isJapaneseUnit = items.get(0).isJapanese();
             }
 
             if (items.isEmpty()) {
@@ -246,6 +300,46 @@ public class UnitDetailActivity extends AppCompatActivity {
                 btnOptionLearn.setText("Học");
             }
         }
+    }
+
+    private String buildVocabSummary(int maxWords) {
+        StringBuilder sb = new StringBuilder();
+        int limit = Math.min(loadedItems.size(), maxWords);
+        for (int i = 0; i < limit; i++) {
+            VocabItem item = loadedItems.get(i);
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(item.getEnglishWord());
+            if (item.getVietnameseMeaning() != null && !item.getVietnameseMeaning().isEmpty()) {
+                sb.append(" (").append(item.getVietnameseMeaning()).append(")");
+            }
+        }
+        return sb.toString();
+    }
+
+    private void openAiActivityWithUnit(Class<?> target) {
+        Intent intent = new Intent(this, target);
+        intent.putExtra(AiSpeakingActivity.EXTRA_LANGUAGE, isJapaneseUnit ? "ja" : "en");
+        if (!loadedUnitTitle.isEmpty()) {
+            intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_TOPIC, loadedUnitTitle);
+        }
+        String wordsOnly = buildVocabWordsOnly(12);
+        if (!wordsOnly.isEmpty()) {
+            intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_VOCAB, wordsOnly);
+        }
+        startActivity(intent);
+    }
+
+    private String buildVocabWordsOnly(int maxWords) {
+        StringBuilder sb = new StringBuilder();
+        int limit = Math.min(loadedItems.size(), maxWords);
+        for (int i = 0; i < limit; i++) {
+            String w = loadedItems.get(i).getEnglishWord();
+            if (w != null && !w.trim().isEmpty()) {
+                if (sb.length() > 0) sb.append(", ");
+                sb.append(w.trim());
+            }
+        }
+        return sb.toString();
     }
 
     @Override

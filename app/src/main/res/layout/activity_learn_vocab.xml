@@ -35,6 +35,22 @@
             android:textSize="14sp"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/btnAiHelper"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/btnSettings"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_ai_banner_speaking"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="✨ Hỏi AI"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
         <ImageButton
             android:id="@+id/btnSettings"
             android:layout_width="40dp"

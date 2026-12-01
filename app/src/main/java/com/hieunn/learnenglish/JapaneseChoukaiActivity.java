@@ -17,6 +17,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -82,6 +84,22 @@ public class JapaneseChoukaiActivity extends AppCompatActivity implements Chouka
 
         ImageButton btnAudioSettings = findViewById(R.id.btnAudioSettings);
         btnAudioSettings.setOnClickListener(v -> showAudioSettingsDialog());
+
+        View btnAiChoukai = findViewById(R.id.btnAiChoukai);
+        if (btnAiChoukai != null) {
+            btnAiChoukai.setOnClickListener(v -> {
+                if (currentTask == null) return;
+                String lessonTitle = currentLesson != null ? ("Bài " + lessonNumber) : "Choukai";
+                String taskTitle = currentTask.getTitle() != null ? currentTask.getTitle() : ("Task " + currentTask.getTaskNumber());
+                GeminiStudyAssistant.analyzeListeningTask(
+                        this,
+                        lessonTitle,
+                        taskTitle,
+                        currentTask.getScript(),
+                        currentTask.getScriptVi()
+                );
+            });
+        }
 
         tvLessonTitle = findViewById(R.id.tvLessonTitle);
         tvLessonSubtitle = findViewById(R.id.tvLessonSubtitle);

@@ -21,6 +21,9 @@ import androidx.core.view.WindowInsetsCompat;
 import com.bumptech.glide.Glide;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.LessonEntity;
+import com.hieunn.learnenglish.db.VocabEntity;
+
+import java.util.List;
 
 public class DayActivity extends AppCompatActivity {
 
@@ -114,6 +117,16 @@ public class DayActivity extends AppCompatActivity {
         tvBadgeSummary = findViewById(R.id.tvBadgeSummary);
         tvSummaryDesc = findViewById(R.id.tvSummaryDesc);
         itemSummary = findViewById(R.id.itemSummary);
+
+        // Luyện nói & viết theo bài học với AI Gemini
+        View btnLessonAiSpeak = findViewById(R.id.btnLessonAiSpeak);
+        if (btnLessonAiSpeak != null) {
+            btnLessonAiSpeak.setOnClickListener(v -> openAiPractice(AiSpeakingActivity.class));
+        }
+        View btnLessonAiWrite = findViewById(R.id.btnLessonAiWrite);
+        if (btnLessonAiWrite != null) {
+            btnLessonAiWrite.setOnClickListener(v -> openAiPractice(AiWritingActivity.class));
+        }
 
         // Thêm từ vựng
         View itemAddVocab = findViewById(R.id.itemAddVocab);
@@ -469,6 +482,35 @@ public class DayActivity extends AppCompatActivity {
     private void openExercise() {
         Intent intent = new Intent(this, ExerciseActivity.class);
         intent.putExtra("lessonId", lessonId);
+        startActivity(intent);
+    }
+
+    private void openAiPractice(Class<?> targetActivity) {
+        AppDatabase db = AppDatabase.getInstance(this);
+        LessonEntity lesson = db.lessonDao().getLessonById(lessonId);
+        List<VocabEntity> vocabs = db.vocabDao().getVocabByLessonId(lessonId);
+
+        StringBuilder vocabWords = new StringBuilder();
+        if (vocabs != null) {
+            int max = Math.min(vocabs.size(), 12);
+            for (int i = 0; i < max; i++) {
+                String w = vocabs.get(i).english;
+                if (w != null && !w.trim().isEmpty()) {
+                    if (vocabWords.length() > 0) vocabWords.append(", ");
+                    vocabWords.append(w.trim());
+                }
+            }
+        }
+
+        Intent intent = new Intent(this, targetActivity);
+        boolean isJa = MainActivity.isJapaneseLesson(lesson);
+        intent.putExtra(AiSpeakingActivity.EXTRA_LANGUAGE, isJa ? "ja" : "en");
+        if (lesson != null && lesson.title != null) {
+            intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_TOPIC, lesson.title);
+        }
+        if (vocabWords.length() > 0) {
+            intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_VOCAB, vocabWords.toString());
+        }
         startActivity(intent);
     }
 }
