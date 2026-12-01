@@ -159,9 +159,11 @@ public class JapaneseGrammarPracticeActivity extends AppCompatActivity {
 
         btnSpeakQuestion.setOnClickListener(v -> {
             if (tts != null && currentQuizIndex < quizList.size()) {
-                String q = quizList.get(currentQuizIndex).getQuestion();
-                q = q.replace("（　）", "...").replace("()", "...");
-                tts.speak(q, TextToSpeech.QUEUE_FLUSH, null, null);
+                GrammarQuiz quiz = quizList.get(currentQuizIndex);
+                String textToSpeak = hasAnsweredCurrentQuestion
+                        ? buildCompletedSentence(quiz)
+                        : quiz.getQuestion().replaceAll("[（(]\\s*[　\\s]*[）)]", "...").replaceAll("_+", "...");
+                tts.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, null, null);
             }
         });
 
@@ -270,6 +272,15 @@ public class JapaneseGrammarPracticeActivity extends AppCompatActivity {
             correctCount++;
         }
 
+        // Fill & speak the full completed Japanese sentence
+        String completedSentence = buildCompletedSentence(quiz);
+        if (!completedSentence.isEmpty()) {
+            tvQuestionSentence.setText(completedSentence);
+            if (tts != null) {
+                tts.speak(completedSentence, TextToSpeech.QUEUE_FLUSH, null, null);
+            }
+        }
+
         // Highlight options
         for (int i = 0; i < optionButtons.length; i++) {
             optionButtons[i].setEnabled(false);
@@ -303,6 +314,19 @@ public class JapaneseGrammarPracticeActivity extends AppCompatActivity {
 
         // Auto-scroll to feedback
         nsvQuizContent.post(() -> nsvQuizContent.fullScroll(View.FOCUS_DOWN));
+    }
+
+    private String buildCompletedSentence(GrammarQuiz quiz) {
+        if (quiz == null) return "";
+        String q = quiz.getQuestion();
+        List<String> opts = quiz.getOptions();
+        int correctIdx = quiz.getCorrectIndex();
+        String answer = (opts != null && correctIdx >= 0 && correctIdx < opts.size())
+                ? opts.get(correctIdx).trim() : "";
+        if (answer.isEmpty()) return q;
+        String filled = q.replaceAll("[（(][　\\s]*[）)]", java.util.regex.Matcher.quoteReplacement(answer));
+        filled = filled.replaceAll("_+", java.util.regex.Matcher.quoteReplacement(answer));
+        return filled.trim();
     }
 
     private void onContinueClicked() {

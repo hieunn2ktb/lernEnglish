@@ -432,15 +432,21 @@ public class ExerciseActivity extends AppCompatActivity {
         boolean isCorrect = isAnswerCorrect(selected, correct, currentQuestion.question);
         int correctIndex = findCorrectOption(correct);
 
+        String fullSentence = getSpeakableText(currentQuestion);
+        if (currentQuestion.question != null && currentQuestion.question.contains("_") && !fullSentence.isEmpty()) {
+            tvQuestion.setText(fullSentence);
+        }
+
         if (isCorrect) {
             sessionCorrect++;
             cards[index].setCardBackgroundColor(0xFFD1FAE5);
             options[index].setTextColor(0xFF065F46);
 
-            speakText(correct);
+            speakText(fullSentence);
             onCorrectAnswer(false);
             recordAnswer(true);
-            btnCheckAnswer.postDelayed(this::nextQuestion, 800);
+            btnCheckAnswer.setVisibility(View.VISIBLE);
+            btnCheckAnswer.setText("Tiếp tục →");
         } else {
             sessionWrong++;
             cards[index].setCardBackgroundColor(0xFFFEE2E2);
@@ -450,11 +456,11 @@ public class ExerciseActivity extends AppCompatActivity {
                 options[correctIndex].setTextColor(0xFF065F46);
             }
 
-            speakText(correct);
+            speakText(fullSentence);
             onWrongAnswer();
             recordAnswer(false);
             btnCheckAnswer.setVisibility(View.VISIBLE);
-            btnCheckAnswer.setText("Tiếp tục");
+            btnCheckAnswer.setText("Tiếp tục →");
         }
 
         updateStatus();
@@ -474,26 +480,33 @@ public class ExerciseActivity extends AppCompatActivity {
 
         tvWriteFeedback.setVisibility(View.VISIBLE);
 
+        String fullSentence = getSpeakableText(currentQuestion);
+        if (currentQuestion.question != null && currentQuestion.question.contains("_") && !fullSentence.isEmpty()) {
+            tvQuestion.setText(fullSentence);
+        }
+
         if (isCorrect) {
             sessionCorrect++;
             etWriteAnswer.setBackgroundColor(0xFFD1FAE5);
             tvWriteFeedback.setText("Chính xác! 🎉");
             tvWriteFeedback.setTextColor(0xFF065F46);
 
-            speakText(correct);
+            speakText(fullSentence);
             onCorrectAnswer(true);
             recordAnswer(true);
-            btnCheckAnswer.postDelayed(this::nextQuestion, 800);
+            btnCheckAnswer.setVisibility(View.VISIBLE);
+            btnCheckAnswer.setText("Tiếp tục →");
         } else {
             sessionWrong++;
             etWriteAnswer.setBackgroundColor(0xFFFEE2E2);
             tvWriteFeedback.setText("Chưa đúng. Đáp án đúng là:\n" + correct);
             tvWriteFeedback.setTextColor(0xFF991B1B);
 
-            speakText(correct);
+            speakText(fullSentence);
             onWrongAnswer();
             recordAnswer(false);
-            btnCheckAnswer.setText("Tiếp tục");
+            btnCheckAnswer.setVisibility(View.VISIBLE);
+            btnCheckAnswer.setText("Tiếp tục →");
         }
 
         updateStatus();
@@ -705,13 +718,63 @@ public class ExerciseActivity extends AppCompatActivity {
 
     private String getSpeakableText(GrammarQuizEntity q) {
         if (q == null) return "";
-        if (q.question.contains("___") && q.correctAnswer != null) {
-            return q.question.replaceAll("_+", q.correctAnswer);
+        String question = q.question == null ? "" : q.question.trim();
+        String answer = q.correctAnswer == null ? "" : q.correctAnswer.trim();
+
+        // 1. Fill one or more blanks (_____) with the answer parts
+        if (question.contains("__") && !answer.isEmpty()) {
+            java.util.regex.Matcher blankMatcher = java.util.regex.Pattern.compile("_+").matcher(question);
+            int blankCount = 0;
+            while (blankMatcher.find()) blankCount++;
+
+            String filled;
+            if (blankCount >= 2) {
+                String[] parts = answer.split("\\s*[-–—/]\\s*");
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("_+").matcher(question);
+                StringBuffer sb = new StringBuffer();
+                int idx = 0;
+                while (m.find()) {
+                    String replacement = (idx < parts.length) ? parts[idx].trim() : answer;
+                    m.appendReplacement(sb, java.util.regex.Matcher.quoteReplacement(replacement));
+                    idx++;
+                }
+                m.appendTail(sb);
+                filled = sb.toString();
+            } else {
+                filled = question.replaceAll("_+", java.util.regex.Matcher.quoteReplacement(answer));
+            }
+
+            // Strip parenthetical verb/word hints like "(eat)", "(not/go)", "(paint)" so TTS speaks naturally
+            filled = filled.replaceAll("\\s*\\([^)]*\\)", "");
+            // Strip any leading Vietnamese instruction line if present
+            if (filled.contains("\n")) {
+                String[] lines = filled.split("\n");
+                for (int i = lines.length - 1; i >= 0; i--) {
+                    if (!lines[i].trim().isEmpty() && isEnglish(lines[i].trim())) {
+                        filled = lines[i].trim();
+                        break;
+                    }
+                }
+            }
+            return filled.replaceAll("\\s+", " ").trim();
         }
-        if (isEnglish(q.question)) {
-            return q.question;
+
+        // 2. Article questions like "Mạo từ phù hợp với 'orange'" + "an" -> "an orange"
+        if (question.toLowerCase(Locale.US).contains("mạo từ") && !answer.isEmpty()) {
+            java.util.regex.Matcher quoteMatcher = java.util.regex.Pattern.compile("['\"]([^'\"]+)['\"]").matcher(question);
+            if (quoteMatcher.find()) {
+                return (answer + " " + quoteMatcher.group(1).trim()).trim();
+            }
         }
-        return q.correctAnswer != null ? q.correctAnswer : "";
+
+        // 3. Full English answer (e.g. translation or contraction drills)
+        if (!answer.isEmpty() && isEnglish(answer)) {
+            return answer;
+        }
+        if (isEnglish(question)) {
+            return question;
+        }
+        return answer;
     }
 
     private boolean isEnglish(String text) {
