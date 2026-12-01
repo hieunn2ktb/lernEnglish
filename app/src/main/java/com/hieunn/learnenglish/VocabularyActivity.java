@@ -35,6 +35,8 @@ public class VocabularyActivity extends AppCompatActivity {
 
     private TextView tvProgress, tvRemaining, tvLearned, tvMissed;
     private ProgressBar progressBar;
+    private ImageButton btnStarCard;
+    private List<VocabItem> vocabItems = new ArrayList<>();
     private TextToSpeech tts;
 
     @Override
@@ -84,6 +86,7 @@ public class VocabularyActivity extends AppCompatActivity {
 
             @Override
             public void onCardAppeared(android.view.View view, int position) {
+                updateStarIcon(position);
             }
 
             @Override
@@ -111,8 +114,25 @@ public class VocabularyActivity extends AppCompatActivity {
             return;
         }
 
+        vocabItems = items;
         totalItems = items.size();
         updateStats();
+
+        btnStarCard = findViewById(R.id.btnStarCard);
+        if (btnStarCard != null) {
+            updateStarIcon(0);
+            btnStarCard.setOnClickListener(v -> {
+                int pos = layoutManager.getTopPosition();
+                if (pos >= 0 && pos < vocabItems.size()) {
+                    VocabItem current = vocabItems.get(pos);
+                    boolean nowStarred = StarredVocabManager.toggleStar(this, current);
+                    updateStarIcon(pos);
+                    Toast.makeText(this,
+                            nowStarred ? "⭐ Đã gắn sao \"" + current.getEnglishWord() + "\" lên màn hình khóa!" : "Đã bỏ gắn sao",
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
 
         VocabCardAdapter adapter = new VocabCardAdapter(items);
         cardStackView.setAdapter(adapter);
@@ -173,6 +193,20 @@ public class VocabularyActivity extends AppCompatActivity {
         tvLearned.setText(String.valueOf(learned));
         tvMissed.setText(String.valueOf(missed));
         progressBar.setProgress(totalItems > 0 ? (swiped * 100 / totalItems) : 0);
+    }
+
+    private void updateStarIcon(int position) {
+        if (btnStarCard == null || position < 0 || position >= vocabItems.size()) return;
+        boolean starred = StarredVocabManager.isStarred(this, vocabItems.get(position).getEnglishWord());
+        btnStarCard.setColorFilter(starred ? 0xFFFBBF24 : 0xFF9CA3AF);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == LockScreenVocabHelper.REQ_POST_NOTIFICATIONS) {
+            LockScreenVocabHelper.refreshLockScreenCard(this);
+        }
     }
 
     @Override

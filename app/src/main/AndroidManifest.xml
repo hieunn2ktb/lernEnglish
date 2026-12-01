@@ -4,6 +4,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <queries>
         <intent>
@@ -58,6 +60,17 @@
         <activity android:name=".JapaneseChoukaiActivity" android:exported="false" />
         <activity android:name=".AiSpeakingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".AiWritingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <receiver
+            android:name=".LockScreenVocabReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="com.hieunn.learnenglish.ACTION_LOCKSCREEN_NEXT" />
+                <action android:name="com.hieunn.learnenglish.ACTION_LOCKSCREEN_UNSTAR" />
+                <action android:name="com.hieunn.learnenglish.ACTION_LOCKSCREEN_ROTATE" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

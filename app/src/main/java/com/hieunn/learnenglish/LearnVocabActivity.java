@@ -267,14 +267,25 @@ public class LearnVocabActivity extends AppCompatActivity {
 
     private void toggleStar() {
         if (currentWord == null) return;
-        if (starredWords.contains(currentWord)) {
-            starredWords.remove(currentWord);
-            btnStarWord.setColorFilter(0xFF9CA3AF);
-        } else {
+        boolean nowStarred = StarredVocabManager.toggleStar(this, currentWord);
+        if (nowStarred) {
             starredWords.add(currentWord);
             btnStarWord.setColorFilter(0xFFFBBF24); // Gold
+            Toast.makeText(this, "⭐ Đã gắn sao & ghim lên màn hình khóa!", Toast.LENGTH_SHORT).show();
+        } else {
+            starredWords.remove(currentWord);
+            btnStarWord.setColorFilter(0xFF9CA3AF);
+            Toast.makeText(this, "Đã bỏ gắn sao", Toast.LENGTH_SHORT).show();
         }
         saveCurrentSession(false);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == LockScreenVocabHelper.REQ_POST_NOTIFICATIONS) {
+            LockScreenVocabHelper.refreshLockScreenCard(this);
+        }
     }
 
     // ======================== DATA ========================
@@ -430,8 +441,14 @@ public class LearnVocabActivity extends AppCompatActivity {
 
         currentWord = pickNextWord();
 
-        // Update star icon
-        if (starredWords.contains(currentWord)) {
+        // Update star icon (sync with global StarredVocabManager)
+        boolean isGloballyStarred = StarredVocabManager.isStarred(this, currentWord.getEnglishWord());
+        if (isGloballyStarred) {
+            starredWords.add(currentWord);
+        } else {
+            starredWords.remove(currentWord);
+        }
+        if (isGloballyStarred) {
             btnStarWord.setColorFilter(0xFFFBBF24);
         } else {
             btnStarWord.setColorFilter(0xFF9CA3AF);

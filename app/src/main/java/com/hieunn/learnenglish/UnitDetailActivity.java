@@ -32,6 +32,8 @@ public class UnitDetailActivity extends AppCompatActivity {
     private RecyclerView rvVocabList;
     private TextView tvTermCount;
     private TextView tvUnitTitle;
+    private ImageButton btnStarUnit;
+    private VocabListQuizletAdapter listAdapter;
     private TextToSpeech tts;
     private int lessonId = -1;
     private final List<VocabItem> loadedItems = new ArrayList<>();
@@ -57,8 +59,23 @@ public class UnitDetailActivity extends AppCompatActivity {
         rvVocabList = findViewById(R.id.rvVocabList);
         tvTermCount = findViewById(R.id.tvTermCount);
         tvUnitTitle = findViewById(R.id.tvUnitTitle);
+        btnStarUnit = findViewById(R.id.btnStarUnit);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+
+        if (btnStarUnit != null) {
+            btnStarUnit.setOnClickListener(v -> {
+                if (loadedItems.isEmpty()) return;
+                int pos = Math.max(0, Math.min(viewPagerCards.getCurrentItem(), loadedItems.size() - 1));
+                VocabItem item = loadedItems.get(pos);
+                boolean nowStarred = StarredVocabManager.toggleStar(this, item);
+                updateHeaderStarIcon(pos);
+                if (listAdapter != null) listAdapter.notifyItemChanged(pos);
+                Toast.makeText(this,
+                        nowStarred ? "⭐ Đã gắn sao \"" + item.getEnglishWord() + "\" lên màn hình khóa!" : "Đã bỏ gắn sao",
+                        Toast.LENGTH_SHORT).show();
+            });
+        }
 
         // Setup TextToSpeech
         tts = new TextToSpeech(this, status -> {
@@ -242,6 +259,7 @@ public class UnitDetailActivity extends AppCompatActivity {
                 @Override
                 public void onPageSelected(int position) {
                     tvIndicator.setText((position + 1) + " / " + items.size());
+                    updateHeaderStarIcon(position);
                     if (tts != null) {
                         String word = items.get(position).getEnglishWord();
                         if (VocabItem.isJapaneseText(word)) {
@@ -257,10 +275,29 @@ public class UnitDetailActivity extends AppCompatActivity {
 
             // Setup RecyclerView
             rvVocabList.setLayoutManager(new LinearLayoutManager(this));
-            VocabListQuizletAdapter listAdapter = new VocabListQuizletAdapter(items, tts);
+            listAdapter = new VocabListQuizletAdapter(items, tts);
             rvVocabList.setAdapter(listAdapter);
+            updateHeaderStarIcon(0);
         } else {
             Toast.makeText(this, "Lỗi khi tải dữ liệu bài học", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void updateHeaderStarIcon(int position) {
+        if (btnStarUnit == null || loadedItems.isEmpty() || position < 0 || position >= loadedItems.size()) return;
+        boolean starred = StarredVocabManager.isStarred(this, loadedItems.get(position).getEnglishWord());
+        if (starred) {
+            btnStarUnit.setColorFilter(0xFFFBBF24);
+        } else {
+            btnStarUnit.clearColorFilter();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == LockScreenVocabHelper.REQ_POST_NOTIFICATIONS) {
+            LockScreenVocabHelper.refreshLockScreenCard(this);
         }
     }
 
@@ -268,6 +305,10 @@ public class UnitDetailActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         updateStudyButtons();
+        if (listAdapter != null) listAdapter.notifyDataSetChanged();
+        if (!loadedItems.isEmpty()) {
+            updateHeaderStarIcon(viewPagerCards.getCurrentItem());
+        }
     }
 
     private void updateStudyButtons() {

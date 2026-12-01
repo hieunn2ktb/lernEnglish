@@ -43,6 +43,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView subTabKanji;
     private Button btnCreateLesson;
     private Button btnLearnAll;
+    private TextView btnStarredLockScreen;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -109,6 +110,14 @@ public class MainActivity extends AppCompatActivity {
         if (btnAiSettings != null) {
             btnAiSettings.setOnClickListener(v -> GeminiConfig.showSettingsDialog(this, null));
         }
+
+        btnStarredLockScreen = findViewById(R.id.btnStarredLockScreen);
+        if (btnStarredLockScreen != null) {
+            btnStarredLockScreen.setOnClickListener(v ->
+                    StarredVocabManager.showManagerDialog(this, this::updateStarredBadge));
+        }
+        updateStarredBadge();
+        LockScreenVocabHelper.refreshLockScreenCard(this);
 
         updateTabUI();
         loadLessons();
@@ -293,6 +302,22 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         loadLessons();
+        updateStarredBadge();
+        LockScreenVocabHelper.refreshLockScreenCard(this);
+    }
+
+    private void updateStarredBadge() {
+        if (btnStarredLockScreen == null) return;
+        int count = StarredVocabManager.getAll(this).size();
+        btnStarredLockScreen.setText("⭐ " + count);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == LockScreenVocabHelper.REQ_POST_NOTIFICATIONS) {
+            LockScreenVocabHelper.refreshLockScreenCard(this);
+        }
     }
 
     private void loadLessons() {

@@ -18,12 +18,10 @@ import java.util.Locale;
 public class VocabListQuizletAdapter extends RecyclerView.Adapter<VocabListQuizletAdapter.ViewHolder> {
     private final List<VocabItem> items;
     private final TextToSpeech tts;
-    private final boolean[] starred;
 
     public VocabListQuizletAdapter(List<VocabItem> items, TextToSpeech tts) {
         this.items = items;
         this.tts = tts;
-        this.starred = new boolean[items.size()];
     }
 
     @NonNull
@@ -42,19 +40,20 @@ public class VocabListQuizletAdapter extends RecyclerView.Adapter<VocabListQuizl
 
         holder.btnPronounce.setOnClickListener(v -> speakText(ctx, item.getEnglishWord(), item.isJapanese()));
 
-        if (starred[position]) {
+        boolean isStarredNow = StarredVocabManager.isStarred(ctx, item.getEnglishWord());
+        if (isStarredNow) {
             holder.btnStar.setColorFilter(0xFFFBBF24);
         } else {
             holder.btnStar.clearColorFilter();
         }
         holder.btnStar.setOnClickListener(v -> {
-            int pos = holder.getAdapterPosition();
-            if (pos == RecyclerView.NO_POSITION) return;
-            starred[pos] = !starred[pos];
-            if (starred[pos]) {
+            boolean nowStarred = StarredVocabManager.toggleStar(ctx, item);
+            if (nowStarred) {
                 holder.btnStar.setColorFilter(0xFFFBBF24);
+                Toast.makeText(ctx, "⭐ Đã gắn sao & ghim lên màn hình khóa!", Toast.LENGTH_SHORT).show();
             } else {
                 holder.btnStar.clearColorFilter();
+                Toast.makeText(ctx, "Đã bỏ gắn sao", Toast.LENGTH_SHORT).show();
             }
         });
 
