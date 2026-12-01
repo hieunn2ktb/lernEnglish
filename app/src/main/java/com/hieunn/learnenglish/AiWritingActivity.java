@@ -165,8 +165,16 @@ public class AiWritingActivity extends AppCompatActivity {
         TextView btnCopyImproved = findViewById(R.id.btnCopyImproved);
 
         bannerApiKey.setOnClickListener(v -> openSettings());
-        btnLangEn.setOnClickListener(v -> switchLanguage("en"));
-        btnLangJa.setOnClickListener(v -> switchLanguage("ja"));
+
+        // Khóa ngôn ngữ theo đúng phần Tiếng Anh / Tiếng Nhật đã mở từ app
+        boolean isEnMode = "en".equals(currentLang);
+        btnLangEn.setVisibility(isEnMode ? View.VISIBLE : View.GONE);
+        btnLangJa.setVisibility(isEnMode ? View.GONE : View.VISIBLE);
+        btnLangEn.setText("🇬🇧 Tiếng Anh");
+        btnLangJa.setText("🇯🇵 Tiếng Nhật");
+
+        // Phần Tiếng Anh không cho phép nhập tiếng Nhật
+        VocabItem.attachEnglishOnlyFilter(etWriting, () -> "en".equals(currentLang));
 
         chipModeTopic.setOnClickListener(v -> switchMode(MODE_TOPIC));
         chipModeTranslate.setOnClickListener(v -> switchMode(MODE_TRANSLATE));
@@ -428,6 +436,10 @@ public class AiWritingActivity extends AppCompatActivity {
         String userText = etWriting.getText().toString().trim();
         if (userText.isEmpty()) {
             Toast.makeText(this, "Vui lòng nhập nội dung bài viết trước khi chấm điểm!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if ("en".equals(currentLang) && VocabItem.isJapaneseText(userText)) {
+            Toast.makeText(this, "Phần Tiếng Anh không hỗ trợ viết tiếng Nhật!", Toast.LENGTH_SHORT).show();
             return;
         }
 

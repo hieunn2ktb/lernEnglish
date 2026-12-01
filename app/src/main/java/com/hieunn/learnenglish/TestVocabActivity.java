@@ -99,6 +99,7 @@ public class TestVocabActivity extends AppCompatActivity {
     private TextView tvDontKnow;
     private Button btnNext;
     private RomajiHelper.ImeController imeController;
+    private boolean isJapaneseSession = false;
 
     private TextView tvScore;
     private TextView tvScoreDetail;
@@ -195,6 +196,7 @@ public class TestVocabActivity extends AppCompatActivity {
                 btnImeMode,
                 layoutCandidates,
                 () -> {
+                    if (!isJapaneseSession) return false;
                     if (currentIndex >= 0 && currentIndex < questions.size()) {
                         TestQuestion q = questions.get(currentIndex);
                         return q.type == QuestionType.WRITTEN && VocabItem.isJapaneseText(q.correctAnswer);
@@ -202,6 +204,7 @@ public class TestVocabActivity extends AppCompatActivity {
                     return false;
                 }
         );
+        VocabItem.attachEnglishOnlyFilter(etWrittenAnswer, () -> !isJapaneseSession);
 
         tvScore = findViewById(R.id.tvScore);
         tvScoreDetail = findViewById(R.id.tvScoreDetail);
@@ -283,6 +286,7 @@ public class TestVocabActivity extends AppCompatActivity {
         AppDatabase db = AppDatabase.getInstance(this);
         if (lessonId > 0) {
             LessonEntity lesson = db.lessonDao().getLessonById(lessonId);
+            isJapaneseSession = MainActivity.isJapaneseLesson(lesson);
             if (lesson != null) {
                 tvLessonName.setText(lesson.title);
             }

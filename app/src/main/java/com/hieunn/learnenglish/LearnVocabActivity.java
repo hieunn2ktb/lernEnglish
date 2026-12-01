@@ -72,6 +72,9 @@ public class LearnVocabActivity extends AppCompatActivity {
     private TextView tvWriteFeedback;
     private Button btnSubmitWrite;
     private RomajiHelper.ImeController imeController;
+    private boolean isJapaneseSession = false;
+    private View layoutLearnExample;
+    private TextView tvLearnExampleEn, tvLearnExampleVi, btnSpeakLearnSentence;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -122,6 +125,10 @@ public class LearnVocabActivity extends AppCompatActivity {
         btnSubmitWrite = findViewById(R.id.btnSubmitWrite);
         btnAudio = findViewById(R.id.btnAudio);
         btnStarWord = findViewById(R.id.btnStarWord);
+        layoutLearnExample = findViewById(R.id.layoutLearnExample);
+        tvLearnExampleEn = findViewById(R.id.tvLearnExampleEn);
+        tvLearnExampleVi = findViewById(R.id.tvLearnExampleVi);
+        btnSpeakLearnSentence = findViewById(R.id.btnSpeakLearnSentence);
 
         View layoutImeBar = findViewById(R.id.layoutImeBar);
         Button btnImeMode = findViewById(R.id.btnImeMode);
@@ -133,8 +140,9 @@ public class LearnVocabActivity extends AppCompatActivity {
                 layoutImeBar,
                 btnImeMode,
                 layoutCandidates,
-                () -> currentWord != null && VocabItem.isJapaneseText(currentWord.getEnglishWord())
+                () -> isJapaneseSession && currentWord != null && VocabItem.isJapaneseText(currentWord.getEnglishWord())
         );
+        VocabItem.attachEnglishOnlyFilter(etWriteAnswer, () -> !isJapaneseSession);
 
         // Listeners
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
@@ -283,7 +291,16 @@ public class LearnVocabActivity extends AppCompatActivity {
             dbItems = db.vocabDao().getAllVocab();
         } else if (selectedLessonIds != null && !selectedLessonIds.isEmpty()) {
             dbItems = db.vocabDao().getVocabByLessonIds(selectedLessonIds);
+            for (Integer id : selectedLessonIds) {
+                com.hieunn.learnenglish.db.LessonEntity l = db.lessonDao().getLessonById(id);
+                if (MainActivity.isJapaneseLesson(l)) {
+                    isJapaneseSession = true;
+                    break;
+                }
+            }
         } else if (lessonId > 0) {
+            com.hieunn.learnenglish.db.LessonEntity l = db.lessonDao().getLessonById(lessonId);
+            isJapaneseSession = MainActivity.isJapaneseLesson(l);
             dbItems = db.vocabDao().getVocabByLessonId(lessonId);
         } else {
             dbItems = new ArrayList<>();
@@ -481,6 +498,10 @@ public class LearnVocabActivity extends AppCompatActivity {
         if (btnAudio != null) btnAudio.setVisibility(View.GONE);
         etWriteAnswer.setText("");
         tvWriteFeedback.setVisibility(View.GONE);
+        btnSubmitWrite.setVisibility(View.VISIBLE);
+        if (layoutLearnExample != null) {
+            layoutLearnExample.setVisibility(View.GONE);
+        }
     }
 
     private void showMultipleChoiceMode() {
@@ -490,9 +511,11 @@ public class LearnVocabActivity extends AppCompatActivity {
         if (VocabItem.isJapaneseText(currentWord.getEnglishWord())) {
             tvQuestionLabel.setText("Tiếng Nhật");
             tvInstruction.setText("Chọn định nghĩa tiếng Việt đúng");
+            if (layoutLearnExample != null) layoutLearnExample.setVisibility(View.GONE);
         } else {
             tvQuestionLabel.setText("Thuật ngữ");
             tvInstruction.setText("Chọn định nghĩa đúng");
+            showExampleSentence(false);
         }
         tvWord.setText(currentWord.getEnglishWord());
 
@@ -545,21 +568,52 @@ public class LearnVocabActivity extends AppCompatActivity {
             sessionCorrect++;
             cards[idx].setCardBackgroundColor(0xFFD1FAE5);
             titles[idx].setTextColor(0xFF065F46);
+            boolean hasExample = showExampleSentence(true);
 
             onCorrectAnswer(false);
             recordVocabAnswer(true);
-            tvWord.postDelayed(this::nextQuestion, 800);
+            if (hasExample) {
+                btnContinue.setText("Tiếp tục →");
+                btnContinue.setVisibility(View.VISIBLE);
+            } else {
+                tvWord.postDelayed(this::nextQuestion, 800);
+            }
         } else {
             sessionWrong++;
             cards[idx].setCardBackgroundColor(0xFFFEE2E2);
             titles[idx].setTextColor(0xFF991B1B);
             cards[correctPosition].setCardBackgroundColor(0xFFD1FAE5);
             titles[correctPosition].setTextColor(0xFF065F46);
+            showExampleSentence(true);
 
             onWrongAnswer();
             recordVocabAnswer(false);
+            btnContinue.setText("Tiếp tục →");
             btnContinue.setVisibility(View.VISIBLE);
         }
+    }
+
+    private boolean showExampleSentence(boolean showVietnamese) {
+        if (layoutLearnExample == null || currentWord == null || isJapaneseSession || currentWord.isJapanese()) {
+            if (layoutLearnExample != null) layoutLearnExample.setVisibility(View.GONE);
+            return false;
+        }
+        EnglishExampleManager.ExampleSentence ex = EnglishExampleManager.getExample(this, currentWord.getEnglishWord());
+        if (ex == null) {
+            layoutLearnExample.setVisibility(View.GONE);
+            return false;
+        }
+        layoutLearnExample.setVisibility(View.VISIBLE);
+        tvLearnExampleEn.setText("💬 " + ex.english);
+        tvLearnExampleVi.setText(ex.vietnamese);
+        tvLearnExampleVi.setVisibility(showVietnamese && !ex.vietnamese.isEmpty() ? View.VISIBLE : View.GONE);
+        btnSpeakLearnSentence.setOnClickListener(v -> {
+            if (tts != null && ttsReady) {
+                tts.setLanguage(Locale.US);
+                tts.speak(ex.english, TextToSpeech.QUEUE_FLUSH, null, null);
+            }
+        });
+        return true;
     }
 
     private void onWriteSubmit() {
@@ -578,11 +632,18 @@ public class LearnVocabActivity extends AppCompatActivity {
             sessionCorrect++;
             tvWriteFeedback.setText("Chính xác!");
             tvWriteFeedback.setTextColor(0xFF065F46);
+            boolean hasExample = showExampleSentence(true);
             speakCurrentWord();
 
             onCorrectAnswer(true);
             recordVocabAnswer(true);
-            tvWord.postDelayed(this::nextQuestion, 800);
+            if (hasExample) {
+                btnSubmitWrite.setVisibility(View.GONE);
+                btnContinue.setText("Tiếp tục →");
+                btnContinue.setVisibility(View.VISIBLE);
+            } else {
+                tvWord.postDelayed(this::nextQuestion, 800);
+            }
         } else {
             sessionWrong++;
             String feedback = "Chưa đúng. Đáp án đúng là:\n" + currentWord.getEnglishWord();
@@ -591,10 +652,13 @@ public class LearnVocabActivity extends AppCompatActivity {
             }
             tvWriteFeedback.setText(feedback);
             tvWriteFeedback.setTextColor(0xFF991B1B);
+            showExampleSentence(true);
             speakCurrentWord();
 
             onWrongAnswer();
             recordVocabAnswer(false);
+            btnSubmitWrite.setVisibility(View.GONE);
+            btnContinue.setText("Tiếp tục →");
             btnContinue.setVisibility(View.VISIBLE);
         }
     }

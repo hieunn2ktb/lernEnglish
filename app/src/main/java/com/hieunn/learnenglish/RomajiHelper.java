@@ -495,6 +495,12 @@ public class RomajiHelper {
         public String finalizeAnswer() {
             if (editText == null) return "";
             String text = editText.getText().toString();
+            if (activeCheck != null && !activeCheck.isJapaneseActive()) {
+                if (layoutCandidates != null) {
+                    layoutCandidates.removeAllViews();
+                }
+                return text.trim();
+            }
             String finalized = convertRomaji(text, true, currentMode).trim();
             if (!finalized.equals(text)) {
                 isUpdating = true;

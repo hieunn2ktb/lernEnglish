@@ -3,14 +3,20 @@ package com.hieunn.learnenglish.ai;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.core.widget.NestedScrollView;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -304,6 +310,7 @@ public class GeminiStudyAssistant {
         View view = LayoutInflater.from(context).inflate(R.layout.bottom_sheet_ai_assistant, null);
         dialog.setContentView(view);
 
+        dialog.setCanceledOnTouchOutside(true);
         dialog.setOnShowListener(d -> {
             View bottomSheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (bottomSheet != null) {
@@ -311,6 +318,7 @@ public class GeminiStudyAssistant {
                 BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(bottomSheet);
                 behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
                 behavior.setSkipCollapsed(true);
+                behavior.setDraggable(false);
             }
         });
 
@@ -322,9 +330,19 @@ public class GeminiStudyAssistant {
         LinearLayout layoutQuickPrompts = view.findViewById(R.id.layoutQuickPrompts);
         LinearLayout layoutMessages = view.findViewById(R.id.layoutAiMessages);
         View layoutLoading = view.findViewById(R.id.layoutAiSheetLoading);
-        ScrollView scrollView = view.findViewById(R.id.scrollAiSheet);
+        NestedScrollView scrollView = view.findViewById(R.id.scrollAiSheet);
         EditText etFollowUp = view.findViewById(R.id.etAiFollowUp);
         ImageButton btnSend = view.findViewById(R.id.btnAiFollowUpSend);
+
+        // Prevent parent BottomSheet from intercepting scroll gestures inside the answer box
+        scrollView.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_DOWN || event.getAction() == MotionEvent.ACTION_MOVE) {
+                v.getParent().requestDisallowInterceptTouchEvent(true);
+            } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
+                v.getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            return false;
+        });
 
         tvTitle.setText(title);
         tvSubtitle.setText(subtitle);
@@ -338,9 +356,9 @@ public class GeminiStudyAssistant {
         final java.util.function.BiConsumer<Boolean, String> addBubble = (isUser, text) -> {
             float density = context.getResources().getDisplayMetrics().density;
             TextView tv = new TextView(context);
-            tv.setText(isUser ? ("🧑‍🎓 Bạn: " + text) : text);
+            tv.setText(isUser ? ("🧑‍🎓 Bạn: " + text) : formatMarkdown(text));
             tv.setTextSize(14);
-            tv.setLineSpacing(4f, 1.0f);
+            tv.setLineSpacing(5f, 1.0f);
             int pH = (int) (12 * density);
             int pV = (int) (9 * density);
             tv.setPadding(pH, pV, pH, pV);
@@ -355,7 +373,7 @@ public class GeminiStudyAssistant {
             if (isUser) {
                 tv.setBackgroundResource(R.drawable.bg_badge_blue);
                 tv.setTextColor(0xFF1E3A8A);
-                tv.setTypeface(null, android.graphics.Typeface.BOLD);
+                tv.setTypeface(null, Typeface.BOLD);
             } else {
                 tv.setBackgroundColor(0xFFFFFFFF);
                 tv.setTextColor(0xFF1F2937);
@@ -369,7 +387,13 @@ public class GeminiStudyAssistant {
                 });
             }
             layoutMessages.addView(tv);
-            scrollToBottom.run();
+            // Keep first explanation scrolled at the top so user starts reading from section 1;
+            // scroll to bottom on follow-up Q&A turns.
+            if (!isUser && layoutMessages.getChildCount() == 1) {
+                scrollView.post(() -> scrollView.scrollTo(0, 0));
+            } else {
+                scrollToBottom.run();
+            }
         };
 
         final java.util.function.BiConsumer<String, Boolean> sendPrompt = (userPrompt, showUserBubble) -> {
@@ -458,5 +482,68 @@ public class GeminiStudyAssistant {
 
         // Trigger initial contextual explanation automatically
         sendPrompt.accept(initialUserPrompt, false);
+    }
+
+    /**
+     * Converts basic Gemini Markdown (**bold**, *italic*, ### heading, * / - bullets)
+     * into cleanly styled Android Spannable text.
+     */
+    private static CharSequence formatMarkdown(String raw) {
+        if (raw == null) return "";
+        String[] lines = raw.replace("\r\n", "\n").split("\n", -1);
+        SpannableStringBuilder out = new SpannableStringBuilder();
+
+        for (int lineIdx = 0; lineIdx < lines.length; lineIdx++) {
+            if (lineIdx > 0) out.append('\n');
+            String line = lines[lineIdx];
+
+            boolean isHeading = false;
+            String trimmedStart = line.replaceFirst("^\\s+", "");
+            int leadingSpaces = line.length() - trimmedStart.length();
+
+            if (trimmedStart.startsWith("### ") || trimmedStart.startsWith("## ") || trimmedStart.startsWith("# ")) {
+                isHeading = true;
+                line = trimmedStart.replaceFirst("^#{1,3}\\s+", "");
+            } else if (trimmedStart.startsWith("* ") || trimmedStart.startsWith("- ")) {
+                String indent = leadingSpaces >= 2 ? "   " : "";
+                line = indent + "• " + trimmedStart.substring(2);
+            }
+
+            int lineStart = out.length();
+            appendInlineFormatted(out, line);
+            if (isHeading && out.length() > lineStart) {
+                out.setSpan(new StyleSpan(Typeface.BOLD), lineStart, out.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+        return out;
+    }
+
+    private static void appendInlineFormatted(SpannableStringBuilder out, String text) {
+        int i = 0;
+        int n = text.length();
+        while (i < n) {
+            if (i + 1 < n && text.charAt(i) == '*' && text.charAt(i + 1) == '*') {
+                int end = text.indexOf("**", i + 2);
+                if (end > i + 2) {
+                    int startSpan = out.length();
+                    out.append(text, i + 2, end);
+                    out.setSpan(new StyleSpan(Typeface.BOLD), startSpan, out.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    i = end + 2;
+                    continue;
+                }
+            }
+            if (text.charAt(i) == '*' && (i + 1 < n && text.charAt(i + 1) != ' ')) {
+                int end = text.indexOf('*', i + 1);
+                if (end > i + 1) {
+                    int startSpan = out.length();
+                    out.append(text, i + 1, end);
+                    out.setSpan(new StyleSpan(Typeface.ITALIC), startSpan, out.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    i = end + 1;
+                    continue;
+                }
+            }
+            out.append(text.charAt(i));
+            i++;
+        }
     }
 }

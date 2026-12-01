@@ -184,8 +184,15 @@ public class AiSpeakingActivity extends AppCompatActivity {
 
         bannerApiKey.setOnClickListener(v -> openSettings());
 
-        btnLangEn.setOnClickListener(v -> switchLanguage("en"));
-        btnLangJa.setOnClickListener(v -> switchLanguage("ja"));
+        // Khóa ngôn ngữ theo đúng phần Tiếng Anh / Tiếng Nhật đã mở từ app
+        boolean isEnMode = "en".equals(currentLang);
+        btnLangEn.setVisibility(isEnMode ? View.VISIBLE : View.GONE);
+        btnLangJa.setVisibility(isEnMode ? View.GONE : View.VISIBLE);
+        btnLangEn.setText("🇬🇧 Tiếng Anh");
+        btnLangJa.setText("🇯🇵 Tiếng Nhật");
+
+        // Phần Tiếng Anh không cho phép nhập tiếng Nhật
+        VocabItem.attachEnglishOnlyFilter(etMessage, () -> "en".equals(currentLang));
 
         btnAutoSpeak.setOnClickListener(v -> {
             boolean next = !GeminiConfig.isAutoSpeakEnabled(this);
@@ -598,6 +605,10 @@ public class AiSpeakingActivity extends AppCompatActivity {
         }
         if (isRequestInFlight) {
             Toast.makeText(this, "Gemini đang phản hồi, vui lòng chờ giây lát...", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if ("en".equals(currentLang) && VocabItem.isJapaneseText(userText)) {
+            Toast.makeText(this, "Phần Tiếng Anh không hỗ trợ nhập tiếng Nhật!", Toast.LENGTH_SHORT).show();
             return;
         }
 

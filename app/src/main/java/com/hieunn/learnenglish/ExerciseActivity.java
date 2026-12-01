@@ -124,6 +124,7 @@ public class ExerciseActivity extends AppCompatActivity {
         };
 
         etWriteAnswer = findViewById(R.id.etWriteAnswer);
+        VocabItem.attachEnglishOnlyFilter(etWriteAnswer, () -> true);
         tvWriteFeedback = findViewById(R.id.tvWriteFeedback);
 
         // Nút quay lại và Cài đặt

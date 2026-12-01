@@ -1,9 +1,16 @@
 package com.hieunn.learnenglish;
 
+import android.content.Context;
+import android.text.InputFilter;
+import android.widget.EditText;
+import android.widget.Toast;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -40,6 +47,14 @@ public class VocabItem {
         return isJapaneseText(englishWord);
     }
 
+    public static boolean isJapaneseChar(char c) {
+        return (c >= 0x3040 && c <= 0x309F)      // Hiragana
+                || (c >= 0x30A0 && c <= 0x30FF)  // Katakana
+                || (c >= 0x4E00 && c <= 0x9FAF)  // CJK Kanji
+                || (c >= 0xFF65 && c <= 0xFF9F)  // Halfwidth Katakana
+                || (c >= 0x3001 && c <= 0x303F); // CJK / Japanese punctuation
+    }
+
     public static boolean isJapaneseText(String text) {
         if (text == null) return false;
         for (int i = 0; i < text.length(); i++) {
@@ -50,6 +65,52 @@ public class VocabItem {
             }
         }
         return false;
+    }
+
+    /**
+     * Attaches an InputFilter to block Japanese characters whenever English-only mode is active.
+     * Japanese mode remains completely unaffected.
+     */
+    public static void attachEnglishOnlyFilter(EditText editText, BooleanSupplier isEnglishOnlyMode) {
+        if (editText == null) return;
+        final long[] lastToastMs = {0L};
+        InputFilter blockJapaneseFilter = (source, start, end, dest, dstart, dend) -> {
+            if (isEnglishOnlyMode != null && !isEnglishOnlyMode.getAsBoolean()) {
+                return null;
+            }
+            StringBuilder kept = null;
+            for (int i = start; i < end; i++) {
+                char c = source.charAt(i);
+                if (isJapaneseChar(c)) {
+                    if (kept == null) {
+                        kept = new StringBuilder();
+                        kept.append(source, start, i);
+                    }
+                } else if (kept != null) {
+                    kept.append(c);
+                }
+            }
+            if (kept != null) {
+                long now = System.currentTimeMillis();
+                if (now - lastToastMs[0] > 1800) {
+                    lastToastMs[0] = now;
+                    Context ctx = editText.getContext();
+                    if (ctx != null) {
+                        Toast.makeText(ctx, "Phần Tiếng Anh không hỗ trợ nhập tiếng Nhật", Toast.LENGTH_SHORT).show();
+                    }
+                }
+                return kept.toString();
+            }
+            return null;
+        };
+
+        InputFilter[] existing = editText.getFilters();
+        List<InputFilter> updated = new ArrayList<>();
+        if (existing != null) {
+            updated.addAll(Arrays.asList(existing));
+        }
+        updated.add(blockJapaneseFilter);
+        editText.setFilters(updated.toArray(new InputFilter[0]));
     }
 
     public static String getCleanSpeechText(String word) {
@@ -259,6 +320,10 @@ public class VocabItem {
 
     public static boolean isAnswerMatching(String input, String expected, String phonetic) {
         if (input == null || expected == null) return false;
+        boolean expectedIsJapanese = isJapaneseText(expected);
+        if (!expectedIsJapanese && isJapaneseText(input)) {
+            return false;
+        }
         String cleanInput = normalizeText(input).toLowerCase();
         if (cleanInput.isEmpty()) return false;
 
@@ -268,27 +333,25 @@ public class VocabItem {
         String uAllStrip = stripAllPunctuation(cleanInput);
         String uAllStripNoSpace = uAllStrip.replace(" ", "");
 
-        String hiraInput = RomajiHelper.toHiragana(cleanInput, true);
-        String hiraStrip = stripPunctuation(stripSymbols(hiraInput));
-        String hiraNoSpace = hiraInput.replace(" ", "");
-        String hiraStripNoSpace = hiraStrip.replace(" ", "");
-        String hiraAllStrip = stripAllPunctuation(hiraInput);
-        String hiraAllStripNoSpace = hiraAllStrip.replace(" ", "");
+        String hiraInput = expectedIsJapanese ? RomajiHelper.toHiragana(cleanInput, true) : "";
+        String hiraStrip = expectedIsJapanese ? stripPunctuation(stripSymbols(hiraInput)) : "";
+        String hiraNoSpace = expectedIsJapanese ? hiraInput.replace(" ", "") : "";
+        String hiraStripNoSpace = expectedIsJapanese ? hiraStrip.replace(" ", "") : "";
+        String hiraAllStrip = expectedIsJapanese ? stripAllPunctuation(hiraInput) : "";
+        String hiraAllStripNoSpace = expectedIsJapanese ? hiraAllStrip.replace(" ", "") : "";
 
-        String kataInput = RomajiHelper.hiraganaToKatakana(hiraInput);
-        String kataAllStrip = stripAllPunctuation(kataInput);
-        String kataAllStripNoSpace = kataAllStrip.replace(" ", "");
+        String kataInput = expectedIsJapanese ? RomajiHelper.hiraganaToKatakana(hiraInput) : "";
+        String kataAllStrip = expectedIsJapanese ? stripAllPunctuation(kataInput) : "";
+        String kataAllStripNoSpace = expectedIsJapanese ? kataAllStrip.replace(" ", "") : "";
 
-        Set<String> candidates = getCandidates(expected, phonetic);
+        Set<String> candidates = getCandidates(expected, expectedIsJapanese ? phonetic : null);
         for (String candidate : candidates) {
             if (candidate == null || candidate.isEmpty()) continue;
             String cl = candidate.toLowerCase();
             if (cleanInput.equalsIgnoreCase(cl) || uStrip.equalsIgnoreCase(cl)) return true;
-            if (hiraInput.equalsIgnoreCase(cl) || hiraStrip.equalsIgnoreCase(cl)) return true;
 
             String clStrip = stripPunctuation(stripSymbols(cl));
             if (cleanInput.equalsIgnoreCase(clStrip) || uStrip.equalsIgnoreCase(clStrip)) return true;
-            if (hiraInput.equalsIgnoreCase(clStrip) || hiraStrip.equalsIgnoreCase(clStrip)) return true;
 
             String clAllStrip = stripAllPunctuation(cl);
             String clAllStripNoSpace = clAllStrip.replace(" ", "");
@@ -296,21 +359,24 @@ public class VocabItem {
             if (uNoSpace.equalsIgnoreCase(cl.replace(" ", "")) || uStripNoSpace.equalsIgnoreCase(clStrip.replace(" ", ""))) {
                 return true;
             }
-            if (hiraNoSpace.equalsIgnoreCase(cl.replace(" ", "")) || hiraStripNoSpace.equalsIgnoreCase(clStrip.replace(" ", ""))) {
-                return true;
-            }
-
-            // Punctuation-free matches
             if (!uAllStrip.isEmpty() && uAllStrip.equalsIgnoreCase(clAllStrip)) return true;
             if (!uAllStripNoSpace.isEmpty() && uAllStripNoSpace.equalsIgnoreCase(clAllStripNoSpace)) return true;
-            if (!hiraAllStrip.isEmpty() && hiraAllStrip.equalsIgnoreCase(clAllStrip)) return true;
-            if (!hiraAllStripNoSpace.isEmpty() && hiraAllStripNoSpace.equalsIgnoreCase(clAllStripNoSpace)) return true;
-            if (!kataAllStrip.isEmpty() && kataAllStrip.equalsIgnoreCase(clAllStrip)) return true;
-            if (!kataAllStripNoSpace.isEmpty() && kataAllStripNoSpace.equalsIgnoreCase(clAllStripNoSpace)) return true;
 
-            // Particle wa (わ) <-> ha (は) tolerance
-            if (matchWithParticleTolerance(uAllStripNoSpace, clAllStripNoSpace)) return true;
-            if (matchWithParticleTolerance(hiraAllStripNoSpace, clAllStripNoSpace)) return true;
+            if (expectedIsJapanese) {
+                if (hiraInput.equalsIgnoreCase(cl) || hiraStrip.equalsIgnoreCase(cl)) return true;
+                if (hiraInput.equalsIgnoreCase(clStrip) || hiraStrip.equalsIgnoreCase(clStrip)) return true;
+                if (hiraNoSpace.equalsIgnoreCase(cl.replace(" ", "")) || hiraStripNoSpace.equalsIgnoreCase(clStrip.replace(" ", ""))) {
+                    return true;
+                }
+                if (!hiraAllStrip.isEmpty() && hiraAllStrip.equalsIgnoreCase(clAllStrip)) return true;
+                if (!hiraAllStripNoSpace.isEmpty() && hiraAllStripNoSpace.equalsIgnoreCase(clAllStripNoSpace)) return true;
+                if (!kataAllStrip.isEmpty() && kataAllStrip.equalsIgnoreCase(clAllStrip)) return true;
+                if (!kataAllStripNoSpace.isEmpty() && kataAllStripNoSpace.equalsIgnoreCase(clAllStripNoSpace)) return true;
+
+                // Particle wa (わ) <-> ha (は) tolerance
+                if (matchWithParticleTolerance(uAllStripNoSpace, clAllStripNoSpace)) return true;
+                if (matchWithParticleTolerance(hiraAllStripNoSpace, clAllStripNoSpace)) return true;
+            }
         }
 
         return false;

@@ -1,0 +1,1286 @@
+{
+  "i": {
+    "en": "I drink a cup of coffee every morning.",
+    "vi": "Tôi uống một tách cà phê mỗi sáng."
+  },
+  "you": {
+    "en": "How are you doing today?",
+    "vi": "Hôm nay bạn khỏe không?"
+  },
+  "we": {
+    "en": "We usually have lunch together at noon.",
+    "vi": "Chúng tôi thường ăn trưa cùng nhau vào buổi trưa."
+  },
+  "they": {
+    "en": "They are very friendly and helpful.",
+    "vi": "Họ rất thân thiện và hay giúp đỡ."
+  },
+  "she": {
+    "en": "She works in a big office downtown.",
+    "vi": "Cô ấy làm việc ở một văn phòng lớn ở trung tâm."
+  },
+  "he": {
+    "en": "He always gets up early to exercise.",
+    "vi": "Anh ấy luôn dậy sớm để tập thể dục."
+  },
+  "it": {
+    "en": "It is a great day for a walk.",
+    "vi": "Hôm nay là một ngày tuyệt vời để đi dạo."
+  },
+  "man": {
+    "en": "That man is my next-door neighbor.",
+    "vi": "Người đàn ông kia là hàng xóm kế bên nhà tôi."
+  },
+  "teacher": {
+    "en": "My English teacher explains everything very clearly.",
+    "vi": "Giáo viên tiếng Anh của tôi giải thích mọi thứ rất dễ hiểu."
+  },
+  "student": {
+    "en": "I am a university student studying business.",
+    "vi": "Tôi là sinh viên đại học đang học ngành kinh doanh."
+  },
+  "dog": {
+    "en": "I walk my dog in the park every evening.",
+    "vi": "Tôi dắt chó đi dạo ở công viên mỗi tối."
+  },
+  "car": {
+    "en": "He drives his car to work every day.",
+    "vi": "Anh ấy lái ô tô đi làm mỗi ngày."
+  },
+  "book": {
+    "en": "I like reading a good book before bed.",
+    "vi": "Tôi thích đọc một cuốn sách hay trước khi đi ngủ."
+  },
+  "tall": {
+    "en": "My younger brother is very tall.",
+    "vi": "Em trai tôi rất cao."
+  },
+  "short": {
+    "en": "Let's take a short break before continuing.",
+    "vi": "Chúng ta hãy nghỉ giải lao ngắn trước khi tiếp tục nhé."
+  },
+  "big": {
+    "en": "We have a big meeting this afternoon.",
+    "vi": "Chiều nay chúng tôi có một cuộc họp lớn."
+  },
+  "small": {
+    "en": "I live in a small but cozy apartment.",
+    "vi": "Tôi sống trong một căn hộ nhỏ nhưng ấm cúng."
+  },
+  "happy": {
+    "en": "I am so happy to see you again!",
+    "vi": "Tôi rất vui khi được gặp lại bạn!"
+  },
+  "sad": {
+    "en": "Don't be sad, everything will be okay.",
+    "vi": "Đừng buồn nhé, mọi chuyện rồi sẽ ổn thôi."
+  },
+  "uncle": {
+    "en": "My uncle lives near the beach.",
+    "vi": "Chú của tôi sống gần bãi biển."
+  },
+  "aunt": {
+    "en": "My aunt makes the best homemade food.",
+    "vi": "Dì tôi nấu đồ ăn nhà làm ngon nhất luôn."
+  },
+  "parent": {
+    "en": "I call my parents every weekend.",
+    "vi": "Tôi gọi điện cho bố mẹ mỗi cuối tuần."
+  },
+  "children": {
+    "en": "The children are playing happily in the yard.",
+    "vi": "Lũ trẻ đang chơi đùa vui vẻ ngoài sân."
+  },
+  "room": {
+    "en": "Please keep your room clean and tidy.",
+    "vi": "Hãy giữ phòng của bạn sạch sẽ và gọn gàng nhé."
+  },
+  "kitchen": {
+    "en": "Mom is cooking dinner in the kitchen.",
+    "vi": "Mẹ đang nấu bữa tối trong bếp."
+  },
+  "daughter": {
+    "en": "Their daughter just started first grade.",
+    "vi": "Con gái của họ vừa mới vào lớp một."
+  },
+  "son": {
+    "en": "His son loves playing football after school.",
+    "vi": "Con trai anh ấy rất thích đá bóng sau giờ học."
+  },
+  "picture": {
+    "en": "Can you take a picture of us, please?",
+    "vi": "Bạn có thể chụp giúp chúng tôi một tấm ảnh không?"
+  },
+  "box": {
+    "en": "Put those old books in this box.",
+    "vi": "Hãy đặt những cuốn sách cũ đó vào cái hộp này."
+  },
+  "doctor": {
+    "en": "You should see a doctor if you feel sick.",
+    "vi": "Bạn nên đi khám bác sĩ nếu thấy không khỏe."
+  },
+  "lawyer": {
+    "en": "She wants to become a lawyer in the future.",
+    "vi": "Cô ấy muốn trở thành luật sư trong tương lai."
+  },
+  "firefighter": {
+    "en": "The firefighter saved a cat from the tree.",
+    "vi": "Người lính cứu hỏa đã cứu một chú mèo trên cây."
+  },
+  "friend": {
+    "en": "I am meeting my best friend for coffee later.",
+    "vi": "Lát nữa tôi sẽ gặp người bạn thân đi uống cà phê."
+  },
+  "lovely": {
+    "en": "What a lovely day to go out!",
+    "vi": "Thật là một ngày đáng yêu để ra ngoài chơi!"
+  },
+  "late": {
+    "en": "Sorry I am late! The traffic was terrible.",
+    "vi": "Xin lỗi tôi đến muộn! Đường hôm nay kẹt xe quá."
+  },
+  "busy": {
+    "en": "I am a bit busy right now, can I call you back?",
+    "vi": "Bây giờ tôi hơi bận, lát nữa tôi gọi lại được không?"
+  },
+  "kind": {
+    "en": "Thank you so much, you are very kind!",
+    "vi": "Cảm ơn bạn rất nhiều, bạn thật tốt bụng!"
+  },
+  "new": {
+    "en": "I just bought a new phone yesterday.",
+    "vi": "Tôi vừa mua một chiếc điện thoại mới hôm qua."
+  },
+  "old": {
+    "en": "This old cafe has great memories for me.",
+    "vi": "Quán cà phê cũ này có rất nhiều kỷ niệm với tôi."
+  },
+  "grandfather": {
+    "en": "My grandfather loves drinking hot tea every morning.",
+    "vi": "Ông tôi rất thích uống trà nóng mỗi sáng."
+  },
+  "grandmother": {
+    "en": "We visit my grandmother every Sunday.",
+    "vi": "Chúng tôi đến thăm bà mỗi Chủ nhật."
+  },
+  "cousin": {
+    "en": "My cousin is coming to visit us next week.",
+    "vi": "Anh họ của tôi sẽ đến thăm chúng tôi vào tuần tới."
+  },
+  "classmate": {
+    "en": "I often study English with my classmates.",
+    "vi": "Tôi thường học tiếng Anh cùng các bạn cùng lớp."
+  },
+  "banana": {
+    "en": "I usually eat a banana for breakfast.",
+    "vi": "Tôi thường ăn một quả chuối vào bữa sáng."
+  },
+  "cake": {
+    "en": "Would you like a slice of birthday cake?",
+    "vi": "Bạn có muốn ăn một miếng bánh sinh nhật không?"
+  },
+  "bag": {
+    "en": "Where did I put my bag?",
+    "vi": "Tôi để cái túi của mình ở đâu rồi nhỉ?"
+  },
+  "desk": {
+    "en": "My laptop is on the desk.",
+    "vi": "Máy tính xách tay của tôi đang ở trên bàn làm việc."
+  },
+  "chair": {
+    "en": "Please have a seat on this chair.",
+    "vi": "Mời bạn ngồi xuống chiếc ghế này."
+  },
+  "shirt": {
+    "en": "That blue shirt looks really good on you!",
+    "vi": "Chiếc áo sơ mi màu xanh đó hợp với bạn lắm!"
+  },
+  "hat": {
+    "en": "Don't forget your hat, it's very sunny outside.",
+    "vi": "Đừng quên đội mũ nhé, ngoài trời nắng lắm."
+  },
+  "jeans": {
+    "en": "I love wearing comfortable jeans on weekends.",
+    "vi": "Tôi thích mặc quần bò thoải mái vào cuối tuần."
+  },
+  "pillow": {
+    "en": "This pillow is so soft and comfortable.",
+    "vi": "Chiếc gối này thật mềm và êm."
+  },
+  "sock": {
+    "en": "I can't find my other sock!",
+    "vi": "Tôi không tìm thấy chiếc tất còn lại đâu cả!"
+  },
+  "park": {
+    "en": "Let's go for a walk in the park.",
+    "vi": "Chúng ta ra công viên đi dạo đi."
+  },
+  "garden": {
+    "en": "She grows fresh flowers in her garden.",
+    "vi": "Cô ấy trồng hoa tươi trong khu vườn của mình."
+  },
+  "wardrobe": {
+    "en": "Hang your clean coat in the wardrobe.",
+    "vi": "Hãy treo chiếc áo khoác sạch của bạn vào tủ quần áo."
+  },
+  "shopping centre": {
+    "en": "We are going to the shopping centre this weekend.",
+    "vi": "Cuối tuần này chúng tôi sẽ đi trung tâm mua sắm."
+  },
+  "table": {
+    "en": "Can we book a table for two, please?",
+    "vi": "Cho chúng tôi đặt một bàn cho hai người nhé?"
+  },
+  "wall": {
+    "en": "Let's hang this family photo on the wall.",
+    "vi": "Hãy treo bức ảnh gia đình này lên tường nhé."
+  },
+  "floor": {
+    "en": "Be careful, the floor is wet.",
+    "vi": "Cẩn thận nhé, sàn nhà đang ướt đấy."
+  },
+  "sofa": {
+    "en": "I love relaxing on the sofa after work.",
+    "vi": "Tôi thích nằm thư giãn trên ghế sô pha sau giờ làm."
+  },
+  "school": {
+    "en": "What time do you go to school?",
+    "vi": "Mấy giờ bạn đi học?"
+  },
+  "work": {
+    "en": "I have to leave for work at 8 a.m.",
+    "vi": "Tôi phải rời nhà đi làm lúc 8 giờ sáng."
+  },
+  "home": {
+    "en": "Text me when you get home safely.",
+    "vi": "Nhắn tin cho tôi khi bạn về đến nhà an toàn nhé."
+  },
+  "supermarket": {
+    "en": "I need to stop by the supermarket to buy some milk.",
+    "vi": "Tôi cần ghé qua siêu thị mua một ít sữa."
+  },
+  "party": {
+    "en": "Are you coming to my birthday party tonight?",
+    "vi": "Tối nay bạn có đến dự tiệc sinh nhật của tôi không?"
+  },
+  "airport": {
+    "en": "We should arrive at the airport two hours early.",
+    "vi": "Chúng ta nên đến sân bay sớm hai tiếng."
+  },
+  "train station": {
+    "en": "Excuse me, how do I get to the train station?",
+    "vi": "Xin lỗi, cho tôi hỏi đường đến nhà ga tàu ạ?"
+  },
+  "clock": {
+    "en": "Look at the clock, it's already 10 o'clock!",
+    "vi": "Nhìn đồng hồ kìa, đã 10 giờ rồi!"
+  },
+  "class": {
+    "en": "Our English class starts at 7 p.m.",
+    "vi": "Lớp học tiếng Anh của chúng ta bắt đầu lúc 7 giờ tối."
+  },
+  "exam": {
+    "en": "Good luck on your exam tomorrow!",
+    "vi": "Chúc bạn thi tốt vào ngày mai nhé!"
+  },
+  "birthday": {
+    "en": "Happy birthday! Wishing you all the best.",
+    "vi": "Chúc mừng sinh nhật! Chúc bạn mọi điều tốt đẹp nhất."
+  },
+  "morning": {
+    "en": "Good morning! Did you sleep well?",
+    "vi": "Chào buổi sáng! Bạn có ngủ ngon không?"
+  },
+  "afternoon": {
+    "en": "Let's meet for coffee this afternoon.",
+    "vi": "Chiều nay gặp nhau uống cà phê nhé."
+  },
+  "evening": {
+    "en": "What do you usually do in the evening?",
+    "vi": "Buổi tối bạn thường làm gì?"
+  },
+  "lunchtime": {
+    "en": "I'll call you during lunchtime.",
+    "vi": "Tôi sẽ gọi cho bạn vào giờ ăn trưa nhé."
+  },
+  "night": {
+    "en": "Good night! See you tomorrow.",
+    "vi": "Chúc ngủ ngon! Hẹn gặp lại ngày mai."
+  },
+  "play": {
+    "en": "Do you want to play a game with us?",
+    "vi": "Bạn có muốn chơi một trò chơi với tụi mình không?"
+  },
+  "watch": {
+    "en": "Let's watch a movie together tonight.",
+    "vi": "Tối nay cùng nhau xem một bộ phim nhé."
+  },
+  "read": {
+    "en": "I try to read English news every day.",
+    "vi": "Tôi cố gắng đọc tin tức tiếng Anh mỗi ngày."
+  },
+  "write": {
+    "en": "Please write down your email address here.",
+    "vi": "Vui lòng ghi địa chỉ email của bạn vào đây."
+  },
+  "listen": {
+    "en": "I like to listen to music while working.",
+    "vi": "Tôi thích nghe nhạc trong lúc làm việc."
+  },
+  "speak": {
+    "en": "Could you speak a little slower, please?",
+    "vi": "Bạn có thể nói chậm hơn một chút được không?"
+  },
+  "live": {
+    "en": "Where do you live right now?",
+    "vi": "Hiện tại bạn đang sống ở đâu?"
+  },
+  "like": {
+    "en": "I really like Vietnamese street food.",
+    "vi": "Tôi rất thích đồ ăn đường phố Việt Nam."
+  },
+  "enjoy": {
+    "en": "Enjoy your meal!",
+    "vi": "Chúc bạn ăn ngon miệng!"
+  },
+  "sing": {
+    "en": "She loves to sing karaoke with her friends.",
+    "vi": "Cô ấy thích hát karaoke cùng bạn bè."
+  },
+  "dance": {
+    "en": "Everyone started to dance at the party.",
+    "vi": "Mọi người bắt đầu nhảy múa ở bữa tiệc."
+  },
+  "walk": {
+    "en": "It's close by, so we can just walk there.",
+    "vi": "Ở gần đây thôi nên chúng ta đi bộ tới được."
+  },
+  "learn": {
+    "en": "I want to learn how to speak English fluently.",
+    "vi": "Tôi muốn học cách nói tiếng Anh trôi chảy."
+  },
+  "visit": {
+    "en": "I hope to visit Da Nang this summer.",
+    "vi": "Tôi hy vọng sẽ ghé thăm Đà Nẵng vào mùa hè này."
+  },
+  "wash": {
+    "en": "Don't forget to wash your hands before eating.",
+    "vi": "Đừng quên rửa tay trước khi ăn nhé."
+  },
+  "study": {
+    "en": "I study English for 30 minutes every night.",
+    "vi": "Tôi học tiếng Anh 30 phút mỗi tối."
+  },
+  "have": {
+    "en": "Do you have time for a quick chat?",
+    "vi": "Bạn có thời gian trò chuyện nhanh một chút không?"
+  },
+  "do": {
+    "en": "What do you do for a living?",
+    "vi": "Bạn làm nghề gì?"
+  },
+  "eat": {
+    "en": "What would you like to eat for dinner?",
+    "vi": "Bữa tối bạn muốn ăn món gì?"
+  },
+  "go": {
+    "en": "Let's go grab a bite to eat!",
+    "vi": "Đi kiếm gì đó ăn nhẹ thôi!"
+  },
+  "help": {
+    "en": "Can you help me with this for a second?",
+    "vi": "Bạn giúp tôi việc này một chút được không?"
+  },
+  "drink": {
+    "en": "Remember to drink plenty of water today.",
+    "vi": "Nhớ uống nhiều nước hôm nay nhé."
+  },
+  "chess": {
+    "en": "Do you know how to play chess?",
+    "vi": "Bạn có biết chơi cờ vua không?"
+  },
+  "candy": {
+    "en": "Don't eat too much candy before dinner.",
+    "vi": "Đừng ăn quá nhiều kẹo trước bữa tối nhé."
+  },
+  "football": {
+    "en": "We play football every Saturday afternoon.",
+    "vi": "Chúng tôi đá bóng mỗi chiều thứ Bảy."
+  },
+  "dishes": {
+    "en": "I'll cook dinner and you wash the dishes!",
+    "vi": "Tôi sẽ nấu bữa tối còn bạn rửa bát đĩa nhé!"
+  },
+  "homework": {
+    "en": "Have you finished your homework yet?",
+    "vi": "Bạn đã làm xong bài tập về nhà chưa?"
+  },
+  "housework": {
+    "en": "We share the housework on weekends.",
+    "vi": "Chúng tôi chia nhau làm việc nhà vào cuối tuần."
+  },
+  "coffee": {
+    "en": "Can I get an iced milk coffee, please?",
+    "vi": "Cho tôi một ly cà phê sữa đá nhé?"
+  },
+  "swim": {
+    "en": "It's so hot today, I want to go swim.",
+    "vi": "Hôm nay nóng quá, tôi muốn đi bơi."
+  },
+  "drive": {
+    "en": "Drive safely and call me when you arrive.",
+    "vi": "Lái xe cẩn thận và gọi cho tôi khi đến nơi nhé."
+  },
+  "phone": {
+    "en": "I'll phone you as soon as I'm free.",
+    "vi": "Tôi sẽ gọi điện cho bạn ngay khi tôi rảnh."
+  },
+  "get up": {
+    "en": "What time do you usually get up?",
+    "vi": "Bạn thường thức dậy lúc mấy giờ?"
+  },
+  "teach": {
+    "en": "Can you teach me how to cook this dish?",
+    "vi": "Bạn có thể dạy tôi cách nấu món này không?"
+  },
+  "jog": {
+    "en": "I jog around the lake every morning.",
+    "vi": "Tôi chạy bộ quanh hồ mỗi sáng."
+  },
+  "buy": {
+    "en": "Where did you buy those cool shoes?",
+    "vi": "Bạn mua đôi giày đẹp đó ở đâu vậy?"
+  },
+  "water": {
+    "en": "Please water the plants while I'm away.",
+    "vi": "Nhớ tưới cây giúp tôi trong lúc tôi đi vắng nhé."
+  },
+  "meat": {
+    "en": "I prefer eating fish rather than red meat.",
+    "vi": "Tôi thích ăn cá hơn là thịt đỏ."
+  },
+  "plant": {
+    "en": "I bought a small green plant for my desk.",
+    "vi": "Tôi vừa mua một chậu cây nhỏ đặt trên bàn làm việc."
+  },
+  "weekend": {
+    "en": "Do you have any plans for the weekend?",
+    "vi": "Cuối tuần này bạn có kế hoạch gì chưa?"
+  },
+  "flat": {
+    "en": "They just moved into a new flat near the city center.",
+    "vi": "Họ vừa chuyển vào một căn hộ mới gần trung tâm."
+  },
+  "café": {
+    "en": "Let's work at that quiet café down the street.",
+    "vi": "Chúng ta ra quán cà phê yên tĩnh cuối phố làm việc đi."
+  },
+  "free time": {
+    "en": "What do you like doing in your free time?",
+    "vi": "Bạn thích làm gì vào thời gian rảnh?"
+  },
+  "ice cream": {
+    "en": "Would you like some chocolate ice cream?",
+    "vi": "Bạn có muốn ăn một ít kem sô-cô-la không?"
+  },
+  "gym": {
+    "en": "I go to the gym three times a week.",
+    "vi": "Tôi đi phòng tập gym ba lần một tuần."
+  },
+  "hospital": {
+    "en": "The nearest hospital is ten minutes away.",
+    "vi": "Bệnh viện gần nhất cách đây mười phút đi đường."
+  },
+  "rain": {
+    "en": "Take an umbrella, it looks like it's going to rain.",
+    "vi": "Mang theo ô đi nhé, trời có vẻ sắp mưa rồi."
+  },
+  "snow": {
+    "en": "Does it ever snow in your hometown?",
+    "vi": "Ở quê bạn có bao giờ rơi tuyết không?"
+  },
+  "wear": {
+    "en": "What should I wear to the interview?",
+    "vi": "Tôi nên mặc gì khi đi phỏng vấn nhỉ?"
+  },
+  "finish": {
+    "en": "Let me finish this task and I'll join you.",
+    "vi": "Để tôi làm xong việc này rồi ra với bạn ngay."
+  },
+  "sleep": {
+    "en": "I need to sleep early tonight.",
+    "vi": "Tối nay tôi cần đi ngủ sớm."
+  },
+  "understand": {
+    "en": "I understand what you mean now!",
+    "vi": "Bây giờ tôi hiểu ý bạn rồi!"
+  },
+  "rent": {
+    "en": "We want to rent a motorbike for the day.",
+    "vi": "Chúng tôi muốn thuê một chiếc xe máy trong ngày."
+  },
+  "clean": {
+    "en": "I usually clean my room on Sunday mornings.",
+    "vi": "Tôi thường dọn phòng vào sáng Chủ nhật."
+  },
+  "feed": {
+    "en": "Don't forget to feed the cat before leaving.",
+    "vi": "Đừng quên cho mèo ăn trước khi ra ngoài nhé."
+  },
+  "want": {
+    "en": "Do you want anything from the store?",
+    "vi": "Bạn có muốn mua gì ở cửa hàng không?"
+  },
+  "bank": {
+    "en": "I have to go to the bank before it closes.",
+    "vi": "Tôi phải ra ngân hàng trước khi nó đóng cửa."
+  },
+  "fruit": {
+    "en": "Fresh fruit is great for your health.",
+    "vi": "Trái cây tươi rất tốt cho sức khỏe của bạn."
+  },
+  "vegetable": {
+    "en": "You should eat more green vegetables.",
+    "vi": "Bạn nên ăn nhiều rau xanh hơn."
+  },
+  "tea": {
+    "en": "Would you like a cup of green tea?",
+    "vi": "Bạn có muốn uống một tách trà xanh không?"
+  },
+  "cinema": {
+    "en": "Let's go to the cinema this Friday night.",
+    "vi": "Tối thứ Sáu này tụi mình đi rạp chiếu phim nhé."
+  },
+  "question": {
+    "en": "Feel free to ask if you have any questions.",
+    "vi": "Cứ thoải mái hỏi nếu bạn có bất kỳ câu hỏi nào nhé."
+  },
+  "pie": {
+    "en": "This apple pie tastes amazing!",
+    "vi": "Món bánh táo này ngon tuyệt!"
+  },
+  "toy": {
+    "en": "He bought a wooden toy for his nephew.",
+    "vi": "Anh ấy mua một món đồ chơi bằng gỗ cho cháu trai."
+  },
+  "violin": {
+    "en": "She has been playing the violin since she was six.",
+    "vi": "Cô ấy đã chơi đàn vi-ô-lông từ năm sáu tuổi."
+  },
+  "window": {
+    "en": "Could you open the window for some fresh air?",
+    "vi": "Bạn mở cửa sổ cho thoáng khí một chút được không?"
+  },
+  "summer": {
+    "en": "Summer in Vietnam is very hot and sunny.",
+    "vi": "Mùa hè ở Việt Nam rất nóng và nhiều nắng."
+  },
+  "winter": {
+    "en": "I love wearing warm sweaters in the winter.",
+    "vi": "Tôi thích mặc áo len ấm áp vào mùa đông."
+  },
+  "rise": {
+    "en": "The sun rises very early in the summer.",
+    "vi": "Mặt trời mọc rất sớm vào mùa hè."
+  },
+  "set": {
+    "en": "Let's watch the sun set by the beach.",
+    "vi": "Hãy ngắm mặt trời lặn bên bờ biển nhé."
+  },
+  "leave": {
+    "en": "What time do we need to leave?",
+    "vi": "Mấy giờ chúng ta cần rời đi?"
+  },
+  "start": {
+    "en": "Let's start right away so we finish early.",
+    "vi": "Chúng ta bắt đầu ngay để làm xong sớm nhé."
+  },
+  "boil": {
+    "en": "Please boil some water for tea.",
+    "vi": "Hãy đun sôi một ít nước để pha trà nhé."
+  },
+  "see": {
+    "en": "Long time no see! How have you been?",
+    "vi": "Lâu rồi không gặp! Dạo này bạn thế nào?"
+  },
+  "hate": {
+    "en": "I hate getting stuck in traffic jams.",
+    "vi": "Tôi rất ghét bị kẹt xe."
+  },
+  "tidy": {
+    "en": "I need ten minutes to tidy up my desk.",
+    "vi": "Tôi cần mười phút để dọn dẹp lại bàn làm việc."
+  },
+  "meet": {
+    "en": "Nice to meet you! Where are you from?",
+    "vi": "Rất vui được gặp bạn! Bạn đến từ đâu?"
+  },
+  "cycle": {
+    "en": "I like to cycle to the park on weekends.",
+    "vi": "Tôi thích đạp xe ra công viên vào cuối tuần."
+  },
+  "run": {
+    "en": "Hurry up, we have to run to catch the bus!",
+    "vi": "Nhanh lên, chúng ta phải chạy để kịp xe buýt!"
+  },
+  "turn": {
+    "en": "Turn left at the next traffic light.",
+    "vi": "Rẽ trái ở đèn giao thông tiếp theo nhé."
+  },
+  "cry": {
+    "en": "That movie was so touching it made me cry.",
+    "vi": "Bộ phim đó cảm động đến mức làm tôi rơi nước mắt."
+  },
+  "sun": {
+    "en": "The sun is shining brightly today.",
+    "vi": "Hôm nay mặt trời chiếu sáng rực rỡ."
+  },
+  "world": {
+    "en": "I dream of traveling around the world.",
+    "vi": "Tôi mơ ước được đi du lịch vòng quanh thế giới."
+  },
+  "east": {
+    "en": "The sun always rises in the East.",
+    "vi": "Mặt trời luôn mọc ở phía Đông."
+  },
+  "west": {
+    "en": "The sun sets in the West every evening.",
+    "vi": "Mặt trời lặn ở phía Tây mỗi buổi chiều."
+  },
+  "spring": {
+    "en": "Spring is my favorite season because of the flowers.",
+    "vi": "Mùa xuân là mùa tôi thích nhất vì có rất nhiều hoa."
+  },
+  "autumn/fall": {
+    "en": "The weather in autumn is cool and pleasant.",
+    "vi": "Thời tiết mùa thu thật mát mẻ và dễ chịu."
+  },
+  "people": {
+    "en": "People here are really welcoming.",
+    "vi": "Mọi người ở đây thực sự rất mến khách."
+  },
+  "brother-in-law": {
+    "en": "My brother-in-law is a great cook.",
+    "vi": "Anh rể tôi nấu ăn rất ngon."
+  },
+  "sister-in-law": {
+    "en": "My sister-in-law lives in Ho Chi Minh City.",
+    "vi": "Chị dâu của tôi sống ở Thành phố Hồ Chí Minh."
+  },
+  "breakfast": {
+    "en": "Never skip breakfast, it's the most important meal!",
+    "vi": "Đừng bao giờ bỏ bữa sáng, đó là bữa quan trọng nhất đấy!"
+  },
+  "dinner": {
+    "en": "What time do you usually have dinner?",
+    "vi": "Bạn thường ăn tối lúc mấy giờ?"
+  },
+  "bedroom": {
+    "en": "My bedroom has a big window facing the park.",
+    "vi": "Phòng ngủ của tôi có một cửa sổ lớn nhìn ra công viên."
+  },
+  "cartoon": {
+    "en": "I used to watch cartoons every morning as a kid.",
+    "vi": "Hồi nhỏ tôi hay xem phim hoạt hình mỗi sáng."
+  },
+  "novel": {
+    "en": "I'm reading a really exciting detective novel.",
+    "vi": "Tôi đang đọc một cuốn tiểu thuyết trinh thám cực kỳ hấp dẫn."
+  },
+  "tree": {
+    "en": "Let's sit under the shade of that big tree.",
+    "vi": "Hãy ngồi dưới bóng mát của cái cây lớn kia đi."
+  },
+  "hot": {
+    "en": "Be careful, this soup is very hot!",
+    "vi": "Cẩn thận nhé, bát súp này nóng lắm đấy!"
+  },
+  "active": {
+    "en": "She stays active by swimming and doing yoga.",
+    "vi": "Cô ấy luôn năng động nhờ bơi lội và tập yoga."
+  },
+  "cute": {
+    "en": "Aww, your puppy is so cute!",
+    "vi": "Ôi, cún con của bạn đáng yêu quá đi!"
+  },
+  "neat": {
+    "en": "Your handwriting is super neat!",
+    "vi": "Chữ viết tay của bạn gọn gàng thật đấy!"
+  },
+  "yellow": {
+    "en": "Yellow is a bright and cheerful color.",
+    "vi": "Màu vàng là một màu sắc tươi sáng và vui vẻ."
+  },
+  "careful": {
+    "en": "Be careful when you cross the street!",
+    "vi": "Cẩn thận khi qua đường nhé!"
+  },
+  "always": {
+    "en": "You can always count on me.",
+    "vi": "Bạn luôn có thể tin tưởng vào tôi."
+  },
+  "usually": {
+    "en": "I usually go to work by motorbike.",
+    "vi": "Tôi thường đi làm bằng xe máy."
+  },
+  "often": {
+    "en": "How often do you practice speaking English?",
+    "vi": "Bạn có thường xuyên luyện nói tiếng Anh không?"
+  },
+  "sometimes": {
+    "en": "Sometimes I like to cook at home on weekends.",
+    "vi": "Thỉnh thoảng tôi thích tự nấu ăn ở nhà vào cuối tuần."
+  },
+  "hardly": {
+    "en": "I hardly ever drink soda anymore.",
+    "vi": "Tôi hiếm khi uống nước ngọt nữa."
+  },
+  "never": {
+    "en": "Never give up on your dreams!",
+    "vi": "Đừng bao giờ từ bỏ ước mơ của bạn!"
+  },
+  "flower": {
+    "en": "He bought a bouquet of flowers for his mom.",
+    "vi": "Anh ấy mua một bó hoa tặng mẹ."
+  },
+  "girl": {
+    "en": "That little girl has a bright smile.",
+    "vi": "Cô bé kia có nụ cười thật rạng rỡ."
+  },
+  "actor": {
+    "en": "Who is your favorite movie actor?",
+    "vi": "Diễn viên điện ảnh yêu thích của bạn là ai?"
+  },
+  "moment": {
+    "en": "Just a moment, I'll be right there!",
+    "vi": "Chờ một chút nhé, tôi ra ngay đây!"
+  },
+  "boy": {
+    "en": "The boy is riding his new bicycle.",
+    "vi": "Cậu bé đang đạp chiếc xe đạp mới của mình."
+  },
+  "happiness": {
+    "en": "Wishing you health and happiness always!",
+    "vi": "Chúc bạn luôn mạnh khỏe và hạnh phúc!"
+  },
+  "city": {
+    "en": "This city is so lively at night.",
+    "vi": "Thành phố này về đêm thật sôi động."
+  },
+  "artist": {
+    "en": "She is a talented artist who paints landscapes.",
+    "vi": "Cô ấy là một nghệ sĩ tài năng chuyên vẽ phong cảnh."
+  },
+  "weather": {
+    "en": "What's the weather like today?",
+    "vi": "Thời tiết hôm nay thế nào?"
+  },
+  "nice": {
+    "en": "Have a nice day!",
+    "vi": "Chúc bạn một ngày tốt lành!"
+  },
+  "good": {
+    "en": "That sounds like a really good idea!",
+    "vi": "Nghe có vẻ là một ý tưởng rất hay đấy!"
+  },
+  "great": {
+    "en": "You did a great job on this project!",
+    "vi": "Bạn đã làm rất tuyệt vời trong dự án này!"
+  },
+  "easy": {
+    "en": "English gets easier when you practice every day.",
+    "vi": "Tiếng Anh sẽ dễ dàng hơn khi bạn luyện tập mỗi ngày."
+  },
+  "beautiful": {
+    "en": "The view from here is absolutely beautiful!",
+    "vi": "Khung cảnh nhìn từ đây thực sự tuyệt đẹp!"
+  },
+  "suitable": {
+    "en": "Is 3 p.m. suitable for you?",
+    "vi": "3 giờ chiều có phù hợp với bạn không?"
+  },
+  "careless": {
+    "en": "I made a careless mistake on the test.",
+    "vi": "Tôi đã mắc một lỗi bất cẩn trong bài kiểm tra."
+  },
+  "quickly": {
+    "en": "Time flies so quickly when we're having fun!",
+    "vi": "Thời gian trôi nhanh quá khi chúng ta vui vẻ!"
+  },
+  "carefully": {
+    "en": "Please read the instructions carefully before starting.",
+    "vi": "Hãy đọc kỹ hướng dẫn cẩn thận trước khi bắt đầu nhé."
+  },
+  "carelessly": {
+    "en": "Don't drive carelessly on a rainy day.",
+    "vi": "Đừng lái xe bất cẩn vào ngày mưa nhé."
+  },
+  "fast": {
+    "en": "You type so fast!",
+    "vi": "Bạn gõ phím nhanh thật đấy!"
+  },
+  "well": {
+    "en": "She speaks English very well.",
+    "vi": "Cô ấy nói tiếng Anh rất giỏi."
+  },
+  "hard": {
+    "en": "He works very hard to support his family.",
+    "vi": "Anh ấy làm việc rất chăm chỉ để lo cho gia đình."
+  },
+  "very": {
+    "en": "Thank you very much for your help!",
+    "vi": "Cảm ơn bạn rất nhiều vì đã giúp đỡ!"
+  },
+  "quite": {
+    "en": "This restaurant is quite popular around here.",
+    "vi": "Nhà hàng này khá nổi tiếng ở khu vực quanh đây."
+  },
+  "rest": {
+    "en": "You look tired, you should get some rest.",
+    "vi": "Bạn trông có vẻ mệt rồi, nên nghỉ ngơi một chút đi."
+  },
+  "close": {
+    "en": "Please close the door behind you.",
+    "vi": "Làm ơn đóng cửa lại giúp tôi nhé."
+  },
+  "type": {
+    "en": "Give me a second to type this message.",
+    "vi": "Cho tôi một giây để gõ tin nhắn này nhé."
+  },
+  "give": {
+    "en": "Could you give me a hand with these bags?",
+    "vi": "Bạn giúp tôi xách mấy cái túi này một tay được không?"
+  },
+  "talk": {
+    "en": "Can we talk for a minute?",
+    "vi": "Chúng ta nói chuyện một phút được không?"
+  },
+  "fly": {
+    "en": "We are going to fly to Hanoi next month.",
+    "vi": "Tháng sau chúng tôi sẽ bay ra Hà Nội."
+  },
+  "stand": {
+    "en": "Please don't stand in the sun for too long.",
+    "vi": "Đừng đứng ngoài nắng lâu quá nhé."
+  },
+  "wait": {
+    "en": "Wait for me! I'll be ready in five minutes.",
+    "vi": "Đợi tôi với! Năm phút nữa tôi xong ngay."
+  },
+  "gate": {
+    "en": "I'll meet you right at the front gate.",
+    "vi": "Tôi sẽ gặp bạn ngay ở cổng trước nhé."
+  },
+  "living room": {
+    "en": "Our family gathers in the living room every evening.",
+    "vi": "Gia đình chúng tôi quây quần ở phòng khách mỗi tối."
+  },
+  "dentist": {
+    "en": "I have an appointment with the dentist tomorrow.",
+    "vi": "Ngày mai tôi có lịch hẹn với nha sĩ."
+  },
+  "letter": {
+    "en": "She wrote a sweet thank-you letter to her teacher.",
+    "vi": "Cô ấy viết một lá thư cảm ơn thật dễ thương gửi cô giáo."
+  },
+  "keyboard": {
+    "en": "I bought a wireless keyboard for my laptop.",
+    "vi": "Tôi mới mua một chiếc bàn phím không dây cho laptop."
+  },
+  "yard": {
+    "en": "There is a mango tree in our front yard.",
+    "vi": "Có một cây xoài ở sân trước nhà tôi."
+  },
+  "attend": {
+    "en": "Are you going to attend the workshop tomorrow?",
+    "vi": "Ngày mai bạn có tham dự buổi hội thảo không?"
+  },
+  "make": {
+    "en": "Let me make you a cup of coffee.",
+    "vi": "Để tôi pha cho bạn một tách cà phê nhé."
+  },
+  "mop": {
+    "en": "I need to mop the kitchen floor after cooking.",
+    "vi": "Tôi cần lau sàn bếp sau khi nấu ăn xong."
+  },
+  "shop": {
+    "en": "I prefer to shop online because it saves time.",
+    "vi": "Tôi thích mua sắm trực tuyến hơn vì tiết kiệm thời gian."
+  },
+  "sit": {
+    "en": "Come in and sit down, make yourself at home!",
+    "vi": "Vào nhà ngồi đi, cứ tự nhiên như ở nhà nhé!"
+  },
+  "build": {
+    "en": "It takes time to build good habits.",
+    "vi": "Cần có thời gian để xây dựng những thói quen tốt."
+  },
+  "love": {
+    "en": "I love spending weekends with my family.",
+    "vi": "Tôi rất yêu thích việc dành cuối tuần bên gia đình."
+  },
+  "know": {
+    "en": "Let me know if you need anything!",
+    "vi": "Cho tôi biết nếu bạn cần gì nhé!"
+  },
+  "think": {
+    "en": "What do you think about this idea?",
+    "vi": "Bạn nghĩ sao về ý tưởng này?"
+  },
+  "believe": {
+    "en": "I believe you can do it!",
+    "vi": "Tôi tin là bạn có thể làm được!"
+  },
+  "radio": {
+    "en": "My dad listens to the radio while driving.",
+    "vi": "Bố tôi hay nghe đài phát thanh khi lái xe."
+  },
+  "meeting": {
+    "en": "Sorry, I'm in a meeting right now.",
+    "vi": "Xin lỗi, hiện tại tôi đang ở trong cuộc họp."
+  },
+  "answer": {
+    "en": "That is the right answer!",
+    "vi": "Đó chính là câu trả lời đúng!"
+  },
+  "skirt": {
+    "en": "She is wearing a pretty white skirt today.",
+    "vi": "Hôm nay cô ấy mặc một chiếc váy trắng rất xinh."
+  },
+  "begin": {
+    "en": "Where should we begin?",
+    "vi": "Chúng ta nên bắt đầu từ đâu nhỉ?"
+  },
+  "break": {
+    "en": "Be careful not to break that glass!",
+    "vi": "Cẩn thận kẻo làm vỡ cái ly đó nhé!"
+  },
+  "bring": {
+    "en": "Don't forget to bring your charger.",
+    "vi": "Đừng quên mang theo cục sạc nhé."
+  },
+  "come": {
+    "en": "Do you want to come with us?",
+    "vi": "Bạn có muốn đi cùng tụi mình không?"
+  },
+  "cost": {
+    "en": "Excuse me, how much does this cost?",
+    "vi": "Xin lỗi, cái này giá bao nhiêu ạ?"
+  },
+  "cut": {
+    "en": "I need to get my hair cut this weekend.",
+    "vi": "Cuối tuần này tôi cần đi cắt tóc."
+  },
+  "draw": {
+    "en": "She can draw portraits really well.",
+    "vi": "Cô ấy có thể vẽ tranh chân dung rất đẹp."
+  },
+  "find": {
+    "en": "I can't find my keys anywhere!",
+    "vi": "Tôi tìm mãi không thấy chìa khóa đâu cả!"
+  },
+  "get": {
+    "en": "Can I get the bill, please?",
+    "vi": "Cho tôi xin hóa đơn tính tiền nhé?"
+  },
+  "hear": {
+    "en": "Sorry, I couldn't hear you clearly.",
+    "vi": "Xin lỗi, tôi nghe bạn không rõ lắm."
+  },
+  "hold": {
+    "en": "Hold on a second, please!",
+    "vi": "Chờ tôi một giây nhé!"
+  },
+  "keep": {
+    "en": "Keep going, you're doing great!",
+    "vi": "Tiếp tục cố gắng nhé, bạn đang làm rất tốt!"
+  },
+  "pay": {
+    "en": "Can I pay by card or cash?",
+    "vi": "Tôi có thể thanh toán bằng thẻ hay tiền mặt ạ?"
+  },
+  "say": {
+    "en": "How do you say this word in English?",
+    "vi": "Từ này trong tiếng Anh nói như thế nào?"
+  },
+  "sell": {
+    "en": "They sell fresh banh mi right around the corner.",
+    "vi": "Họ bán bánh mì nóng giòn ngay góc phố kia."
+  },
+  "send": {
+    "en": "I'll send you the file as soon as I get home.",
+    "vi": "Tôi sẽ gửi tệp cho bạn ngay khi tôi về đến nhà."
+  },
+  "spend": {
+    "en": "Don't spend too much time on your phone at night.",
+    "vi": "Đừng dành quá nhiều thời gian xem điện thoại vào ban đêm nhé."
+  },
+  "take": {
+    "en": "Take your time, there's no rush.",
+    "vi": "Cứ từ từ thôi, không cần vội đâu."
+  },
+  "tell": {
+    "en": "Tell me all about your trip!",
+    "vi": "Kể cho tôi nghe về chuyến đi của bạn đi!"
+  },
+  "win": {
+    "en": "I hope our team will win the match tonight!",
+    "vi": "Tôi hy vọng đội của chúng ta sẽ thắng trận tối nay!"
+  },
+  "hour": {
+    "en": "I'll be there in about an hour.",
+    "vi": "Khoảng một tiếng nữa tôi sẽ có mặt ở đó."
+  },
+  "day": {
+    "en": "How was your day?",
+    "vi": "Ngày hôm nay của bạn thế nào?"
+  },
+  "story": {
+    "en": "That's a really funny story!",
+    "vi": "Đúng là một câu chuyện rất hài hước!"
+  },
+  "vase": {
+    "en": "She put fresh roses in a glass vase.",
+    "vi": "Cô ấy cắm hoa hồng tươi vào một chiếc bình thủy tinh."
+  },
+  "movie": {
+    "en": "Have you seen any good movies lately?",
+    "vi": "Dạo này bạn có xem bộ phim nào hay không?"
+  },
+  "bill": {
+    "en": "Let's split the bill equally.",
+    "vi": "Chúng ta chia đều hóa đơn nhé."
+  },
+  "suit": {
+    "en": "He wore a sharp black suit to the wedding.",
+    "vi": "Anh ấy mặc một bộ com lê đen rất lịch lãm đi đám cưới."
+  },
+  "factory": {
+    "en": "My uncle manages a clothing factory.",
+    "vi": "Chú tôi quản lý một nhà máy may mặc."
+  },
+  "family": {
+    "en": "Family always comes first for me.",
+    "vi": "Gia đình luôn là điều quan trọng nhất với tôi."
+  },
+  "shoe": {
+    "en": "Please take off your shoes at the door.",
+    "vi": "Vui lòng cởi giày ở ngoài cửa nhé."
+  },
+  "contest": {
+    "en": "She won first prize in the English speaking contest.",
+    "vi": "Cô ấy đã giành giải nhất cuộc thi nói tiếng Anh."
+  },
+  "cold": {
+    "en": "It's pretty cold tonight, put on a jacket!",
+    "vi": "Tối nay trời khá lạnh, mặc thêm áo khoác vào nhé!"
+  },
+  "fresh": {
+    "en": "I love buying fresh vegetables at the morning market.",
+    "vi": "Tôi thích mua rau củ tươi ở chợ buổi sáng."
+  },
+  "abroad": {
+    "en": "She plans to study abroad next year.",
+    "vi": "Cô ấy dự định đi du học nước ngoài vào năm tới."
+  },
+  "chat": {
+    "en": "Let's grab a coffee and have a nice chat.",
+    "vi": "Đi uống cà phê và tán gẫu một chút nhé."
+  },
+  "fix": {
+    "en": "Can you help me fix my Wi-Fi connection?",
+    "vi": "Bạn có thể giúp tôi sửa lỗi kết nối Wi-Fi không?"
+  },
+  "stop": {
+    "en": "Let's stop here and take a quick photo.",
+    "vi": "Dừng lại ở đây chụp nhanh một tấm ảnh đi."
+  },
+  "arrive": {
+    "en": "What time does your flight arrive?",
+    "vi": "Chuyến bay của bạn mấy giờ hạ cánh?"
+  },
+  "change": {
+    "en": "Can we change our meeting to tomorrow?",
+    "vi": "Chúng ta đổi cuộc họp sang ngày mai được không?"
+  },
+  "bicycle": {
+    "en": "Riding a bicycle is great exercise.",
+    "vi": "Đạp xe đạp là một cách tập thể dục rất tốt."
+  },
+  "accident": {
+    "en": "Thankfully, nobody was hurt in the accident.",
+    "vi": "May mắn là không ai bị thương trong vụ tai nạn."
+  },
+  "police": {
+    "en": "The traffic police helped guide the cars.",
+    "vi": "Cảnh sát giao thông đã giúp điều tiết xe cộ."
+  },
+  "clothes": {
+    "en": "I need to pack my clothes for the trip.",
+    "vi": "Tôi cần xếp quần áo cho chuyến đi."
+  },
+  "game": {
+    "en": "What's your favorite video game?",
+    "vi": "Trò chơi điện tử yêu thích của bạn là gì?"
+  },
+  "receive": {
+    "en": "Did you receive my email this morning?",
+    "vi": "Sáng nay bạn đã nhận được email của tôi chưa?"
+  },
+  "search": {
+    "en": "Let me search for a good restaurant nearby.",
+    "vi": "Để tôi tìm một nhà hàng ngon ở gần đây nhé."
+  },
+  "marry": {
+    "en": "They decided to marry this coming autumn.",
+    "vi": "Họ quyết định kết hôn vào mùa thu tới."
+  },
+  "lose": {
+    "en": "Be careful not to lose your passport!",
+    "vi": "Cẩn thận đừng để mất hộ chiếu nhé!"
+  },
+  "paint": {
+    "en": "We're going to paint the living room light blue.",
+    "vi": "Chúng tôi dự định sơn phòng khách màu xanh nhạt."
+  },
+  "smoke": {
+    "en": "Excuse me, you can't smoke inside here.",
+    "vi": "Xin lỗi, bạn không được hút thuốc bên trong đây ạ."
+  },
+  "match": {
+    "en": "Did you watch the football match last night?",
+    "vi": "Tối qua bạn có xem trận đấu bóng đá không?"
+  },
+  "song": {
+    "en": "I can't stop listening to this song!",
+    "vi": "Tôi nghe mãi bài hát này không chán luôn!"
+  },
+  "essay": {
+    "en": "I have to submit my English essay by Friday.",
+    "vi": "Tôi phải nộp bài luận tiếng Anh trước thứ Sáu."
+  },
+  "minute": {
+    "en": "Give me five minutes, I'm almost done.",
+    "vi": "Cho tôi năm phút nữa nhé, tôi sắp xong rồi."
+  },
+  "key": {
+    "en": "Practice is the key to learning any language.",
+    "vi": "Luyện tập là chìa khóa để học bất kỳ ngôn ngữ nào."
+  },
+  "message": {
+    "en": "Sorry I missed your message earlier!",
+    "vi": "Xin lỗi lúc nãy tôi lỡ không thấy tin nhắn của bạn!"
+  },
+  "time": {
+    "en": "This is my first time visiting Nha Trang.",
+    "vi": "Đây là lần đầu tiên tôi đến thăm Nha Trang."
+  },
+  "return": {
+    "en": "When will you return from your business trip?",
+    "vi": "Khi nào bạn sẽ quay trở về từ chuyến công tác?"
+  },
+  "check": {
+    "en": "Let me check my schedule and get back to you.",
+    "vi": "Để tôi kiểm tra lịch rồi báo lại bạn nhé."
+  },
+  "lend": {
+    "en": "Could you lend me a pen for a second?",
+    "vi": "Bạn cho tôi mượn cây bút một lát được không?"
+  },
+  "look": {
+    "en": "You look really happy today!",
+    "vi": "Hôm nay trông bạn thật sự rất vui vẻ!"
+  },
+  "cancel": {
+    "en": "Sorry, I have to cancel our dinner tonight.",
+    "vi": "Xin lỗi nhé, tối nay tôi phải hủy bữa tối của chúng ta rồi."
+  },
+  "carry": {
+    "en": "Let me help you carry that heavy box.",
+    "vi": "Để tôi giúp bạn mang cái hộp nặng đó nhé."
+  },
+  "turn on": {
+    "en": "Could you turn on the fan, please?",
+    "vi": "Bạn bật quạt lên giúp tôi được không?"
+  },
+  "suitcase": {
+    "en": "My suitcase is way too heavy!",
+    "vi": "Cái va li của tôi nặng quá trời!"
+  },
+  "juice": {
+    "en": "Can I have a glass of fresh orange juice?",
+    "vi": "Cho tôi một ly nước cam ép tươi nhé?"
+  },
+  "heater": {
+    "en": "Please turn on the heater, it's freezing in here.",
+    "vi": "Bật máy sưởi lên giúp tôi nhé, trong này lạnh quá."
+  },
+  "partner": {
+    "en": "She is a wonderful partner to work with.",
+    "vi": "Cô ấy là một người đồng hành tuyệt vời trong công việc."
+  },
+  "tired": {
+    "en": "I'm so tired after a long day at work.",
+    "vi": "Tôi mệt rã rời sau một ngày làm việc dài."
+  },
+  "hungry": {
+    "en": "I'm starving! Are you hungry too?",
+    "vi": "Tôi đói bụng quá! Bạn cũng đói rồi đúng không?"
+  },
+  "better": {
+    "en": "I hope you feel better soon!",
+    "vi": "Tôi mong bạn sẽ sớm thấy khỏe hơn nhé!"
+  },
+  "perfect": {
+    "en": "That timing is perfect for me!",
+    "vi": "Khung giờ đó hoàn hảo với tôi luôn!"
+  },
+  "today": {
+    "en": "What are your plans for today?",
+    "vi": "Kế hoạch hôm nay của bạn là gì?"
+  },
+  "tomorrow": {
+    "en": "See you tomorrow morning!",
+    "vi": "Hẹn gặp lại bạn vào sáng mai nhé!"
+  },
+  "tonight": {
+    "en": "Are you free to hang out tonight?",
+    "vi": "Tối nay bạn có rảnh đi chơi không?"
+  },
+  "soon": {
+    "en": "Let's catch up again very soon!",
+    "vi": "Sớm gặp lại nhau trò chuyện tiếp nhé!"
+  },
+  "complete": {
+    "en": "We will complete this project by the end of the month.",
+    "vi": "Chúng tôi sẽ hoàn thành dự án này vào cuối tháng."
+  },
+  "graduate": {
+    "en": "I will graduate from university next summer.",
+    "vi": "Mùa hè năm sau tôi sẽ tốt nghiệp đại học."
+  },
+  "pass": {
+    "en": "I'm sure you will pass the test easily!",
+    "vi": "Tôi chắc chắn bạn sẽ thi đỗ dễ dàng thôi!"
+  },
+  "retire": {
+    "en": "My father is going to retire next year.",
+    "vi": "Bố tôi sẽ nghỉ hưu vào năm sau."
+  },
+  "film": {
+    "en": "That was such an inspiring film!",
+    "vi": "Đó thực sự là một bộ phim truyền cảm hứng!"
+  },
+  "guest": {
+    "en": "Welcome! Please be our guest.",
+    "vi": "Chào mừng bạn! Cứ tự nhiên như khách quý nhé."
+  },
+  "report": {
+    "en": "I'll finish the monthly report before 5 p.m.",
+    "vi": "Tôi sẽ hoàn thành báo cáo tháng trước 5 giờ chiều."
+  },
+  "project": {
+    "en": "Our new project is going really smoothly.",
+    "vi": "Dự án mới của chúng tôi đang tiến triển rất suôn sẻ."
+  }
+}

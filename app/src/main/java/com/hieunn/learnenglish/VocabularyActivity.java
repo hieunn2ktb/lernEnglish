@@ -1,6 +1,7 @@
 package com.hieunn.learnenglish;
 
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -34,6 +35,7 @@ public class VocabularyActivity extends AppCompatActivity {
 
     private TextView tvProgress, tvRemaining, tvLearned, tvMissed;
     private ProgressBar progressBar;
+    private TextToSpeech tts;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -114,6 +116,12 @@ public class VocabularyActivity extends AppCompatActivity {
 
         VocabCardAdapter adapter = new VocabCardAdapter(items);
         cardStackView.setAdapter(adapter);
+        tts = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                tts.setLanguage(java.util.Locale.US);
+                adapter.setTts(tts);
+            }
+        });
 
         android.view.View btnAiHelper = findViewById(R.id.btnAiHelper);
         if (btnAiHelper != null) {
@@ -165,5 +173,14 @@ public class VocabularyActivity extends AppCompatActivity {
         tvLearned.setText(String.valueOf(learned));
         tvMissed.setText(String.valueOf(missed));
         progressBar.setProgress(totalItems > 0 ? (swiped * 100 / totalItems) : 0);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) {
+            tts.stop();
+            tts.shutdown();
+        }
+        super.onDestroy();
     }
 }
