@@ -504,6 +504,7 @@ public class DayActivity extends AppCompatActivity {
 
         Intent intent = new Intent(this, targetActivity);
         boolean isJa = MainActivity.isJapaneseLesson(lesson);
+        intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_ID, lessonId);
         intent.putExtra(AiSpeakingActivity.EXTRA_LANGUAGE, isJa ? "ja" : "en");
         if (lesson != null && lesson.title != null) {
             intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_TOPIC, lesson.title);

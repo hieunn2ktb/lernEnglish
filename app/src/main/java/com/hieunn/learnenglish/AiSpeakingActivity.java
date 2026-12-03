@@ -32,18 +32,26 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.hieunn.learnenglish.ai.AiChatAdapter;
 import com.hieunn.learnenglish.ai.AiChatMessage;
+import com.hieunn.learnenglish.ai.AiConversationHistoryManager;
 import com.hieunn.learnenglish.ai.GeminiApiClient;
 import com.hieunn.learnenglish.ai.GeminiConfig;
+import com.hieunn.learnenglish.db.AppDatabase;
+import com.hieunn.learnenglish.db.VocabEntity;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 public class AiSpeakingActivity extends AppCompatActivity {
 
+    public static final String EXTRA_LESSON_ID = "extra_lesson_id";
     public static final String EXTRA_LANGUAGE = "extra_language"; // "en" or "ja"
     public static final String EXTRA_LESSON_TOPIC = "extra_lesson_topic";
     public static final String EXTRA_LESSON_VOCAB = "extra_lesson_vocab";
@@ -51,12 +59,28 @@ public class AiSpeakingActivity extends AppCompatActivity {
     private static final String[] LEVELS_EN = {"Cơ bản (A1-A2)", "Trung cấp (B1-B2)", "Nâng cao (C1)"};
     private static final String[] LEVELS_JA = {"Cơ bản (N5)", "Trung cấp (N4-N3)", "Nâng cao (N2)"};
 
+    private int lessonId = -1;
+    private String currentSessionId = "";
     private String currentLang = "en";
     private int currentLevelIndex = 0;
     private String currentTopic = "Giao tiếp tự do";
     private String lessonTopic = "";
     private String lessonVocab = "";
 
+    private static class LessonVocabTarget {
+        final String word;
+        final String meaning;
+        final int learnedState; // 2=mastered, 1=learning, 0=new
+
+        LessonVocabTarget(String word, String meaning, int learnedState) {
+            this.word = word;
+            this.meaning = meaning;
+            this.learnedState = learnedState;
+        }
+    }
+
+    private final List<LessonVocabTarget> lessonVocabTargets = new ArrayList<>();
+    private final Set<String> usedVocabKeys = new HashSet<>();
     private final List<String> topics = new ArrayList<>();
     private final List<AiChatMessage> messages = new ArrayList<>();
     private final List<GeminiApiClient.ChatTurn> apiHistory = new ArrayList<>();
@@ -66,11 +90,15 @@ public class AiSpeakingActivity extends AppCompatActivity {
     private EditText etMessage;
     private ImageButton btnMic;
     private ImageButton btnSend;
+    private TextView tvSubtitle;
     private TextView btnLangEn;
     private TextView btnLangJa;
     private TextView btnAutoSpeak;
     private Spinner spLevel;
     private LinearLayout layoutTopics;
+    private View layoutLessonVocabBar;
+    private TextView tvLessonVocabProgress;
+    private LinearLayout layoutLessonVocabChips;
     private View bannerApiKey;
     private View layoutStatus;
     private TextView tvStatus;
@@ -97,6 +125,7 @@ public class AiSpeakingActivity extends AppCompatActivity {
             return insets;
         });
 
+        lessonId = getIntent().getIntExtra(EXTRA_LESSON_ID, -1);
         String langExtra = getIntent().getStringExtra(EXTRA_LANGUAGE);
         if ("ja".equalsIgnoreCase(langExtra)) {
             currentLang = "ja";
@@ -110,6 +139,7 @@ public class AiSpeakingActivity extends AppCompatActivity {
             lessonVocab = extraVocab.trim();
         }
 
+        loadLessonVocabTargets();
         registerLaunchers();
         initViews();
         initTts();
@@ -119,11 +149,14 @@ public class AiSpeakingActivity extends AppCompatActivity {
         updateLanguageUI();
         updateAutoSpeakUI();
         updateApiKeyBanner();
+        renderLessonVocabChips();
 
-        if (GeminiConfig.hasApiKey(this)) {
-            startNewConversation();
-        } else {
-            addWelcomeNoKeyMessage();
+        if (!restoreLatestConversationIfAvailable()) {
+            if (GeminiConfig.hasApiKey(this)) {
+                startNewConversation(false);
+            } else {
+                addWelcomeNoKeyMessage();
+            }
         }
     }
 
@@ -162,17 +195,32 @@ public class AiSpeakingActivity extends AppCompatActivity {
         ImageButton btnSettings = findViewById(R.id.btnSettings);
         btnSettings.setOnClickListener(v -> openSettings());
 
-        ImageButton btnReset = findViewById(R.id.btnReset);
-        btnReset.setOnClickListener(v -> startNewConversation());
+        TextView btnNewChat = findViewById(R.id.btnNewChat);
+        if (btnNewChat != null) {
+            btnNewChat.setOnClickListener(v -> confirmAndStartNewConversation());
+        }
+
+        TextView btnHistory = findViewById(R.id.btnHistory);
+        if (btnHistory != null) {
+            btnHistory.setOnClickListener(v -> showConversationHistoryDialog());
+        }
 
         TextView btnEvaluate = findViewById(R.id.btnEvaluate);
         btnEvaluate.setOnClickListener(v -> evaluateSession());
+
+        tvSubtitle = findViewById(R.id.tvSubtitle);
+        if (tvSubtitle != null && !lessonTopic.isEmpty()) {
+            tvSubtitle.setText("📚 " + lessonTopic);
+        }
 
         btnLangEn = findViewById(R.id.btnLangEn);
         btnLangJa = findViewById(R.id.btnLangJa);
         btnAutoSpeak = findViewById(R.id.btnAutoSpeak);
         spLevel = findViewById(R.id.spLevel);
         layoutTopics = findViewById(R.id.layoutTopics);
+        layoutLessonVocabBar = findViewById(R.id.layoutLessonVocabBar);
+        tvLessonVocabProgress = findViewById(R.id.tvLessonVocabProgress);
+        layoutLessonVocabChips = findViewById(R.id.layoutLessonVocabChips);
         bannerApiKey = findViewById(R.id.bannerApiKey);
         layoutStatus = findViewById(R.id.layoutStatus);
         tvStatus = findViewById(R.id.tvStatus);
@@ -241,8 +289,8 @@ public class AiSpeakingActivity extends AppCompatActivity {
         boolean hadKeyBefore = GeminiConfig.hasApiKey(this);
         GeminiConfig.showSettingsDialog(this, () -> {
             updateApiKeyBanner();
-            if (!hadKeyBefore && GeminiConfig.hasApiKey(this)) {
-                startNewConversation();
+            if (!hadKeyBefore && GeminiConfig.hasApiKey(this) && messages.size() <= 1) {
+                startNewConversation(false);
             }
         });
     }
@@ -296,10 +344,11 @@ public class AiSpeakingActivity extends AppCompatActivity {
             chip.setLayoutParams(lp);
             chip.setOnClickListener(v -> {
                 if (!topic.equals(currentTopic)) {
+                    persistCurrentSession();
                     currentTopic = topic;
                     renderTopicChips();
                     if (GeminiConfig.hasApiKey(this)) {
-                        startNewConversation();
+                        startNewConversation(true);
                     }
                 }
             });
@@ -322,9 +371,10 @@ public class AiSpeakingActivity extends AppCompatActivity {
                     return;
                 }
                 if (currentLevelIndex != position) {
+                    persistCurrentSession();
                     currentLevelIndex = position;
                     if (GeminiConfig.hasApiKey(AiSpeakingActivity.this)) {
-                        startNewConversation();
+                        startNewConversation(true);
                     }
                 }
             }
@@ -343,7 +393,7 @@ public class AiSpeakingActivity extends AppCompatActivity {
         updateLanguageUI();
         setupLevelSpinner();
         if (GeminiConfig.hasApiKey(this)) {
-            startNewConversation();
+            startNewConversation(true);
         }
     }
 
@@ -562,14 +612,34 @@ public class AiSpeakingActivity extends AppCompatActivity {
                 .append(" speaking tutor for a Vietnamese learner.\n");
         sb.append("Learner level: ").append(levelLabel).append(".\n");
         sb.append("Conversation scenario/topic: ").append(currentTopic).append(".\n");
-        if (!lessonVocab.isEmpty() && currentTopic.startsWith("📚")) {
-            sb.append("Try to naturally weave in or encourage using these lesson words: ")
+        if (!lessonVocabTargets.isEmpty()) {
+            StringBuilder allTargetStr = new StringBuilder();
+            StringBuilder remainingStr = new StringBuilder();
+            int remCount = 0;
+            for (LessonVocabTarget t : lessonVocabTargets) {
+                if (allTargetStr.length() > 0) allTargetStr.append(", ");
+                allTargetStr.append(t.word);
+                if (!t.meaning.isEmpty()) allTargetStr.append(" (").append(t.meaning).append(")");
+                if (!usedVocabKeys.contains(t.word.toLowerCase(Locale.US)) && remCount < 8) {
+                    if (remainingStr.length() > 0) remainingStr.append(", ");
+                    remainingStr.append(t.word);
+                    remCount++;
+                }
+            }
+            sb.append("Target lesson vocabulary learned by the user: ").append(allTargetStr).append(".\n");
+            if (remainingStr.length() > 0) {
+                sb.append("PRIORITY: Actively steer your next question so the learner naturally uses 1-2 of these unused lesson words: ")
+                        .append(remainingStr).append(".\n");
+                sb.append("Also include at least one of these lesson words inside your 2 suggested replies in 'suggestions'!\n");
+            }
+        } else if (!lessonVocab.isEmpty()) {
+            sb.append("Try to naturally weave in and encourage using these lesson words: ")
                     .append(lessonVocab).append(".\n");
         }
         sb.append("Rules:\n");
         sb.append("1. Keep your conversational reply short (1-3 natural sentences) and end with an engaging follow-up question so the learner keeps speaking.\n");
         sb.append("2. For Japanese, use natural Japanese matching the level (polite desu/masu for N5-N4), and put plain natural Japanese in 'reply' without romaji clutter.\n");
-        sb.append("3. Evaluate the user's latest utterance gently in Vietnamese in 'feedback' (grammar, word choice, naturalness). Leave 'feedback' and 'better_sentence' empty on the very first greeting.\n");
+        sb.append("3. Evaluate the user's latest utterance gently in Vietnamese in 'feedback' (grammar, word choice, naturalness, and praise when they use lesson vocabulary). Leave 'feedback' and 'better_sentence' empty on the very first greeting.\n");
         sb.append("4. Provide 2 short, practical suggested responses in the target language in 'suggestions'.\n");
         sb.append("5. ALWAYS respond strictly as a valid JSON object with keys:\n");
         sb.append("{\n");
@@ -582,10 +652,36 @@ public class AiSpeakingActivity extends AppCompatActivity {
         return sb.toString();
     }
 
-    private void startNewConversation() {
+    private void confirmAndStartNewConversation() {
+        boolean hasUserMsgs = false;
+        for (AiChatMessage m : messages) {
+            if (m.isUser) {
+                hasUserMsgs = true;
+                break;
+            }
+        }
+        if (hasUserMsgs) {
+            persistCurrentSession();
+            new AlertDialog.Builder(this)
+                    .setTitle("💬 Cuộc trò chuyện mới")
+                    .setMessage("Cuộc trò chuyện hiện tại đã được lưu vào Lịch sử của bài này.\nBạn muốn bắt đầu cuộc trò chuyện mới ngay bây giờ?")
+                    .setPositiveButton("Tạo mới", (d, w) -> startNewConversation(true))
+                    .setNegativeButton("Hủy", null)
+                    .show();
+        } else {
+            startNewConversation(true);
+        }
+    }
+
+    private void startNewConversation(boolean forceFreshSessionId) {
         stopTts();
+        if (forceFreshSessionId || currentSessionId.isEmpty()) {
+            currentSessionId = AiConversationHistoryManager.newSessionId();
+        }
         messages.clear();
         apiHistory.clear();
+        usedVocabKeys.clear();
+        renderLessonVocabChips();
         adapter.notifyDataSetChanged();
 
         if (!GeminiConfig.hasApiKey(this)) {
@@ -593,8 +689,13 @@ public class AiSpeakingActivity extends AppCompatActivity {
             return;
         }
 
-        String kickOffPrompt = "Start the roleplay/conversation now with a warm greeting and an opening question about the topic: " + currentTopic + ".";
-        apiHistory.add(new GeminiApiClient.ChatTurn("user", kickOffPrompt));
+        StringBuilder kickOff = new StringBuilder();
+        kickOff.append("Start a brand-new conversation now with a warm greeting and an opening question about: ")
+                .append(currentTopic).append(".");
+        if (!lessonVocabTargets.isEmpty()) {
+            kickOff.append(" Invite the learner to use 1-2 of the target lesson words in their answer.");
+        }
+        apiHistory.add(new GeminiApiClient.ChatTurn("user", kickOff.toString()));
         callGeminiChat(true);
     }
 
@@ -612,12 +713,20 @@ public class AiSpeakingActivity extends AppCompatActivity {
             return;
         }
 
+        if (currentSessionId.isEmpty()) {
+            currentSessionId = AiConversationHistoryManager.newSessionId();
+        }
+
         stopTts();
         messages.add(new AiChatMessage(true, userText));
         adapter.notifyItemInserted(messages.size() - 1);
         rvChat.scrollToPosition(messages.size() - 1);
 
+        detectUsedVocabFromText(userText);
+        renderLessonVocabChips();
+
         apiHistory.add(new GeminiApiClient.ChatTurn("user", userText));
+        persistCurrentSession();
         callGeminiChat(false);
     }
 
@@ -644,6 +753,8 @@ public class AiSpeakingActivity extends AppCompatActivity {
                 adapter.notifyItemInserted(messages.size() - 1);
                 rvChat.scrollToPosition(messages.size() - 1);
 
+                persistCurrentSession();
+
                 if (GeminiConfig.isAutoSpeakEnabled(AiSpeakingActivity.this)) {
                     speakText(aiMsg.text, GeminiConfig.getSpeechRate(AiSpeakingActivity.this));
                 }
@@ -661,6 +772,247 @@ public class AiSpeakingActivity extends AppCompatActivity {
                 Toast.makeText(AiSpeakingActivity.this, errorMessage, Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    // ==================== LESSON VOCAB TRACKER & PER-LESSON HISTORY ====================
+
+    private void loadLessonVocabTargets() {
+        lessonVocabTargets.clear();
+        if (lessonId > 0) {
+            AppDatabase db = AppDatabase.getInstance(this);
+            List<VocabEntity> dbVocabs = db.vocabDao().getVocabByLessonId(lessonId);
+            Map<String, Integer> learnedStates = LearnVocabSessionManager.getWordStatesForLesson(this, lessonId);
+            if (dbVocabs != null && !dbVocabs.isEmpty()) {
+                List<LessonVocabTarget> all = new ArrayList<>();
+                for (VocabEntity v : dbVocabs) {
+                    if (v.english == null || v.english.trim().isEmpty()) continue;
+                    String w = v.english.trim();
+                    Integer st = learnedStates.get(w.toLowerCase(Locale.US));
+                    all.add(new LessonVocabTarget(w, v.vietnamese == null ? "" : v.vietnamese.trim(), st == null ? 0 : st));
+                }
+                // Prioritize words the learner has already learned/mastered (state 2 -> 1 -> 0)
+                all.sort((a, b) -> Integer.compare(b.learnedState, a.learnedState));
+                int max = Math.min(all.size(), 16);
+                for (int i = 0; i < max; i++) {
+                    lessonVocabTargets.add(all.get(i));
+                }
+                return;
+            }
+        }
+        if (!lessonVocab.isEmpty()) {
+            String[] parts = lessonVocab.split(",");
+            for (String p : parts) {
+                String w = p.trim();
+                if (!w.isEmpty()) {
+                    lessonVocabTargets.add(new LessonVocabTarget(w, "", 1));
+                }
+            }
+        }
+    }
+
+    private void recomputeUsedVocabFromMessages() {
+        usedVocabKeys.clear();
+        for (AiChatMessage m : messages) {
+            if (m.isUser) {
+                detectUsedVocabFromText(m.text);
+            }
+        }
+    }
+
+    private void detectUsedVocabFromText(String text) {
+        if (text == null || text.trim().isEmpty() || lessonVocabTargets.isEmpty()) return;
+        String lowerText = text.toLowerCase(Locale.US);
+        for (LessonVocabTarget t : lessonVocabTargets) {
+            String key = t.word.toLowerCase(Locale.US);
+            if (usedVocabKeys.contains(key)) continue;
+            if (matchesVocabWord(lowerText, key)) {
+                usedVocabKeys.add(key);
+            }
+        }
+    }
+
+    private boolean matchesVocabWord(String lowerText, String lowerTarget) {
+        if (lowerTarget.isEmpty()) return false;
+        String cleanTarget = lowerTarget.replaceAll("\\([^)]*\\)", "").trim();
+        if (cleanTarget.isEmpty()) return false;
+        if (VocabItem.isJapaneseText(cleanTarget)) {
+            String speech = VocabItem.getCleanSpeechText(cleanTarget);
+            return lowerText.contains(cleanTarget) || (!speech.isEmpty() && lowerText.contains(speech));
+        }
+        String[] variants = cleanTarget.split("/");
+        for (String v : variants) {
+            String tok = v.trim();
+            if (tok.isEmpty()) continue;
+            if (tok.startsWith("to ")) tok = tok.substring(3).trim();
+            if (tok.length() <= 2) {
+                if (Pattern.compile("\\b" + Pattern.quote(tok) + "\\b").matcher(lowerText).find()) {
+                    return true;
+                }
+            } else {
+                // Match base form or simple inflections (s, es, ed, ing)
+                if (Pattern.compile("\\b" + Pattern.quote(tok) + "(s|es|ed|d|ing)?\\b").matcher(lowerText).find()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private void renderLessonVocabChips() {
+        if (layoutLessonVocabBar == null || layoutLessonVocabChips == null) return;
+        if (lessonVocabTargets.isEmpty()) {
+            layoutLessonVocabBar.setVisibility(View.GONE);
+            return;
+        }
+        layoutLessonVocabBar.setVisibility(View.VISIBLE);
+        tvLessonVocabProgress.setText("📚 Từ mới bài học đã dùng: " + usedVocabKeys.size() + "/" + lessonVocabTargets.size() + " (chạm từ để nghe & xem nghĩa)");
+        layoutLessonVocabChips.removeAllViews();
+
+        float density = getResources().getDisplayMetrics().density;
+        int pH = (int) (10 * density);
+        int pV = (int) (5 * density);
+
+        for (LessonVocabTarget t : lessonVocabTargets) {
+            boolean used = usedVocabKeys.contains(t.word.toLowerCase(Locale.US));
+            TextView chip = new TextView(this);
+            chip.setText(used ? ("✓ " + t.word) : t.word);
+            chip.setTextSize(12);
+            chip.setTypeface(null, android.graphics.Typeface.BOLD);
+            chip.setBackgroundResource(used ? R.drawable.bg_badge_green : R.drawable.bg_badge_blue);
+            chip.setTextColor(used ? 0xFF065F46 : 0xFF3730A3);
+            chip.setPadding(pH, pV, pH, pV);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = (int) (6 * density);
+            chip.setLayoutParams(lp);
+            chip.setOnClickListener(v -> {
+                speakText(t.word, 0.9f);
+                String hint = t.meaning.isEmpty() ? t.word : (t.word + " = " + t.meaning);
+                Toast.makeText(this, "💡 " + hint, Toast.LENGTH_SHORT).show();
+            });
+            layoutLessonVocabChips.addView(chip);
+        }
+    }
+
+    private String getScopeKey() {
+        return AiConversationHistoryManager.speakingScopeKey(lessonId, currentLang);
+    }
+
+    private boolean restoreLatestConversationIfAvailable() {
+        AiConversationHistoryManager.SpeakingSession latest =
+                AiConversationHistoryManager.getLatestSpeakingSession(this, getScopeKey());
+        if (latest == null || latest.messages.isEmpty()) return false;
+        applyLoadedSession(latest);
+        return true;
+    }
+
+    private void applyLoadedSession(AiConversationHistoryManager.SpeakingSession session) {
+        stopTts();
+        currentSessionId = session.sessionId;
+        if (session.topic != null && !session.topic.isEmpty() && topics.contains(session.topic)) {
+            currentTopic = session.topic;
+            renderTopicChips();
+        }
+        currentLevelIndex = Math.max(0, Math.min(session.levelIndex, 2));
+        if (spLevel != null) {
+            isSpinnerInitialized = false;
+            spLevel.setSelection(currentLevelIndex);
+        }
+        messages.clear();
+        messages.addAll(session.messages);
+        apiHistory.clear();
+        apiHistory.addAll(session.apiHistory);
+        recomputeUsedVocabFromMessages();
+        renderLessonVocabChips();
+        adapter.notifyDataSetChanged();
+        if (!messages.isEmpty()) {
+            rvChat.scrollToPosition(messages.size() - 1);
+        }
+    }
+
+    private void persistCurrentSession() {
+        if (messages.isEmpty()) return;
+        // Don't persist the placeholder "no API key" welcome message
+        if (apiHistory.isEmpty()) return;
+        if (currentSessionId.isEmpty()) {
+            currentSessionId = AiConversationHistoryManager.newSessionId();
+        }
+
+        AiConversationHistoryManager.SpeakingSession s = new AiConversationHistoryManager.SpeakingSession();
+        s.sessionId = currentSessionId;
+        s.updatedAt = AiConversationHistoryManager.formatNow();
+        s.topic = currentTopic;
+        s.levelIndex = currentLevelIndex;
+        s.usedVocabCount = usedVocabKeys.size();
+        s.totalVocabCount = lessonVocabTargets.size();
+        s.messages = new ArrayList<>(messages);
+        s.apiHistory = new ArrayList<>(apiHistory);
+
+        // Build readable preview title from first user message or topic
+        String preview = currentTopic;
+        for (AiChatMessage m : messages) {
+            if (m.isUser && m.text != null && !m.text.trim().isEmpty()) {
+                preview = m.text.trim().replace('\n', ' ');
+                if (preview.length() > 42) preview = preview.substring(0, 42) + "...";
+                break;
+            }
+        }
+        s.title = preview;
+
+        AiConversationHistoryManager.saveOrUpdateSpeakingSession(this, getScopeKey(), s);
+    }
+
+    private void showConversationHistoryDialog() {
+        persistCurrentSession();
+        List<AiConversationHistoryManager.SpeakingSession> sessions =
+                AiConversationHistoryManager.getSpeakingSessions(this, getScopeKey());
+
+        String dialogTitle = lessonTopic.isEmpty()
+                ? "🕘 Lịch sử trò chuyện"
+                : "🕘 Lịch sử: " + lessonTopic;
+
+        if (sessions.isEmpty()) {
+            new AlertDialog.Builder(this)
+                    .setTitle(dialogTitle)
+                    .setMessage("Chưa có cuộc trò chuyện nào được lưu cho phần này.")
+                    .setPositiveButton("+ Cuộc trò chuyện mới", (d, w) -> startNewConversation(true))
+                    .setNegativeButton("Đóng", null)
+                    .show();
+            return;
+        }
+
+        String[] labels = new String[sessions.size()];
+        for (int i = 0; i < sessions.size(); i++) {
+            AiConversationHistoryManager.SpeakingSession s = sessions.get(i);
+            String currentMark = s.sessionId.equals(currentSessionId) ? "🟢 " : "💬 ";
+            String vocabInfo = s.totalVocabCount > 0
+                    ? (" • " + s.usedVocabCount + "/" + s.totalVocabCount + " từ")
+                    : "";
+            labels[i] = currentMark + s.updatedAt + " (" + s.messages.size() + " tin" + vocabInfo + ")\n" + s.title;
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle(dialogTitle)
+                .setItems(labels, (dialog, which) -> {
+                    AiConversationHistoryManager.SpeakingSession picked = sessions.get(which);
+                    applyLoadedSession(picked);
+                    Toast.makeText(this, "Đã mở lại cuộc trò chuyện (" + picked.updatedAt + ")", Toast.LENGTH_SHORT).show();
+                })
+                .setPositiveButton("+ Cuộc trò chuyện mới", (d, w) -> startNewConversation(true))
+                .setNeutralButton("Xóa lịch sử", (d, w) -> {
+                    new AlertDialog.Builder(this)
+                            .setTitle("Xóa toàn bộ lịch sử?")
+                            .setMessage("Xóa tất cả cuộc trò chuyện đã lưu của bài này?")
+                            .setPositiveButton("Xóa", (d2, w2) -> {
+                                AiConversationHistoryManager.clearSpeakingSessions(this, getScopeKey());
+                                Toast.makeText(this, "Đã xóa lịch sử trò chuyện", Toast.LENGTH_SHORT).show();
+                                startNewConversation(true);
+                            })
+                            .setNegativeButton("Hủy", null)
+                            .show();
+                })
+                .setNegativeButton("Đóng", null)
+                .show();
     }
 
     private AiChatMessage parseAiSpeakingResponse(String raw, boolean isInitialGreeting) {
@@ -746,7 +1098,7 @@ public class AiSpeakingActivity extends AppCompatActivity {
                         .setTitle("📊 Đánh giá phiên luyện nói")
                         .setMessage(summary)
                         .setPositiveButton("Tiếp tục luyện", null)
-                        .setNeutralButton("Chủ đề mới", (d, w) -> startNewConversation())
+                        .setNeutralButton("Cuộc trò chuyện mới", (d, w) -> startNewConversation(true))
                         .show();
             }
 
@@ -756,6 +1108,12 @@ public class AiSpeakingActivity extends AppCompatActivity {
                 Toast.makeText(AiSpeakingActivity.this, errorMessage, Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    @Override
+    protected void onPause() {
+        persistCurrentSession();
+        super.onPause();
     }
 
     @Override

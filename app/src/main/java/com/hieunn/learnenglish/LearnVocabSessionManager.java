@@ -37,6 +37,33 @@ public class LearnVocabSessionManager {
     }
 
     /**
+     * Trả về map (từ lowercase -> state: 2=nắm vững, 1=đang học, 0=chưa học) của bài học.
+     */
+    public static java.util.Map<String, Integer> getWordStatesForLesson(Context context, int lessonId) {
+        java.util.Map<String, Integer> map = new java.util.HashMap<>();
+        if (context == null || lessonId <= 0) return map;
+        String jsonStr = getPrefs(context).getString(KEY_SESSION_PREFIX + lessonId, null);
+        if (jsonStr == null || jsonStr.trim().isEmpty()) return map;
+        try {
+            JSONObject root = new JSONObject(jsonStr);
+            JSONArray words = root.optJSONArray("words");
+            if (words != null) {
+                for (int i = 0; i < words.length(); i++) {
+                    JSONObject w = words.optJSONObject(i);
+                    if (w == null) continue;
+                    String en = w.optString("en", "").trim().toLowerCase(java.util.Locale.US);
+                    int st = w.optInt("state", 0);
+                    if (!en.isEmpty()) {
+                        map.put(en, st);
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return map;
+    }
+
+    /**
      * Kiểm tra xem bài học có phiên học dở dang nào không
      */
     public static boolean hasSavedSession(Context context, int lessonId) {

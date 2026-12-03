@@ -45,6 +45,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Chấm điểm, sửa lỗi ngữ pháp &amp; nâng cấp câu"
@@ -53,18 +54,32 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/btnNewWriting"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_badge_mint"
+            android:gravity="center"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="+ Mới"
+            android:textColor="#047857"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginEnd="4dp" />
+
+        <TextView
             android:id="@+id/btnHistory"
             android:layout_width="wrap_content"
             android:layout_height="32dp"
             android:background="@drawable/bg_badge_gray"
             android:gravity="center"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
             android:text="Lịch sử"
             android:textColor="#374151"
             android:textSize="12sp"
             android:textStyle="bold"
-            android:layout_marginEnd="4dp" />
+            android:layout_marginEnd="2dp" />
 
         <ImageButton
             android:id="@+id/btnSettings"
@@ -183,6 +198,42 @@
                 android:textStyle="bold" />
         </LinearLayout>
     </HorizontalScrollView>
+
+    <!-- Lesson Vocabulary Progress Strip (Visible when practicing a lesson) -->
+    <LinearLayout
+        android:id="@+id/layoutWritingVocabBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#ECFDF5"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvWritingVocabProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📚 Từ mới bài học đã dùng: 0/0 (chạm để chèn vào bài)"
+            android:textColor="#065F46"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="5dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/layoutWritingVocabChips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
 
     <!-- API Key Missing Banner -->
     <LinearLayout

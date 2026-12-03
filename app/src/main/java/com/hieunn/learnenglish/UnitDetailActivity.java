@@ -359,11 +359,12 @@ public class UnitDetailActivity extends AppCompatActivity {
 
     private void openAiActivityWithUnit(Class<?> target) {
         Intent intent = new Intent(this, target);
+        intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_ID, lessonId);
         intent.putExtra(AiSpeakingActivity.EXTRA_LANGUAGE, isJapaneseUnit ? "ja" : "en");
         if (!loadedUnitTitle.isEmpty()) {
             intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_TOPIC, loadedUnitTitle);
         }
-        String wordsOnly = buildVocabWordsOnly(12);
+        String wordsOnly = buildVocabWordsOnly(20);
         if (!wordsOnly.isEmpty()) {
             intent.putExtra(AiSpeakingActivity.EXTRA_LESSON_VOCAB, wordsOnly);
         }

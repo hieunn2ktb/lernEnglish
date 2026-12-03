@@ -27,18 +27,26 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.hieunn.learnenglish.ai.AiConversationHistoryManager;
 import com.hieunn.learnenglish.ai.GeminiApiClient;
 import com.hieunn.learnenglish.ai.GeminiConfig;
+import com.hieunn.learnenglish.db.AppDatabase;
+import com.hieunn.learnenglish.db.VocabEntity;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 public class AiWritingActivity extends AppCompatActivity {
 
+    public static final String EXTRA_LESSON_ID = "extra_lesson_id";
     public static final String EXTRA_LANGUAGE = "extra_language"; // "en" or "ja"
     public static final String EXTRA_LESSON_TOPIC = "extra_lesson_topic";
     public static final String EXTRA_LESSON_VOCAB = "extra_lesson_vocab";
@@ -47,24 +55,46 @@ public class AiWritingActivity extends AppCompatActivity {
     private static final int MODE_TRANSLATE = 1;
     private static final int MODE_FREE = 2;
 
-    private static final String PREF_HISTORY = "ai_writing_history_prefs";
-    private static final String KEY_HISTORY_LIST = "history_json";
-
     private static final String[] LEVELS_EN = {"Cơ bản (A1-A2)", "Trung cấp (B1-B2)", "Nâng cao (C1)"};
     private static final String[] LEVELS_JA = {"Cơ bản (N5)", "Trung cấp (N4-N3)", "Nâng cao (N2)"};
 
+    private static class LessonVocabTarget {
+        final String word;
+        final String meaning;
+        final int learnedState;
+
+        LessonVocabTarget(String word, String meaning, int learnedState) {
+            this.word = word;
+            this.meaning = meaning;
+            this.learnedState = learnedState;
+        }
+    }
+
+    private int lessonId = -1;
+    private String currentSessionId = "";
     private String currentLang = "en";
     private int currentLevelIndex = 0;
     private int currentMode = MODE_TOPIC;
     private String lessonTopic = "";
     private String lessonVocab = "";
 
-    private String currentPromptText = "";
-    private String lastImprovedVersion = "";
+    private final List<LessonVocabTarget> lessonVocabTargets = new ArrayList<>();
+    private final Set<String> usedVocabKeys = new HashSet<>();
 
+    private String currentPromptText = "";
+    private String currentPromptHints = "";
+    private String lastImprovedVersion = "";
+    private String lastRawResultJson = "";
+    private String lastScoreLabel = "";
+    private String lastSummaryText = "";
+
+    private TextView tvSubtitle;
     private TextView btnLangEn, btnLangJa;
     private Spinner spLevel;
     private TextView chipModeTopic, chipModeTranslate, chipModeFree;
+    private View layoutWritingVocabBar;
+    private TextView tvWritingVocabProgress;
+    private LinearLayout layoutWritingVocabChips;
     private View bannerApiKey;
     private View cardPrompt;
     private TextView tvPromptBadge, tvPromptText, tvPromptHints, btnGeneratePrompt;
@@ -95,6 +125,7 @@ public class AiWritingActivity extends AppCompatActivity {
             return insets;
         });
 
+        lessonId = getIntent().getIntExtra(EXTRA_LESSON_ID, -1);
         String langExtra = getIntent().getStringExtra(EXTRA_LANGUAGE);
         if ("ja".equalsIgnoreCase(langExtra)) {
             currentLang = "ja";
@@ -108,13 +139,18 @@ public class AiWritingActivity extends AppCompatActivity {
             lessonVocab = extraVocab.trim();
         }
 
+        loadLessonVocabTargets();
         initViews();
         initTts();
         setupLevelSpinner();
         updateLanguageUI();
         updateModeUI();
         updateApiKeyBanner();
-        loadDefaultPrompt();
+        if (!restoreLatestSessionIfAvailable()) {
+            currentSessionId = AiConversationHistoryManager.newSessionId();
+            loadDefaultPrompt();
+        }
+        updateUsedVocabFromEditor(etWriting.getText().toString());
     }
 
     private void initViews() {
@@ -124,8 +160,18 @@ public class AiWritingActivity extends AppCompatActivity {
         ImageButton btnSettings = findViewById(R.id.btnSettings);
         btnSettings.setOnClickListener(v -> openSettings());
 
+        TextView btnNewWriting = findViewById(R.id.btnNewWriting);
+        if (btnNewWriting != null) {
+            btnNewWriting.setOnClickListener(v -> confirmAndStartNewWritingSession());
+        }
+
         TextView btnHistory = findViewById(R.id.btnHistory);
         btnHistory.setOnClickListener(v -> showHistoryDialog());
+
+        tvSubtitle = findViewById(R.id.tvSubtitle);
+        if (tvSubtitle != null && !lessonTopic.isEmpty()) {
+            tvSubtitle.setText("📚 " + lessonTopic);
+        }
 
         btnLangEn = findViewById(R.id.btnLangEn);
         btnLangJa = findViewById(R.id.btnLangJa);
@@ -135,6 +181,9 @@ public class AiWritingActivity extends AppCompatActivity {
         chipModeTranslate = findViewById(R.id.chipModeTranslate);
         chipModeFree = findViewById(R.id.chipModeFree);
 
+        layoutWritingVocabBar = findViewById(R.id.layoutWritingVocabBar);
+        tvWritingVocabProgress = findViewById(R.id.tvWritingVocabProgress);
+        layoutWritingVocabChips = findViewById(R.id.layoutWritingVocabChips);
         bannerApiKey = findViewById(R.id.bannerApiKey);
         cardPrompt = findViewById(R.id.cardPrompt);
         tvPromptBadge = findViewById(R.id.tvPromptBadge);
@@ -206,7 +255,9 @@ public class AiWritingActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                updateWordCount(s == null ? "" : s.toString());
+                String val = s == null ? "" : s.toString();
+                updateWordCount(val);
+                updateUsedVocabFromEditor(val);
             }
 
             @Override
@@ -310,42 +361,56 @@ public class AiWritingActivity extends AppCompatActivity {
 
     private void loadDefaultPrompt() {
         boolean isJa = "ja".equals(currentLang);
+        String targetVocabText = buildTargetVocabListForPrompt(10);
         if (currentMode == MODE_FREE) {
             currentPromptText = "";
+            currentPromptHints = "";
             return;
         }
         if (currentMode == MODE_TOPIC) {
-            if (!lessonTopic.isEmpty() && !isJa) {
-                currentPromptText = "Viết một đoạn văn ngắn (4-6 câu) về chủ đề bài học: \"" + lessonTopic + "\".";
+            if (!lessonTopic.isEmpty()) {
+                currentPromptText = isJa
+                        ? "Viết đoạn văn ngắn (3-5 câu tiếng Nhật) vận dụng từ vựng bài học \"" + lessonTopic + "\"."
+                        : "Viết một đoạn văn ngắn (4-6 câu tiếng Anh) về chủ đề bài học: \"" + lessonTopic + "\".";
                 tvPromptText.setText(currentPromptText);
-                if (!lessonVocab.isEmpty()) {
+                if (!targetVocabText.isEmpty()) {
+                    currentPromptHints = "Gợi ý từ mới bài học nên dùng: " + targetVocabText;
                     tvPromptHints.setVisibility(View.VISIBLE);
-                    tvPromptHints.setText("💡 Gợi ý từ vựng bài học nên dùng: " + lessonVocab);
+                    tvPromptHints.setText("💡 " + currentPromptHints);
                 } else {
+                    currentPromptHints = "";
                     tvPromptHints.setVisibility(View.GONE);
                 }
             } else if (isJa) {
                 currentPromptText = "Hãy viết một đoạn văn ngắn (3-5 câu tiếng Nhật) giới thiệu về bản thân và sở thích cuối tuần của bạn.";
+                currentPromptHints = "Gợi ý từ vựng: しゅみ (sở thích), しゅうまつ (cuối tuần), ～が好きです (thích...), ～をします (làm...)";
                 tvPromptText.setText(currentPromptText);
                 tvPromptHints.setVisibility(View.VISIBLE);
-                tvPromptHints.setText("💡 Gợi ý từ vựng: しゅみ (sở thích), しゅうまつ (cuối tuần), ～が好きです (thích...), ～をします (làm...)");
+                tvPromptHints.setText("💡 " + currentPromptHints);
             } else {
                 currentPromptText = "Write a short paragraph (4-6 sentences) about your daily routine and what you enjoy doing in the evening.";
+                currentPromptHints = "Gợi ý từ vựng: wake up, commute, relax, spend time with, look forward to";
                 tvPromptText.setText(currentPromptText);
                 tvPromptHints.setVisibility(View.VISIBLE);
-                tvPromptHints.setText("💡 Gợi ý từ vựng: wake up, commute, relax, spend time with, look forward to");
+                tvPromptHints.setText("💡 " + currentPromptHints);
             }
         } else {
             if (isJa) {
                 currentPromptText = "Dịch sang tiếng Nhật:\n\"Hôm nay trời đẹp nên tôi đã đi quán cà phê cùng bạn. Chúng tôi đã uống cà phê và nói chuyện rất vui.\"";
+                currentPromptHints = !targetVocabText.isEmpty()
+                        ? "Từ bài học có thể dùng: " + targetVocabText
+                        : "Gợi ý: いい天気 (trời đẹp), 友達と (cùng bạn), コーヒーを飲みました";
                 tvPromptText.setText(currentPromptText);
                 tvPromptHints.setVisibility(View.VISIBLE);
-                tvPromptHints.setText("💡 Gợi ý: いい天気 (trời đẹp), 友達と (cùng bạn), コーヒーを飲みました");
+                tvPromptHints.setText("💡 " + currentPromptHints);
             } else {
                 currentPromptText = "Dịch sang tiếng Anh:\n\"Tôi đang học tiếng Anh mỗi ngày vì tôi muốn giao tiếp tự tin hơn trong công việc và khi đi du lịch.\"";
+                currentPromptHints = !targetVocabText.isEmpty()
+                        ? "Từ bài học có thể dùng: " + targetVocabText
+                        : "Gợi ý: practice every day, communicate confidently, at work, travel abroad";
                 tvPromptText.setText(currentPromptText);
                 tvPromptHints.setVisibility(View.VISIBLE);
-                tvPromptHints.setText("💡 Gợi ý: practice every day, communicate confidently, at work, travel abroad");
+                tvPromptHints.setText("💡 " + currentPromptHints);
             }
         }
     }
@@ -355,36 +420,39 @@ public class AiWritingActivity extends AppCompatActivity {
             openSettings();
             return;
         }
-        setLoading(true, "✨ Gemini đang tạo đề bài mới phù hợp trình độ...");
+        setLoading(true, "✨ Gemini đang tạo đề bài mới phù hợp từ vựng bài học...");
 
         String langName = "ja".equals(currentLang) ? "Japanese (Tiếng Nhật)" : "English (Tiếng Anh)";
         String levelLabel = ("ja".equals(currentLang) ? LEVELS_JA : LEVELS_EN)[currentLevelIndex];
+        String targetVocabList = buildTargetVocabListForPrompt(12);
         StringBuilder userPrompt = new StringBuilder();
         if (currentMode == MODE_TOPIC) {
-            userPrompt.append("Create ONE fresh, interesting writing prompt for a Vietnamese learner practicing ")
+            userPrompt.append("Create ONE fresh, practical writing prompt for a Vietnamese learner practicing ")
                     .append(langName).append(" at level ").append(levelLabel).append(".\n");
-            if (!lessonTopic.isEmpty() && !"ja".equals(currentLang)) {
-                userPrompt.append("Optionally relate to lesson topic: ").append(lessonTopic).append(".\n");
+            if (!lessonTopic.isEmpty()) {
+                userPrompt.append("Lesson topic: ").append(lessonTopic).append(".\n");
             }
-            if (!lessonVocab.isEmpty() && !"ja".equals(currentLang)) {
-                userPrompt.append("Encourage using some of these words: ").append(lessonVocab).append(".\n");
+            if (!targetVocabList.isEmpty()) {
+                userPrompt.append("IMPORTANT: Design the prompt specifically so the learner practices using these learned lesson vocabulary words: ")
+                        .append(targetVocabList).append(".\n");
             }
             userPrompt.append("Return JSON:\n")
                     .append("{\n")
                     .append("  \"prompt\": \"Đề bài rõ ràng bằng tiếng Việt (kèm độ dài gợi ý)\",\n")
-                    .append("  \"hints\": \"4-6 từ vựng/cấu trúc gợi ý kèm nghĩa ngắn gọn\"\n")
+                    .append("  \"hints\": \"4-6 từ vựng/cấu trúc gợi ý từ bài học kèm nghĩa ngắn gọn\"\n")
                     .append("}");
         } else {
             userPrompt.append("Create ONE practical Vietnamese mini-paragraph (2-3 sentences) for a learner to translate into ")
                     .append(langName).append(" at level ").append(levelLabel).append(".\n");
-            if (!lessonVocab.isEmpty() && !"ja".equals(currentLang)) {
-                userPrompt.append("Incorporate concepts matching these words: ").append(lessonVocab).append(".\n");
+            if (!targetVocabList.isEmpty()) {
+                userPrompt.append("IMPORTANT: Naturally require translating ideas that use these learned lesson vocabulary words: ")
+                        .append(targetVocabList).append(".\n");
             }
             userPrompt.append("Return JSON:\n")
                     .append("{\n")
                     .append("  \"prompt\": \"Dịch sang ").append("ja".equals(currentLang) ? "tiếng Nhật" : "tiếng Anh")
                     .append(": \\\"...\\\"\",\n")
-                    .append("  \"hints\": \"3-5 từ vựng gợi ý quan trọng\"\n")
+                    .append("  \"hints\": \"3-5 từ vựng bài học gợi ý quan trọng\"\n")
                     .append("}");
         }
 
@@ -403,6 +471,7 @@ public class AiWritingActivity extends AppCompatActivity {
                             String h = obj.optString("hints", "").trim();
                             if (!p.isEmpty()) {
                                 currentPromptText = p;
+                                currentPromptHints = h;
                                 tvPromptText.setText(p);
                                 if (!h.isEmpty()) {
                                     tvPromptHints.setVisibility(View.VISIBLE);
@@ -411,10 +480,12 @@ public class AiWritingActivity extends AppCompatActivity {
                                     tvPromptHints.setVisibility(View.GONE);
                                 }
                                 cardResult.setVisibility(View.GONE);
+                                persistCurrentWritingSession();
                                 return;
                             }
                         }
                         currentPromptText = responseText;
+                        currentPromptHints = "";
                         tvPromptText.setText(responseText);
                         tvPromptHints.setVisibility(View.GONE);
                     }
@@ -464,6 +535,11 @@ public class AiWritingActivity extends AppCompatActivity {
         if (!currentPromptText.isEmpty() && currentMode != MODE_FREE) {
             prompt.append("Task prompt: ").append(currentPromptText).append("\n");
         }
+        String targetVocabList = buildTargetVocabListForPrompt(14);
+        if (!targetVocabList.isEmpty()) {
+            prompt.append("Lesson vocabulary learned by the user: ").append(targetVocabList)
+                    .append(". In 'summary_vi', briefly praise which lesson words were used well and suggest how to naturally use 1-2 unused ones.\n");
+        }
         prompt.append("Learner's writing:\n\"\"\"\n").append(userText).append("\n\"\"\"\n\n");
         prompt.append("Evaluate and return strictly valid JSON with this schema:\n");
         prompt.append("{\n");
@@ -499,6 +575,10 @@ public class AiWritingActivity extends AppCompatActivity {
     }
 
     private void displayGradingResult(String userText, String rawResponse) {
+        displayGradingResultInternal(userText, rawResponse, true);
+    }
+
+    private void displayGradingResultInternal(String userText, String rawResponse, boolean persistAndScroll) {
         JSONObject obj = GeminiApiClient.extractJsonObject(rawResponse);
         cardResult.setVisibility(View.VISIBLE);
         layoutCorrections.removeAllViews();
@@ -630,8 +710,13 @@ public class AiWritingActivity extends AppCompatActivity {
             tvVocabTips.setVisibility(View.GONE);
         }
 
-        saveHistoryEntry(userText, scoreText, summary, improved);
-        scrollToResult();
+        lastRawResultJson = rawResponse;
+        lastScoreLabel = scoreText;
+        lastSummaryText = summary;
+        if (persistAndScroll) {
+            persistCurrentWritingSession();
+            scrollToResult();
+        }
     }
 
     private void scrollToResult() {
@@ -645,74 +730,309 @@ public class AiWritingActivity extends AppCompatActivity {
         btnGeneratePrompt.setEnabled(!loading);
     }
 
-    private void saveHistoryEntry(String userText, String score, String summary, String improved) {
-        try {
-            SharedPreferences prefs = getSharedPreferences(PREF_HISTORY, MODE_PRIVATE);
-            JSONArray arr = new JSONArray(prefs.getString(KEY_HISTORY_LIST, "[]"));
-            JSONObject entry = new JSONObject();
-            entry.put("date", new SimpleDateFormat("dd/MM HH:mm", Locale.getDefault()).format(new Date()));
-            entry.put("lang", currentLang);
-            entry.put("score", score);
-            entry.put("original", userText);
-            entry.put("summary", summary);
-            entry.put("improved", improved);
+    // ==================== LESSON VOCAB TRACKER & PER-LESSON WRITING HISTORY ====================
 
-            JSONArray updated = new JSONArray();
-            updated.put(entry);
-            int max = Math.min(arr.length(), 14);
-            for (int i = 0; i < max; i++) {
-                updated.put(arr.get(i));
+    private void loadLessonVocabTargets() {
+        lessonVocabTargets.clear();
+        if (lessonId > 0) {
+            AppDatabase db = AppDatabase.getInstance(this);
+            List<VocabEntity> dbVocabs = db.vocabDao().getVocabByLessonId(lessonId);
+            Map<String, Integer> learnedStates = LearnVocabSessionManager.getWordStatesForLesson(this, lessonId);
+            if (dbVocabs != null && !dbVocabs.isEmpty()) {
+                List<LessonVocabTarget> all = new ArrayList<>();
+                for (VocabEntity v : dbVocabs) {
+                    if (v.english == null || v.english.trim().isEmpty()) continue;
+                    String w = v.english.trim();
+                    Integer st = learnedStates.get(w.toLowerCase(Locale.US));
+                    all.add(new LessonVocabTarget(w, v.vietnamese == null ? "" : v.vietnamese.trim(), st == null ? 0 : st));
+                }
+                all.sort((a, b) -> Integer.compare(b.learnedState, a.learnedState));
+                int max = Math.min(all.size(), 16);
+                for (int i = 0; i < max; i++) {
+                    lessonVocabTargets.add(all.get(i));
+                }
+                return;
             }
-            prefs.edit().putString(KEY_HISTORY_LIST, updated.toString()).apply();
-        } catch (Exception ignored) {
+        }
+        if (!lessonVocab.isEmpty()) {
+            for (String p : lessonVocab.split(",")) {
+                String w = p.trim();
+                if (!w.isEmpty()) lessonVocabTargets.add(new LessonVocabTarget(w, "", 1));
+            }
         }
     }
 
-    private void showHistoryDialog() {
-        try {
-            SharedPreferences prefs = getSharedPreferences(PREF_HISTORY, MODE_PRIVATE);
-            JSONArray arr = new JSONArray(prefs.getString(KEY_HISTORY_LIST, "[]"));
-            if (arr.length() == 0) {
-                Toast.makeText(this, "Chưa có lịch sử luyện viết nào.", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            String[] labels = new String[arr.length()];
-            for (int i = 0; i < arr.length(); i++) {
-                JSONObject item = arr.getJSONObject(i);
-                String flag = "ja".equals(item.optString("lang")) ? "🇯🇵" : "🇬🇧";
-                String snippet = item.optString("original", "").replace('\n', ' ');
-                if (snippet.length() > 38) snippet = snippet.substring(0, 38) + "...";
-                labels[i] = flag + " [" + item.optString("score") + "] " + item.optString("date") + "\n" + snippet;
-            }
-
-            new AlertDialog.Builder(this)
-                    .setTitle("🕘 Lịch sử luyện viết gần đây")
-                    .setItems(labels, (dialog, which) -> {
-                        JSONObject item = arr.optJSONObject(which);
-                        if (item != null) {
-                            String detail = "✍️ Bài gốc:\n" + item.optString("original")
-                                    + "\n\n🏆 Điểm: " + item.optString("score")
-                                    + "\n\n💬 Nhận xét:\n" + item.optString("summary")
-                                    + "\n\n✨ Bản cải thiện:\n" + item.optString("improved");
-                            new AlertDialog.Builder(this)
-                                    .setTitle("Chi tiết bài viết (" + item.optString("date") + ")")
-                                    .setMessage(detail)
-                                    .setPositiveButton("Đóng", null)
-                                    .setNeutralButton("Nạp lại để sửa", (d2, w2) -> {
-                                        etWriting.setText(item.optString("original"));
-                                    })
-                                    .show();
-                        }
-                    })
-                    .setNegativeButton("Đóng", null)
-                    .setNeutralButton("Xóa lịch sử", (d, w) -> {
-                        prefs.edit().remove(KEY_HISTORY_LIST).apply();
-                        Toast.makeText(this, "Đã xóa lịch sử luyện viết", Toast.LENGTH_SHORT).show();
-                    })
-                    .show();
-        } catch (Exception e) {
-            Toast.makeText(this, "Không thể đọc lịch sử.", Toast.LENGTH_SHORT).show();
+    private String buildTargetVocabListForPrompt(int max) {
+        StringBuilder sb = new StringBuilder();
+        int limit = Math.min(lessonVocabTargets.size(), max);
+        for (int i = 0; i < limit; i++) {
+            LessonVocabTarget t = lessonVocabTargets.get(i);
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(t.word);
+            if (!t.meaning.isEmpty()) sb.append(" (").append(t.meaning).append(")");
         }
+        return sb.toString();
+    }
+
+    private void updateUsedVocabFromEditor(String text) {
+        usedVocabKeys.clear();
+        String lowerText = text == null ? "" : text.toLowerCase(Locale.US);
+        for (LessonVocabTarget t : lessonVocabTargets) {
+            String key = t.word.toLowerCase(Locale.US);
+            if (matchesVocabWord(lowerText, key)) {
+                usedVocabKeys.add(key);
+            }
+        }
+        renderLessonVocabChips();
+    }
+
+    private boolean matchesVocabWord(String lowerText, String lowerTarget) {
+        if (lowerText.isEmpty() || lowerTarget.isEmpty()) return false;
+        String cleanTarget = lowerTarget.replaceAll("\\([^)]*\\)", "").trim();
+        if (cleanTarget.isEmpty()) return false;
+        if (VocabItem.isJapaneseText(cleanTarget)) {
+            String speech = VocabItem.getCleanSpeechText(cleanTarget);
+            return lowerText.contains(cleanTarget) || (!speech.isEmpty() && lowerText.contains(speech));
+        }
+        for (String v : cleanTarget.split("/")) {
+            String tok = v.trim();
+            if (tok.isEmpty()) continue;
+            if (tok.startsWith("to ")) tok = tok.substring(3).trim();
+            if (tok.length() <= 2) {
+                if (Pattern.compile("\\b" + Pattern.quote(tok) + "\\b").matcher(lowerText).find()) return true;
+            } else {
+                if (Pattern.compile("\\b" + Pattern.quote(tok) + "(s|es|ed|d|ing)?\\b").matcher(lowerText).find()) return true;
+            }
+        }
+        return false;
+    }
+
+    private void renderLessonVocabChips() {
+        if (layoutWritingVocabBar == null || layoutWritingVocabChips == null) return;
+        if (lessonVocabTargets.isEmpty()) {
+            layoutWritingVocabBar.setVisibility(View.GONE);
+            return;
+        }
+        layoutWritingVocabBar.setVisibility(View.VISIBLE);
+        tvWritingVocabProgress.setText("📚 Từ mới bài học đã dùng: " + usedVocabKeys.size() + "/" + lessonVocabTargets.size() + " (chạm từ để chèn & nghe)");
+        layoutWritingVocabChips.removeAllViews();
+
+        float density = getResources().getDisplayMetrics().density;
+        int pH = (int) (10 * density);
+        int pV = (int) (5 * density);
+
+        for (LessonVocabTarget t : lessonVocabTargets) {
+            boolean used = usedVocabKeys.contains(t.word.toLowerCase(Locale.US));
+            TextView chip = new TextView(this);
+            chip.setText(used ? ("✓ " + t.word) : t.word);
+            chip.setTextSize(12);
+            chip.setTypeface(null, android.graphics.Typeface.BOLD);
+            chip.setBackgroundResource(used ? R.drawable.bg_badge_green : R.drawable.bg_badge_blue);
+            chip.setTextColor(used ? 0xFF065F46 : 0xFF1D4ED8);
+            chip.setPadding(pH, pV, pH, pV);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = (int) (6 * density);
+            chip.setLayoutParams(lp);
+            chip.setOnClickListener(v -> {
+                insertWordIntoEditor(t.word);
+                speakSingleWord(t.word);
+                if (!t.meaning.isEmpty()) {
+                    Toast.makeText(this, "💡 " + t.word + " = " + t.meaning, Toast.LENGTH_SHORT).show();
+                }
+            });
+            layoutWritingVocabChips.addView(chip);
+        }
+    }
+
+    private void insertWordIntoEditor(String word) {
+        if (etWriting == null || word == null) return;
+        int start = Math.max(etWriting.getSelectionStart(), 0);
+        int end = Math.max(etWriting.getSelectionEnd(), 0);
+        Editable editable = etWriting.getText();
+        String prefix = (start > 0 && editable.charAt(start - 1) != ' ' && editable.charAt(start - 1) != '\n' && !"ja".equals(currentLang))
+                ? " " : "";
+        String suffix = "ja".equals(currentLang) ? "" : " ";
+        editable.replace(Math.min(start, end), Math.max(start, end), prefix + word + suffix);
+    }
+
+    private void speakSingleWord(String word) {
+        if (!isTtsReady || tts == null || word == null || word.trim().isEmpty()) return;
+        applyTtsLanguage();
+        tts.setSpeechRate(0.9f);
+        String clean = "ja".equals(currentLang) ? VocabItem.getCleanSpeechText(word) : word.trim();
+        tts.speak(clean, TextToSpeech.QUEUE_FLUSH, null, "writing_vocab_" + System.currentTimeMillis());
+    }
+
+    private String getScopeKey() {
+        return AiConversationHistoryManager.writingScopeKey(lessonId, currentLang);
+    }
+
+    private void confirmAndStartNewWritingSession() {
+        String text = etWriting.getText().toString().trim();
+        if (!text.isEmpty() || !lastRawResultJson.isEmpty()) {
+            persistCurrentWritingSession();
+            new AlertDialog.Builder(this)
+                    .setTitle("✍️ Bài viết mới")
+                    .setMessage("Bài viết hiện tại đã được lưu vào Lịch sử của bài này.\nBạn muốn tạo bài viết mới không?")
+                    .setPositiveButton("Tạo bài mới", (d, w) -> startFreshWritingSession())
+                    .setNegativeButton("Hủy", null)
+                    .show();
+        } else {
+            startFreshWritingSession();
+        }
+    }
+
+    private void startFreshWritingSession() {
+        currentSessionId = AiConversationHistoryManager.newSessionId();
+        lastRawResultJson = "";
+        lastScoreLabel = "";
+        lastSummaryText = "";
+        lastImprovedVersion = "";
+        etWriting.setText("");
+        cardResult.setVisibility(View.GONE);
+        loadDefaultPrompt();
+        updateUsedVocabFromEditor("");
+        Toast.makeText(this, "Đã tạo bài luyện viết mới!", Toast.LENGTH_SHORT).show();
+    }
+
+    private boolean restoreLatestSessionIfAvailable() {
+        AiConversationHistoryManager.WritingSession latest =
+                AiConversationHistoryManager.getLatestWritingSession(this, getScopeKey());
+        if (latest == null) return false;
+        applyWritingSession(latest);
+        return true;
+    }
+
+    private void applyWritingSession(AiConversationHistoryManager.WritingSession s) {
+        currentSessionId = s.sessionId;
+        currentMode = s.mode;
+        currentLevelIndex = Math.max(0, Math.min(s.levelIndex, 2));
+        updateModeUI();
+        if (spLevel != null) {
+            isSpinnerInitialized = false;
+            spLevel.setSelection(currentLevelIndex);
+        }
+
+        if (s.promptText != null && !s.promptText.isEmpty()) {
+            currentPromptText = s.promptText;
+            tvPromptText.setText(currentPromptText);
+        } else {
+            loadDefaultPrompt();
+        }
+        currentPromptHints = s.promptHints == null ? "" : s.promptHints;
+        if (!currentPromptHints.isEmpty() && currentMode != MODE_FREE) {
+            tvPromptHints.setVisibility(View.VISIBLE);
+            tvPromptHints.setText(currentPromptHints.startsWith("💡") ? currentPromptHints : ("💡 " + currentPromptHints));
+        } else if (currentMode != MODE_FREE && tvPromptHints.getText().length() == 0) {
+            tvPromptHints.setVisibility(View.GONE);
+        }
+
+        etWriting.setText(s.userWriting == null ? "" : s.userWriting);
+        updateWordCount(etWriting.getText().toString());
+        updateUsedVocabFromEditor(etWriting.getText().toString());
+
+        lastRawResultJson = s.rawResultJson == null ? "" : s.rawResultJson;
+        lastScoreLabel = s.scoreLabel == null ? "" : s.scoreLabel;
+        lastSummaryText = s.summary == null ? "" : s.summary;
+        lastImprovedVersion = s.improved == null ? "" : s.improved;
+
+        if (!lastRawResultJson.isEmpty()) {
+            renderGradingCardWithoutSaving(s.userWriting == null ? "" : s.userWriting, lastRawResultJson);
+        } else {
+            cardResult.setVisibility(View.GONE);
+        }
+    }
+
+    private void renderGradingCardWithoutSaving(String userText, String rawResponse) {
+        // Re-uses the exact grading renderer without re-saving or auto-scrolling away from top
+        String prevRaw = lastRawResultJson;
+        displayGradingResultInternal(userText, rawResponse, false);
+        lastRawResultJson = prevRaw;
+    }
+
+    private void persistCurrentWritingSession() {
+        String text = etWriting == null ? "" : etWriting.getText().toString().trim();
+        if (text.isEmpty() && lastRawResultJson.isEmpty()) return;
+        if (currentSessionId.isEmpty()) {
+            currentSessionId = AiConversationHistoryManager.newSessionId();
+        }
+        AiConversationHistoryManager.WritingSession s = new AiConversationHistoryManager.WritingSession();
+        s.sessionId = currentSessionId;
+        s.updatedAt = AiConversationHistoryManager.formatNow();
+        s.lang = currentLang;
+        s.mode = currentMode;
+        s.levelIndex = currentLevelIndex;
+        s.promptText = currentPromptText;
+        s.promptHints = currentPromptHints;
+        s.userWriting = text;
+        s.scoreLabel = lastScoreLabel;
+        s.summary = lastSummaryText;
+        s.improved = lastImprovedVersion;
+        s.rawResultJson = lastRawResultJson;
+        s.usedVocabCount = usedVocabKeys.size();
+        s.totalVocabCount = lessonVocabTargets.size();
+        AiConversationHistoryManager.saveOrUpdateWritingSession(this, getScopeKey(), s);
+    }
+
+    private void showHistoryDialog() {
+        persistCurrentWritingSession();
+        List<AiConversationHistoryManager.WritingSession> sessions =
+                AiConversationHistoryManager.getWritingSessions(this, getScopeKey());
+
+        String dialogTitle = lessonTopic.isEmpty()
+                ? "🕘 Lịch sử luyện viết"
+                : "🕘 Lịch sử viết: " + lessonTopic;
+
+        if (sessions.isEmpty()) {
+            new AlertDialog.Builder(this)
+                    .setTitle(dialogTitle)
+                    .setMessage("Chưa có bài viết nào được lưu cho phần này.")
+                    .setPositiveButton("+ Bài viết mới", (d, w) -> startFreshWritingSession())
+                    .setNegativeButton("Đóng", null)
+                    .show();
+            return;
+        }
+
+        String[] labels = new String[sessions.size()];
+        for (int i = 0; i < sessions.size(); i++) {
+            AiConversationHistoryManager.WritingSession s = sessions.get(i);
+            String mark = s.sessionId.equals(currentSessionId) ? "🟢 " : "✍️ ";
+            String score = (s.scoreLabel != null && !s.scoreLabel.isEmpty()) ? ("[" + s.scoreLabel + "] ") : "[Nháp] ";
+            String vocabInfo = s.totalVocabCount > 0 ? (" • " + s.usedVocabCount + "/" + s.totalVocabCount + " từ") : "";
+            String snippet = s.userWriting == null ? "" : s.userWriting.replace('\n', ' ').trim();
+            if (snippet.length() > 40) snippet = snippet.substring(0, 40) + "...";
+            labels[i] = mark + score + s.updatedAt + vocabInfo + "\n" + snippet;
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle(dialogTitle)
+                .setItems(labels, (dialog, which) -> {
+                    AiConversationHistoryManager.WritingSession picked = sessions.get(which);
+                    applyWritingSession(picked);
+                    Toast.makeText(this, "Đã mở lại bài viết (" + picked.updatedAt + ")", Toast.LENGTH_SHORT).show();
+                })
+                .setPositiveButton("+ Bài viết mới", (d, w) -> startFreshWritingSession())
+                .setNeutralButton("Xóa lịch sử", (d, w) -> {
+                    new AlertDialog.Builder(this)
+                            .setTitle("Xóa toàn bộ lịch sử viết?")
+                            .setMessage("Xóa tất cả bài viết đã lưu của bài này?")
+                            .setPositiveButton("Xóa", (d2, w2) -> {
+                                AiConversationHistoryManager.clearWritingSessions(this, getScopeKey());
+                                Toast.makeText(this, "Đã xóa lịch sử luyện viết", Toast.LENGTH_SHORT).show();
+                                startFreshWritingSession();
+                            })
+                            .setNegativeButton("Hủy", null)
+                            .show();
+                })
+                .setNegativeButton("Đóng", null)
+                .show();
+    }
+
+    @Override
+    protected void onPause() {
+        persistCurrentWritingSession();
+        super.onPause();
     }
 
     private void initTts() {
