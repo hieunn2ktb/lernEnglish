@@ -1,11 +1,16 @@
 package com.hieunn.learnenglish;
 
 import android.graphics.Typeface;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import android.media.PlaybackParams;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
@@ -33,12 +38,14 @@ import androidx.core.view.WindowInsetsCompat;
 import com.hieunn.learnenglish.ai.AiConversationHistoryManager;
 import com.hieunn.learnenglish.ai.GeminiApiClient;
 import com.hieunn.learnenglish.ai.GeminiConfig;
+import com.hieunn.learnenglish.ai.GeminiTtsHelper;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -171,12 +178,20 @@ public class AiListeningActivity extends AppCompatActivity {
     private int fillIndex = 0;
     private boolean fillShowHint = false;
 
-    // Audio / TTS state
+    // Audio / TTS state (Gemini Neural Audio + Natural-Rhythm Local TTS fallback)
     private TextToSpeech tts;
     private boolean isTtsReady = false;
+    private Voice voiceSpeaker1 = null;
+    private Voice voiceSpeaker2 = null;
+    private MediaPlayer aiMediaPlayer = null;
+    private boolean isPlayingAiAudio = false;
+    private int audioRequestToken = 0;
     private float speechRate = 0.95f;
     private boolean isPlayingSequence = false;
     private int playingLineIndex = -1;
+    private boolean isLoopEnabled = false;
+    private boolean hasPlayedWholeOnce = false;
+    private int currentLoopNumber = 1;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean isSpinnerInitialized = false;
 
@@ -197,7 +212,7 @@ public class AiListeningActivity extends AppCompatActivity {
     // Comprehension Views
     private View layoutComprehension;
     private Button btnCompPlayStop, btnCheckCompAnswers;
-    private TextView tvCompPlayStatus, btnSpeedSlow, btnSpeedNormal, btnSpeedFast;
+    private TextView tvCompContext, tvCompPlayStatus, btnSpeedSlow, btnSpeedNormal, btnSpeedFast, btnToggleLoop;
     private TextView btnToggleTranscript, btnToggleCompTranslation, tvCompScoreBanner;
     private LinearLayout layoutTranscriptContainer, layoutCompQuestions;
 
@@ -310,11 +325,13 @@ public class AiListeningActivity extends AppCompatActivity {
 
         // Comprehension
         layoutComprehension = findViewById(R.id.layoutComprehension);
+        tvCompContext = findViewById(R.id.tvCompContext);
         btnCompPlayStop = findViewById(R.id.btnCompPlayStop);
         tvCompPlayStatus = findViewById(R.id.tvCompPlayStatus);
         btnSpeedSlow = findViewById(R.id.btnSpeedSlow);
         btnSpeedNormal = findViewById(R.id.btnSpeedNormal);
         btnSpeedFast = findViewById(R.id.btnSpeedFast);
+        btnToggleLoop = findViewById(R.id.btnToggleLoop);
         btnToggleTranscript = findViewById(R.id.btnToggleTranscript);
         btnToggleCompTranslation = findViewById(R.id.btnToggleCompTranslation);
         layoutTranscriptContainer = findViewById(R.id.layoutTranscriptContainer);
@@ -391,12 +408,27 @@ public class AiListeningActivity extends AppCompatActivity {
             if (isPlayingSequence) {
                 stopAudioPlayback();
             } else {
+                // Khi bấm "Nghe lại toàn bài" -> tự động bật chế độ lặp liên tục cho tới khi bấm Dừng
+                if (hasPlayedWholeOnce) {
+                    isLoopEnabled = true;
+                    updateLoopUI();
+                }
+                currentLoopNumber = 1;
                 startComprehensionPlayback(0);
             }
         });
         btnSpeedSlow.setOnClickListener(v -> setPlaybackSpeed(0.7f));
         btnSpeedNormal.setOnClickListener(v -> setPlaybackSpeed(0.95f));
         btnSpeedFast.setOnClickListener(v -> setPlaybackSpeed(1.15f));
+        if (btnToggleLoop != null) {
+            btnToggleLoop.setOnClickListener(v -> {
+                isLoopEnabled = !isLoopEnabled;
+                updateLoopUI();
+                Toast.makeText(this,
+                        isLoopEnabled ? "🔁 Đã bật lặp lại liên tục" : "Đã tắt lặp lại",
+                        Toast.LENGTH_SHORT).show();
+            });
+        }
 
         btnToggleTranscript.setOnClickListener(v -> {
             compShowTranscript = !compShowTranscript;
@@ -462,13 +494,14 @@ public class AiListeningActivity extends AppCompatActivity {
         });
     }
 
-    // ==================== TTS ENGINE ====================
+    // ==================== AUDIO & NATURAL TTS ENGINE ====================
 
     private void initTts() {
         tts = new TextToSpeech(this, status -> {
             if (status == TextToSpeech.SUCCESS) {
                 isTtsReady = true;
                 applyTtsLanguage();
+                selectBestNaturalLocalVoices();
                 tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                     @Override
                     public void onStart(String utteranceId) {
@@ -476,14 +509,14 @@ public class AiListeningActivity extends AppCompatActivity {
 
                     @Override
                     public void onDone(String utteranceId) {
-                        if (utteranceId != null && utteranceId.startsWith("comp_seq_")) {
+                        if (utteranceId != null && utteranceId.startsWith("comp_seq_end_")) {
                             mainHandler.post(() -> onSequenceLineFinished());
                         }
                     }
 
                     @Override
                     public void onError(String utteranceId) {
-                        if (utteranceId != null && utteranceId.startsWith("comp_seq_")) {
+                        if (utteranceId != null && utteranceId.startsWith("comp_seq_end_")) {
                             mainHandler.post(() -> stopAudioPlayback());
                         }
                     }
@@ -498,26 +531,220 @@ public class AiListeningActivity extends AppCompatActivity {
         tts.setLanguage(locale);
     }
 
-    private void speakSingleText(String text, float rate, float pitch) {
-        if (!isTtsReady || tts == null || text == null || text.trim().isEmpty()) {
-            Toast.makeText(this, "Đang khởi tạo giọng đọc, vui lòng thử lại...", Toast.LENGTH_SHORT).show();
-            return;
+    /**
+     * Picks the highest-quality natural/neural voices installed on the device
+     * and assigns 2 distinct voices so multi-speaker dialogues sound natural
+     * even when offline / using local TTS fallback.
+     */
+    private void selectBestNaturalLocalVoices() {
+        if (!isTtsReady || tts == null) return;
+        try {
+            Set<Voice> voices = tts.getVoices();
+            if (voices == null || voices.isEmpty()) return;
+            String targetLang = "ja".equals(currentLang) ? "ja" : "en";
+            List<Voice> candidates = new ArrayList<>();
+            for (Voice v : voices) {
+                if (v == null || v.getLocale() == null) continue;
+                if (!targetLang.equalsIgnoreCase(v.getLocale().getLanguage())) continue;
+                if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) {
+                    continue;
+                }
+                candidates.add(v);
+            }
+            if (candidates.isEmpty()) return;
+
+            // Prefer US English / Japan Japanese, highest quality, and neural/network voices
+            candidates.sort((a, b) -> Integer.compare(scoreVoice(b, targetLang), scoreVoice(a, targetLang)));
+            voiceSpeaker1 = candidates.get(0);
+            voiceSpeaker2 = candidates.size() > 1 ? candidates.get(1) : candidates.get(0);
+            tts.setVoice(voiceSpeaker1);
+        } catch (Exception ignored) {
         }
-        stopAudioPlayback();
-        applyTtsLanguage();
-        tts.setSpeechRate(rate);
-        tts.setPitch(pitch);
-        String clean = "ja".equals(currentLang) ? VocabItem.getCleanSpeechText(text) : text.trim();
-        tts.speak(clean, TextToSpeech.QUEUE_FLUSH, null, "listen_single_" + System.currentTimeMillis());
     }
 
-    private void startComprehensionPlayback(int startIndex) {
-        if (!isTtsReady || tts == null) {
-            Toast.makeText(this, "Giọng đọc chưa sẵn sàng, vui lòng chờ 1 giây...", Toast.LENGTH_SHORT).show();
-            return;
+    private int scoreVoice(Voice v, String targetLang) {
+        int score = v.getQuality(); // 100..500
+        String name = v.getName() == null ? "" : v.getName().toLowerCase(Locale.US);
+        String country = v.getLocale() == null ? "" : v.getLocale().getCountry();
+        if ("en".equals(targetLang) && "US".equalsIgnoreCase(country)) score += 60;
+        if ("ja".equals(targetLang) && "JP".equalsIgnoreCase(country)) score += 60;
+        if (name.contains("neural") || name.contains("wavenet") || name.contains("studio")) score += 120;
+        if (name.contains("network")) score += 40;
+        if (v.getLatency() <= Voice.LATENCY_NORMAL) score += 15;
+        return score;
+    }
+
+    /**
+     * Plays a single sentence using Gemini 2.5 Natural AI Audio first (cached on disk),
+     * falling back automatically to Natural-Rhythm local TTS with clause pauses if offline.
+     */
+    private void speakSingleText(String text, float rate, float pitch) {
+        if (text == null || text.trim().isEmpty()) return;
+        stopAudioPlayback();
+        final int token = ++audioRequestToken;
+        final String clean = "ja".equals(currentLang) ? VocabItem.getCleanSpeechText(text) : text.trim();
+        final boolean slowStyle = rate <= 0.75f;
+
+        if (GeminiConfig.hasApiKey(this)) {
+            setSingleAudioButtonsLoading(true);
+            GeminiTtsHelper.synthesizeSingle(this, clean, currentLang, slowStyle, new GeminiTtsHelper.AudioCallback() {
+                @Override
+                public void onReady(File wavFile) {
+                    setSingleAudioButtonsLoading(false);
+                    if (token != audioRequestToken || isFinishing() || isDestroyed()) return;
+                    // slowStyle already speaks gently slowly; apply slight fine speed if needed
+                    float playerSpeed = slowStyle ? 0.85f : Math.max(0.7f, Math.min(1.25f, rate));
+                    playWavFile(wavFile, playerSpeed, false);
+                }
+
+                @Override
+                public void onFallbackNeeded(String reason) {
+                    setSingleAudioButtonsLoading(false);
+                    if (token != audioRequestToken || isFinishing() || isDestroyed()) return;
+                    speakLocalWithNaturalPauses(clean, rate, 0, "listen_single_" + token);
+                }
+            });
+        } else {
+            speakLocalWithNaturalPauses(clean, rate, 0, "listen_single_" + token);
         }
+    }
+
+    private void speakVocabChipInstant(String word) {
+        if (!isTtsReady || tts == null || word == null || word.trim().isEmpty()) return;
+        stopAudioPlayback();
+        applyTtsLanguage();
+        if (voiceSpeaker1 != null) {
+            try { tts.setVoice(voiceSpeaker1); } catch (Exception ignored) {}
+        }
+        tts.setSpeechRate(0.9f);
+        tts.setPitch(1.0f);
+        String clean = "ja".equals(currentLang) ? VocabItem.getCleanSpeechText(word) : word.trim();
+        tts.speak(clean, TextToSpeech.QUEUE_FLUSH, null, "vocab_chip_" + System.currentTimeMillis());
+    }
+
+    private void setSingleAudioButtonsLoading(boolean loading) {
+        if (currentMode == MODE_DICTATION && btnDictPlayNormal != null && btnDictPlaySlow != null) {
+            btnDictPlayNormal.setText(loading ? "⏳ Tạo giọng AI..." : "🔊 Nghe bình thường");
+            btnDictPlayNormal.setEnabled(!loading);
+            btnDictPlaySlow.setEnabled(!loading);
+        } else if (currentMode == MODE_FILL_BLANK && btnFillPlayNormal != null && btnFillPlaySlow != null) {
+            btnFillPlayNormal.setText(loading ? "⏳ Tạo giọng AI..." : "🔊 Nghe câu đầy đủ");
+            btnFillPlayNormal.setEnabled(!loading);
+            btnFillPlaySlow.setEnabled(!loading);
+        }
+    }
+
+    /**
+     * Plays the full comprehension dialogue.
+     * Uses Gemini 2.5 Multi-Speaker Natural Audio (2 real voices Kore + Charon with
+     * authentic conversational pauses & emotion) when API key is available, and falls back
+     * seamlessly to upgraded 2-voice local TTS with clause & turn pauses when offline.
+     */
+    private void startComprehensionPlayback(int startIndex) {
         if (compLines.isEmpty()) return;
         stopAudioPlayback();
+        final int token = ++audioRequestToken;
+
+        if (startIndex == 0 && GeminiConfig.hasApiKey(this)) {
+            isPlayingSequence = true;
+            btnCompPlayStop.setText("⏹ Hủy");
+            tvCompPlayStatus.setText("✨ Đang tạo giọng hội thoại AI tự nhiên...");
+
+            List<GeminiTtsHelper.DialogueTurn> turns = new ArrayList<>();
+            for (DialogueLine line : compLines) {
+                String clean = "ja".equals(currentLang) ? VocabItem.getCleanSpeechText(line.text) : line.text;
+                turns.add(new GeminiTtsHelper.DialogueTurn(line.speaker, clean));
+            }
+
+            GeminiTtsHelper.synthesizeDialogue(this, turns, currentLang, new GeminiTtsHelper.AudioCallback() {
+                @Override
+                public void onReady(File wavFile) {
+                    if (token != audioRequestToken || !isPlayingSequence || isFinishing() || isDestroyed()) return;
+                    playWavFile(wavFile, speechRate, true);
+                }
+
+                @Override
+                public void onFallbackNeeded(String reason) {
+                    if (token != audioRequestToken || !isPlayingSequence || isFinishing() || isDestroyed()) return;
+                    startLocalComprehensionSequence(startIndex);
+                }
+            });
+        } else {
+            startLocalComprehensionSequence(startIndex);
+        }
+    }
+
+    private void playWavFile(File wavFile, float speed, boolean isComprehensionDialogue) {
+        releaseAiMediaPlayer();
+        try {
+            aiMediaPlayer = new MediaPlayer();
+            aiMediaPlayer.setAudioAttributes(new AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .build());
+            aiMediaPlayer.setDataSource(wavFile.getAbsolutePath());
+            aiMediaPlayer.prepare();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                PlaybackParams params = aiMediaPlayer.getPlaybackParams();
+                params.setSpeed(Math.max(0.6f, Math.min(1.4f, speed)));
+                aiMediaPlayer.setPlaybackParams(params);
+            }
+            isPlayingAiAudio = true;
+            if (isComprehensionDialogue) {
+                isPlayingSequence = true;
+                btnCompPlayStop.setText("⏹ Dừng đọc");
+                String loopTag = isLoopEnabled ? (" • 🔁 Lần " + currentLoopNumber) : "";
+                tvCompPlayStatus.setText("🎙️ Đang phát giọng AI tự nhiên (" + compLines.size() + " câu)" + loopTag);
+            }
+            aiMediaPlayer.setOnCompletionListener(mp -> {
+                isPlayingAiAudio = false;
+                releaseAiMediaPlayer();
+                if (isComprehensionDialogue) {
+                    hasPlayedWholeOnce = true;
+                    if (isLoopEnabled && isPlayingSequence) {
+                        currentLoopNumber++;
+                        tvCompPlayStatus.setText("🔁 Nghỉ nhẹ... chuẩn bị lặp lần " + currentLoopNumber);
+                        mainHandler.postDelayed(() -> {
+                            if (isPlayingSequence && isLoopEnabled && !isFinishing() && !isDestroyed()) {
+                                playWavFile(wavFile, speechRate, true);
+                            }
+                        }, 1200);
+                    } else {
+                        isPlayingSequence = false;
+                        playingLineIndex = -1;
+                        btnCompPlayStop.setText("🔁 Nghe lại toàn bài");
+                        tvCompPlayStatus.setText("✅ Đã phát xong giọng AI (" + compLines.size() + " câu)");
+                    }
+                }
+            });
+            aiMediaPlayer.start();
+        } catch (Exception e) {
+            isPlayingAiAudio = false;
+            releaseAiMediaPlayer();
+            if (isComprehensionDialogue) {
+                startLocalComprehensionSequence(0);
+            }
+        }
+    }
+
+    private void releaseAiMediaPlayer() {
+        if (aiMediaPlayer != null) {
+            try {
+                if (aiMediaPlayer.isPlaying()) aiMediaPlayer.stop();
+                aiMediaPlayer.release();
+            } catch (Exception ignored) {
+            }
+            aiMediaPlayer = null;
+        }
+        isPlayingAiAudio = false;
+    }
+
+    private void startLocalComprehensionSequence(int startIndex) {
+        if (!isTtsReady || tts == null) {
+            Toast.makeText(this, "Giọng đọc chưa sẵn sàng, vui lòng chờ 1 giây...", Toast.LENGTH_SHORT).show();
+            stopAudioPlayback();
+            return;
+        }
         isPlayingSequence = true;
         playingLineIndex = Math.max(0, startIndex);
         speakCurrentSequenceLine();
@@ -531,46 +758,131 @@ public class AiListeningActivity extends AppCompatActivity {
         DialogueLine line = compLines.get(playingLineIndex);
         btnCompPlayStop.setText("⏹ Dừng đọc");
         String speakerPrefix = line.speaker.isEmpty() ? "" : (line.speaker + ": ");
+        String loopTag = isLoopEnabled ? (" • 🔁 Lần " + currentLoopNumber) : "";
         tvCompPlayStatus.setText("🔊 Đang đọc câu " + (playingLineIndex + 1) + "/" + compLines.size()
-                + (speakerPrefix.isEmpty() ? "" : " (" + line.speaker + ")"));
+                + (speakerPrefix.isEmpty() ? "" : " (" + line.speaker + ")") + loopTag);
         if (compShowTranscript) {
             renderTranscriptView();
         }
 
-        applyTtsLanguage();
-        tts.setSpeechRate(speechRate);
-        // Subtle pitch distinction for multi-speaker dialogues
-        float pitch = (playingLineIndex % 2 == 1) ? 1.12f : 0.98f;
-        tts.setPitch(pitch);
         String clean = "ja".equals(currentLang) ? VocabItem.getCleanSpeechText(line.text) : line.text;
-        tts.speak(clean, TextToSpeech.QUEUE_FLUSH, null, "comp_seq_" + playingLineIndex + "_" + System.currentTimeMillis());
+        int speakerSlot = playingLineIndex % 2;
+        String endId = "comp_seq_end_" + playingLineIndex + "_" + System.currentTimeMillis();
+        speakLocalWithNaturalPauses(clean, speechRate, speakerSlot, endId);
+    }
+
+    /**
+     * Speaks text via Android TTS split into natural punctuation phrases with real
+     * silent pauses between commas, clauses, and sentences so it doesn't rush robotically.
+     */
+    private void speakLocalWithNaturalPauses(String text, float rate, int speakerSlot, String finalUtteranceId) {
+        if (!isTtsReady || tts == null || text == null || text.trim().isEmpty()) return;
+        applyTtsLanguage();
+        Voice chosen = (speakerSlot == 1 && voiceSpeaker2 != null) ? voiceSpeaker2 : voiceSpeaker1;
+        if (chosen != null) {
+            try { tts.setVoice(chosen); } catch (Exception ignored) {}
+        }
+        // Slightly calmer natural rate for local TTS so phrasing breathes better
+        float adjustedRate = Math.max(0.62f, Math.min(1.2f, rate * 0.94f));
+        tts.setSpeechRate(adjustedRate);
+        // Only apply minimal subtle pitch difference if both speakers share the exact same voice
+        boolean sameVoice = (voiceSpeaker1 == null || voiceSpeaker2 == null || voiceSpeaker1.equals(voiceSpeaker2));
+        tts.setPitch(sameVoice && speakerSlot == 1 ? 1.05f : 1.0f);
+
+        List<String> segments = splitIntoNaturalPhrases(text.trim());
+        if (segments.isEmpty()) return;
+
+        float pauseScale = 1.0f / Math.max(0.75f, adjustedRate);
+        for (int i = 0; i < segments.size(); i++) {
+            String seg = segments.get(i);
+            boolean isLast = (i == segments.size() - 1);
+            int queueMode = (i == 0) ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD;
+            String uttId = isLast ? finalUtteranceId : ("seg_" + i + "_" + System.currentTimeMillis());
+            tts.speak(seg, queueMode, null, uttId);
+
+            if (!isLast) {
+                long pauseMs = Math.round(computePauseMsForSegment(seg) * pauseScale);
+                tts.playSilentUtterance(pauseMs, TextToSpeech.QUEUE_ADD, "sil_" + i + "_" + System.currentTimeMillis());
+            }
+        }
+    }
+
+    private List<String> splitIntoNaturalPhrases(String text) {
+        List<String> result = new ArrayList<>();
+        // Split after punctuation marks while keeping punctuation attached for proper intonation
+        Matcher m = Pattern.compile("[^,.;:!?—、。？！]+[,.;:!?—、。？！]*").matcher(text);
+        while (m.find()) {
+            String part = m.group().trim();
+            if (!part.isEmpty()) {
+                result.add(part);
+            }
+        }
+        if (result.isEmpty() && !text.trim().isEmpty()) {
+            result.add(text.trim());
+        }
+        return result;
+    }
+
+    private long computePauseMsForSegment(String segment) {
+        if (segment.endsWith("...") || segment.endsWith("…")) return 480L;
+        if (segment.endsWith(".") || segment.endsWith("?") || segment.endsWith("!")
+                || segment.endsWith("。") || segment.endsWith("？") || segment.endsWith("！")) {
+            return 440L;
+        }
+        if (segment.endsWith(";") || segment.endsWith(":") || segment.endsWith("—")) {
+            return 320L;
+        }
+        if (segment.endsWith(",") || segment.endsWith("、")) {
+            return 230L;
+        }
+        return 180L;
     }
 
     private void onSequenceLineFinished() {
         if (!isPlayingSequence) return;
         playingLineIndex++;
         if (playingLineIndex < compLines.size()) {
-            mainHandler.postDelayed(this::speakCurrentSequenceLine, 350);
+            // Natural conversational turn-taking pause (750ms scaled by speed)
+            long turnPause = Math.round(750f / Math.max(0.75f, speechRate));
+            mainHandler.postDelayed(this::speakCurrentSequenceLine, turnPause);
         } else {
-            isPlayingSequence = false;
-            playingLineIndex = -1;
-            btnCompPlayStop.setText("▶ Nghe lại toàn bài");
-            tvCompPlayStatus.setText("✅ Đã phát xong (" + compLines.size() + " câu)");
-            if (compShowTranscript) {
-                renderTranscriptView();
+            hasPlayedWholeOnce = true;
+            if (isLoopEnabled) {
+                playingLineIndex = 0;
+                currentLoopNumber++;
+                tvCompPlayStatus.setText("🔁 Nghỉ nhẹ... chuẩn bị lặp lần " + currentLoopNumber);
+                if (compShowTranscript) {
+                    renderTranscriptView();
+                }
+                mainHandler.postDelayed(() -> {
+                    if (isPlayingSequence && isLoopEnabled && !isFinishing() && !isDestroyed()) {
+                        speakCurrentSequenceLine();
+                    }
+                }, 1200);
+            } else {
+                isPlayingSequence = false;
+                playingLineIndex = -1;
+                btnCompPlayStop.setText("🔁 Nghe lại toàn bài");
+                tvCompPlayStatus.setText("✅ Đã phát xong (" + compLines.size() + " câu)");
+                if (compShowTranscript) {
+                    renderTranscriptView();
+                }
             }
         }
     }
 
     private void stopAudioPlayback() {
+        audioRequestToken++;
         mainHandler.removeCallbacksAndMessages(null);
         isPlayingSequence = false;
         playingLineIndex = -1;
+        releaseAiMediaPlayer();
+        setSingleAudioButtonsLoading(false);
         if (tts != null) {
             tts.stop();
         }
         if (btnCompPlayStop != null) {
-            btnCompPlayStop.setText("▶ Nghe toàn bài");
+            btnCompPlayStop.setText(hasPlayedWholeOnce ? "🔁 Nghe lại toàn bài" : "▶ Nghe toàn bài");
         }
         if (tvCompPlayStatus != null && !compLines.isEmpty()) {
             tvCompPlayStatus.setText("Sẵn sàng • " + compLines.size() + " câu");
@@ -580,10 +892,23 @@ public class AiListeningActivity extends AppCompatActivity {
         }
     }
 
+    private void updateLoopUI() {
+        if (btnToggleLoop == null) return;
+        btnToggleLoop.setText(isLoopEnabled ? "🔁 Lặp: Bật" : "🔁 Lặp");
+        styleSmallChip(btnToggleLoop, isLoopEnabled);
+    }
+
     private void setPlaybackSpeed(float rate) {
         speechRate = rate;
         updateSpeedUI();
-        if (isPlayingSequence && playingLineIndex >= 0) {
+        if (isPlayingAiAudio && aiMediaPlayer != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            try {
+                PlaybackParams params = aiMediaPlayer.getPlaybackParams();
+                params.setSpeed(Math.max(0.6f, Math.min(1.4f, speechRate)));
+                aiMediaPlayer.setPlaybackParams(params);
+            } catch (Exception ignored) {
+            }
+        } else if (isPlayingSequence && playingLineIndex >= 0) {
             speakCurrentSequenceLine();
         }
     }
@@ -730,28 +1055,34 @@ public class AiListeningActivity extends AppCompatActivity {
         String userPrompt;
 
         if (currentMode == MODE_COMPREHENSION) {
-            systemPrompt = "You are a professional " + langName + " listening exam designer for Vietnamese learners.\n"
+            String sampleSpeakers = isJa ? "Yuki & Kenji" : "Anna & Ben";
+            systemPrompt = "You are an expert " + langName + " scriptwriter and listening exam designer (IELTS/TOEIC/JLPT quality) for Vietnamese learners.\n"
                     + "Respond ONLY with a valid JSON object matching this exact schema:\n"
                     + "{\n"
-                    + "  \"title\": \"Short Vietnamese title for this listening passage\",\n"
+                    + "  \"title\": \"Short natural Vietnamese title for the story\",\n"
+                    + "  \"context\": \"1 short Vietnamese sentence describing the exact scene (who is talking, where they are, and what they are doing)\",\n"
                     + "  \"lines\": [\n"
-                    + "    {\"speaker\": \"A\", \"text\": \"Natural sentence in " + langName + "\", \"translation\": \"Vietnamese translation\"}\n"
+                    + "    {\"speaker\": \"Anna\", \"text\": \"Natural conversational turn in " + langName + "\", \"translation\": \"Natural Vietnamese translation\"}\n"
                     + "  ],\n"
                     + "  \"questions\": [\n"
-                    + "    {\"question\": \"Question in Vietnamese (or simple " + langName + ")\", \"options\": [\"Option 1\", \"Option 2\", \"Option 3\", \"Option 4\"], \"correctIndex\": 0, \"explanation\": \"Short explanation in Vietnamese\"}\n"
+                    + "    {\"question\": \"Question in Vietnamese\", \"options\": [\"Option 1\", \"Option 2\", \"Option 3\", \"Option 4\"], \"correctIndex\": 0, \"explanation\": \"Short clear explanation in Vietnamese\"}\n"
                     + "  ]\n"
                     + "}\n"
-                    + "STRICT RULES:\n"
-                    + "- Create 5 to 6 natural spoken lines (short everyday dialogue between two speakers like Anna/Ben or A/B).\n"
-                    + "- Create exactly 3 or 4 multiple-choice questions with 4 distinct options each (do NOT prefix A/B/C/D inside option text).\n"
-                    + "- correctIndex must be 0, 1, 2, or 3.\n"
-                    + "- " + (isJa ? "Write Japanese lines naturally using level-appropriate Hiragana/Katakana/Kanji (no romaji)."
+                    + "CRITICAL STORY COHERENCE RULES (MUST OBEY):\n"
+                    + "1. ONE COHERENT REAL-LIFE STORY: Pick ONE concrete, relatable everyday situation (e.g., looking at a photo together, talking at a coffee shop, shopping, meeting a friend's family, talking about a trip) with a clear beginning, logical middle, and natural ending.\n"
+                    + "2. STRICT LOGICAL FLOW: Every single reply MUST directly respond to or build on what the previous speaker just said. NEVER jump suddenly to an unrelated topic! NEVER say random disconnected statements!\n"
+                    + "3. CLEAR PRONOUNS: NEVER use 'he', 'she', 'they', or 'it' unless the person or thing was explicitly introduced first (e.g., introduce 'my brother and sister' before saying 'He is tall and she is short').\n"
+                    + "4. DO NOT STUFF VOCABULARY: From the optional lesson vocabulary list, pick ONLY 3 to 5 words that fit the story 100% naturally. IGNORE all other words that do not fit! Natural human conversation is FAR more important than squeezing in extra vocabulary words.\n"
+                    + "5. Write 6 to 8 natural conversational turns between two named speakers (like " + sampleSpeakers + ", do NOT use robotic 'A'/'B'). Each turn should sound like real spoken " + langName + " (1-2 natural sentences).\n"
+                    + "6. Create 3 or 4 comprehension questions with 4 distinct options each (no A/B/C/D prefix inside options, correctIndex 0-3).\n"
+                    + "7. " + (isJa ? "Write Japanese naturally in level-appropriate Hiragana/Katakana/Kanji (no romaji)."
                     : "Write strictly natural English ONLY (no Japanese characters).");
 
-            userPrompt = "Create a fresh listening comprehension dialogue.\n"
+            userPrompt = "Write ONE cohesive, realistic listening dialogue story.\n"
                     + "Level: " + level + "\n"
                     + topicCtx + "\n"
-                    + (vocabList.isEmpty() ? "" : "MUST naturally weave in several of these lesson vocabulary words: " + vocabList + "\n")
+                    + (vocabList.isEmpty() ? "" : "Optional lesson vocabulary (pick ONLY 3-5 words that fit your single story naturally; SKIP the rest): " + vocabList + "\n")
+                    + "Double-check before responding: does every line logically follow the previous line like a real conversation?\n"
                     + "Variation seed: " + System.currentTimeMillis();
         } else if (currentMode == MODE_DICTATION) {
             systemPrompt = "You are a " + langName + " dictation listening coach for Vietnamese learners.\n"
@@ -759,19 +1090,20 @@ public class AiListeningActivity extends AppCompatActivity {
                     + "{\n"
                     + "  \"title\": \"Short Vietnamese title\",\n"
                     + "  \"sentences\": [\n"
-                    + "    {\"text\": \"Clear natural sentence in " + langName + " (6-12 words)\", \"translation\": \"Vietnamese translation\", \"focusWord\": \"key lesson word used\", \"hint\": \"Short Vietnamese hint\"}\n"
+                    + "    {\"text\": \"Clear, completely natural everyday sentence in " + langName + " (6-12 words)\", \"translation\": \"Natural Vietnamese translation\", \"focusWord\": \"key lesson word used\", \"hint\": \"Short Vietnamese hint\"}\n"
                     + "  ]\n"
                     + "}\n"
                     + "STRICT RULES:\n"
-                    + "- Create exactly 5 everyday spoken sentences suitable for dictation.\n"
+                    + "- Create exactly 5 standalone, completely natural everyday spoken sentences (things real native speakers actually say in daily life).\n"
+                    + "- Each sentence should focus on just 1-2 lesson words naturally; NEVER force unrelated words into the same sentence.\n"
                     + "- Avoid obscure proper nouns or tricky punctuation.\n"
                     + "- " + (isJa ? "Write Japanese cleanly in level-appropriate Kana/Kanji."
                     : "Write strictly natural English ONLY.");
 
-            userPrompt = "Create 5 dictation listening sentences.\n"
+            userPrompt = "Create 5 natural everyday dictation sentences.\n"
                     + "Level: " + level + "\n"
                     + topicCtx + "\n"
-                    + (vocabList.isEmpty() ? "" : "Use these lesson vocabulary words across the 5 sentences: " + vocabList + "\n")
+                    + (vocabList.isEmpty() ? "" : "Pick 5 words from this lesson vocabulary (1 word per sentence): " + vocabList + "\n")
                     + "Variation seed: " + System.currentTimeMillis();
         } else {
             systemPrompt = "You are a " + langName + " listening cloze (fill-in-the-blank) teacher for Vietnamese learners.\n"
@@ -779,7 +1111,7 @@ public class AiListeningActivity extends AppCompatActivity {
                     + "{\n"
                     + "  \"title\": \"Short Vietnamese title\",\n"
                     + "  \"sentences\": [\n"
-                    + "    {\"fullText\": \"Complete natural sentence in " + langName + "\", \"maskedText\": \"Same sentence with the target word replaced by ______\", \"missingWord\": \"exact single word or short phrase removed\", \"translation\": \"Vietnamese translation\", \"hint\": \"Vietnamese meaning of the missing word\"}\n"
+                    + "    {\"fullText\": \"Complete, completely natural everyday sentence in " + langName + "\", \"maskedText\": \"Same sentence with the target word replaced by ______\", \"missingWord\": \"exact single word or short phrase removed\", \"translation\": \"Natural Vietnamese translation\", \"hint\": \"Vietnamese meaning of the missing word\"}\n"
                     + "  ]\n"
                     + "}\n"
                     + "STRICT RULES:\n"
@@ -900,6 +1232,11 @@ public class AiListeningActivity extends AppCompatActivity {
             compShowTranscript = false;
             compShowTranslation = false;
             compGraded = false;
+            hasPlayedWholeOnce = false;
+            isLoopEnabled = false;
+            currentLoopNumber = 1;
+            updateLoopUI();
+            if (btnCompPlayStop != null) btnCompPlayStop.setText("▶ Nghe toàn bài");
 
             JSONArray linesArr = json.optJSONArray("lines");
             if (linesArr != null) {
@@ -943,6 +1280,15 @@ public class AiListeningActivity extends AppCompatActivity {
 
             tvExerciseTitle.setText("🎧 " + currentExerciseTitle);
             tvExerciseMeta.setText(compLines.size() + " câu hội thoại • " + compQuestions.size() + " câu hỏi trắc nghiệm");
+            String sceneContext = json.optString("context", "").trim();
+            if (tvCompContext != null) {
+                if (!sceneContext.isEmpty()) {
+                    tvCompContext.setVisibility(View.VISIBLE);
+                    tvCompContext.setText("📍 Bối cảnh: " + sceneContext);
+                } else {
+                    tvCompContext.setVisibility(View.GONE);
+                }
+            }
             tvCompPlayStatus.setText("Sẵn sàng • " + compLines.size() + " câu");
             tvCompScoreBanner.setVisibility(View.GONE);
             btnCheckCompAnswers.setEnabled(true);
@@ -1575,7 +1921,7 @@ public class AiListeningActivity extends AppCompatActivity {
             lp.rightMargin = (int) (6 * density);
             chip.setLayoutParams(lp);
             chip.setOnClickListener(v -> {
-                speakSingleText(t.word, 0.9f, 1.0f);
+                speakVocabChipInstant(t.word);
                 if (!t.meaning.isEmpty()) {
                     Toast.makeText(this, "💡 " + t.word + " = " + t.meaning, Toast.LENGTH_SHORT).show();
                 }
