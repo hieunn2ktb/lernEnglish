@@ -60,6 +60,7 @@
         <activity android:name=".JapaneseChoukaiActivity" android:exported="false" />
         <activity android:name=".AiSpeakingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".AiWritingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AiListeningActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
 
         <receiver
             android:name=".LockScreenVocabReceiver"

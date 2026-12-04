@@ -93,9 +93,16 @@ public class AiChatAdapter extends RecyclerView.Adapter<AiChatAdapter.ChatViewHo
                 holder.layoutFeedbackBox.setVisibility(View.GONE);
             }
 
-            // Suggestions (only show on the latest AI message so UI stays clean)
-            boolean isLatest = (position == messages.size() - 1);
-            if (isLatest && msg.suggestions != null && !msg.suggestions.isEmpty()) {
+            // Suggestions toggle button (hidden by default; user taps "💡 Gợi ý" to reveal)
+            boolean hasSuggestions = msg.suggestions != null && !msg.suggestions.isEmpty();
+            holder.btnToggleSuggestions.setVisibility(hasSuggestions ? View.VISIBLE : View.GONE);
+            holder.btnToggleSuggestions.setText(msg.showSuggestions ? "Ẩn gợi ý" : "💡 Gợi ý");
+            holder.btnToggleSuggestions.setOnClickListener(v -> {
+                msg.showSuggestions = !msg.showSuggestions;
+                notifyItemChanged(holder.getAdapterPosition());
+            });
+
+            if (hasSuggestions && msg.showSuggestions) {
                 holder.layoutSuggestions.setVisibility(View.VISIBLE);
                 holder.layoutSuggestionChips.removeAllViews();
                 float density = holder.itemView.getResources().getDisplayMetrics().density;
@@ -139,6 +146,7 @@ public class AiChatAdapter extends RecyclerView.Adapter<AiChatAdapter.ChatViewHo
         final TextView btnSpeakNormal;
         final TextView btnSpeakSlow;
         final TextView btnToggleTranslation;
+        final TextView btnToggleSuggestions;
         final View layoutFeedbackBox;
         final TextView tvFeedback;
         final TextView tvBetterSentence;
@@ -155,6 +163,7 @@ public class AiChatAdapter extends RecyclerView.Adapter<AiChatAdapter.ChatViewHo
             btnSpeakNormal = itemView.findViewById(R.id.btnSpeakNormal);
             btnSpeakSlow = itemView.findViewById(R.id.btnSpeakSlow);
             btnToggleTranslation = itemView.findViewById(R.id.btnToggleTranslation);
+            btnToggleSuggestions = itemView.findViewById(R.id.btnToggleSuggestions);
             layoutFeedbackBox = itemView.findViewById(R.id.layoutFeedbackBox);
             tvFeedback = itemView.findViewById(R.id.tvFeedback);
             tvBetterSentence = itemView.findViewById(R.id.tvBetterSentence);

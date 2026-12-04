@@ -164,6 +164,11 @@ public class UnitDetailActivity extends AppCompatActivity {
             btnOptionAiWrite.setOnClickListener(v -> openAiActivityWithUnit(AiWritingActivity.class));
         }
 
+        android.view.View btnOptionAiListen = findViewById(R.id.btnOptionAiListen);
+        if (btnOptionAiListen != null) {
+            btnOptionAiListen.setOnClickListener(v -> openAiActivityWithUnit(AiListeningActivity.class));
+        }
+
         TextView btnOptionGrammar = findViewById(R.id.btnOptionGrammar);
         TextView btnOptionKaiteOboeru = findViewById(R.id.btnOptionKaiteOboeru);
         TextView btnOptionChoukai = findViewById(R.id.btnOptionChoukai);

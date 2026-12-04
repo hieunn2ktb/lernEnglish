@@ -11,6 +11,7 @@ public class AiChatMessage {
     public final String betterSentence;
     public final List<String> suggestions;
     public boolean showTranslation;
+    public boolean showSuggestions;
 
     public AiChatMessage(boolean isUser, String text) {
         this(isUser, text, "", "", "", new ArrayList<>());
@@ -31,5 +32,6 @@ public class AiChatMessage {
         this.betterSentence = betterSentence == null ? "" : betterSentence;
         this.suggestions = suggestions == null ? new ArrayList<>() : suggestions;
         this.showTranslation = false;
+        this.showSuggestions = false;
     }
 }

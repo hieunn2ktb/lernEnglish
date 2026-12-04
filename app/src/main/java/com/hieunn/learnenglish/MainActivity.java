@@ -106,6 +106,15 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
+        View btnAiListening = findViewById(R.id.btnAiListening);
+        if (btnAiListening != null) {
+            btnAiListening.setOnClickListener(v -> {
+                Intent intent = new Intent(this, AiListeningActivity.class);
+                intent.putExtra(AiListeningActivity.EXTRA_LANGUAGE, isJapaneseTab ? "ja" : "en");
+                startActivity(intent);
+            });
+        }
+
         View btnAiSettings = findViewById(R.id.btnAiSettings);
         if (btnAiSettings != null) {
             btnAiSettings.setOnClickListener(v -> GeminiConfig.showSettingsDialog(this, null));
@@ -309,7 +318,7 @@ public class MainActivity extends AppCompatActivity {
     private void updateStarredBadge() {
         if (btnStarredLockScreen == null) return;
         int count = StarredVocabManager.getAll(this).size();
-        btnStarredLockScreen.setText("⭐ " + count);
+        btnStarredLockScreen.setText("⭐ Từ gắn sao màn hình khóa (" + count + ")");
     }
 
     @Override

@@ -50,6 +50,19 @@ public class AiConversationHistoryManager {
         public int totalVocabCount;
     }
 
+    public static class ListeningSession {
+        public String sessionId;
+        public String updatedAt;
+        public String lang;
+        public int mode; // 0 = comprehension, 1 = dictation, 2 = fill blank
+        public int levelIndex;
+        public String title;
+        public String exerciseJson; // Full exercise JSON (lines, questions, sentences, etc.)
+        public String scoreLabel;
+        public int correctCount;
+        public int totalCount;
+    }
+
     public static String speakingScopeKey(int lessonId, String lang) {
         if (lessonId > 0) return "speaking_lesson_" + lessonId;
         return "speaking_general_" + (lang == null ? "en" : lang);
@@ -58,6 +71,11 @@ public class AiConversationHistoryManager {
     public static String writingScopeKey(int lessonId, String lang) {
         if (lessonId > 0) return "writing_lesson_" + lessonId;
         return "writing_general_" + (lang == null ? "en" : lang);
+    }
+
+    public static String listeningScopeKey(int lessonId, String lang) {
+        if (lessonId > 0) return "listening_lesson_" + lessonId;
+        return "listening_general_" + (lang == null ? "en" : lang);
     }
 
     public static String newSessionId() {
@@ -305,6 +323,94 @@ public class AiConversationHistoryManager {
                 o.put("rawResultJson", s.rawResultJson == null ? "" : s.rawResultJson);
                 o.put("usedVocabCount", s.usedVocabCount);
                 o.put("totalVocabCount", s.totalVocabCount);
+                arr.put(o);
+            }
+            prefs(context).edit().putString(scopeKey, arr.toString()).apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    // ==================== LISTENING SESSIONS ====================
+
+    public static List<ListeningSession> getListeningSessions(Context context, String scopeKey) {
+        List<ListeningSession> result = new ArrayList<>();
+        String raw = prefs(context).getString(scopeKey, "[]");
+        try {
+            JSONArray arr = new JSONArray(raw);
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.optJSONObject(i);
+                if (o == null) continue;
+                ListeningSession s = new ListeningSession();
+                s.sessionId = o.optString("sessionId", "");
+                s.updatedAt = o.optString("updatedAt", "");
+                s.lang = o.optString("lang", "en");
+                s.mode = o.optInt("mode", 0);
+                s.levelIndex = o.optInt("levelIndex", 0);
+                s.title = o.optString("title", "Bài luyện nghe");
+                s.exerciseJson = o.optString("exerciseJson", "");
+                s.scoreLabel = o.optString("scoreLabel", "");
+                s.correctCount = o.optInt("correctCount", 0);
+                s.totalCount = o.optInt("totalCount", 0);
+                if (!s.sessionId.isEmpty() && !s.exerciseJson.isEmpty()) {
+                    result.add(s);
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return result;
+    }
+
+    public static ListeningSession getLatestListeningSession(Context context, String scopeKey) {
+        List<ListeningSession> list = getListeningSessions(context, scopeKey);
+        return list.isEmpty() ? null : list.get(0);
+    }
+
+    public static void saveOrUpdateListeningSession(Context context, String scopeKey, ListeningSession session) {
+        if (context == null || session == null || session.sessionId == null || session.exerciseJson == null || session.exerciseJson.isEmpty()) {
+            return;
+        }
+        List<ListeningSession> list = getListeningSessions(context, scopeKey);
+        List<ListeningSession> updated = new ArrayList<>();
+        updated.add(session);
+        for (ListeningSession existing : list) {
+            if (!session.sessionId.equals(existing.sessionId)) {
+                updated.add(existing);
+            }
+            if (updated.size() >= MAX_SESSIONS_PER_SCOPE) break;
+        }
+        persistListeningSessions(context, scopeKey, updated);
+    }
+
+    public static void deleteListeningSession(Context context, String scopeKey, String sessionId) {
+        List<ListeningSession> list = getListeningSessions(context, scopeKey);
+        List<ListeningSession> updated = new ArrayList<>();
+        for (ListeningSession s : list) {
+            if (!s.sessionId.equals(sessionId)) {
+                updated.add(s);
+            }
+        }
+        persistListeningSessions(context, scopeKey, updated);
+    }
+
+    public static void clearListeningSessions(Context context, String scopeKey) {
+        prefs(context).edit().remove(scopeKey).apply();
+    }
+
+    private static void persistListeningSessions(Context context, String scopeKey, List<ListeningSession> sessions) {
+        try {
+            JSONArray arr = new JSONArray();
+            for (ListeningSession s : sessions) {
+                JSONObject o = new JSONObject();
+                o.put("sessionId", s.sessionId);
+                o.put("updatedAt", s.updatedAt);
+                o.put("lang", s.lang);
+                o.put("mode", s.mode);
+                o.put("levelIndex", s.levelIndex);
+                o.put("title", s.title == null ? "" : s.title);
+                o.put("exerciseJson", s.exerciseJson == null ? "" : s.exerciseJson);
+                o.put("scoreLabel", s.scoreLabel == null ? "" : s.scoreLabel);
+                o.put("correctCount", s.correctCount);
+                o.put("totalCount", s.totalCount);
                 arr.put(o);
             }
             prefs(context).edit().putString(scopeKey, arr.toString()).apply();

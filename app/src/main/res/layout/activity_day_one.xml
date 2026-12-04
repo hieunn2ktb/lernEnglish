@@ -789,14 +789,14 @@
                             android:layout_width="0dp"
                             android:layout_height="40dp"
                             android:layout_weight="1"
-                            android:layout_marginEnd="8dp"
+                            android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_ai_banner_speaking"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
-                            android:text="🎙️ Luyện nói AI"
+                            android:text="🎙️ Nói AI"
                             android:textColor="@android:color/white"
-                            android:textSize="13sp"
+                            android:textSize="12sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -804,13 +804,28 @@
                             android:layout_width="0dp"
                             android:layout_height="40dp"
                             android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
                             android:background="@drawable/bg_ai_banner_writing"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
-                            android:text="✍️ Luyện viết AI"
+                            android:text="✍️ Viết AI"
                             android:textColor="@android:color/white"
-                            android:textSize="13sp"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnLessonAiListen"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_ai_banner_listening"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:text="🎧 Nghe AI"
+                            android:textColor="@android:color/white"
+                            android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>

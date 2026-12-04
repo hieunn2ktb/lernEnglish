@@ -48,22 +48,23 @@
             android:orientation="vertical"
             android:padding="13dp">
 
-            <!-- AI Label + Audio Controls -->
+            <!-- AI Label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✨ Gemini Tutor"
+                android:textColor="#4F46E5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Audio, Translation & Suggestion Controls -->
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:layout_marginBottom="6dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="✨ Gemini Tutor"
-                    android:textColor="#4F46E5"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                android:layout_marginBottom="8dp">
 
                 <TextView
                     android:id="@+id/btnSpeakNormal"
@@ -107,7 +108,23 @@
                     android:text="Dịch"
                     android:textColor="#047857"
                     android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:layout_marginEnd="6dp" />
+
+                <TextView
+                    android:id="@+id/btnToggleSuggestions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_feedback_box"
+                    android:paddingStart="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="3dp"
+                    android:text="💡 Gợi ý"
+                    android:textColor="#B45309"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <!-- AI Main Reply -->

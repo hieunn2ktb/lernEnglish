@@ -118,7 +118,7 @@ public class DayActivity extends AppCompatActivity {
         tvSummaryDesc = findViewById(R.id.tvSummaryDesc);
         itemSummary = findViewById(R.id.itemSummary);
 
-        // Luyện nói & viết theo bài học với AI Gemini
+        // Luyện nói, viết & nghe theo bài học với AI Gemini
         View btnLessonAiSpeak = findViewById(R.id.btnLessonAiSpeak);
         if (btnLessonAiSpeak != null) {
             btnLessonAiSpeak.setOnClickListener(v -> openAiPractice(AiSpeakingActivity.class));
@@ -126,6 +126,10 @@ public class DayActivity extends AppCompatActivity {
         View btnLessonAiWrite = findViewById(R.id.btnLessonAiWrite);
         if (btnLessonAiWrite != null) {
             btnLessonAiWrite.setOnClickListener(v -> openAiPractice(AiWritingActivity.class));
+        }
+        View btnLessonAiListen = findViewById(R.id.btnLessonAiListen);
+        if (btnLessonAiListen != null) {
+            btnLessonAiListen.setOnClickListener(v -> openAiPractice(AiListeningActivity.class));
         }
 
         // Thêm từ vựng
