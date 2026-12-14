@@ -197,6 +197,8 @@ public class GeminiApiClient {
                 : normalizeModelId(model);
 
         EXECUTOR.execute(() -> {
+            long startMs = System.currentTimeMillis();
+            String activeModel = resolvedModel;
             try {
                 HttpResult res = postGenerateContentSync(trimmedKey, resolvedModel, systemInstruction, turns, expectJson, temperature);
 
@@ -213,6 +215,7 @@ public class GeminiApiClient {
                                     trimmedKey, fallbackModel, systemInstruction, turns, expectJson, temperature);
                             if (retryRes.statusCode >= 200 && retryRes.statusCode < 300) {
                                 // Save working model so future calls work immediately
+                                activeModel = fallbackModel;
                                 if (appContext != null) {
                                     GeminiConfig.setModel(appContext, fallbackModel);
                                     GeminiConfig.saveDiscoveredModels(appContext, available);
@@ -221,11 +224,23 @@ public class GeminiApiClient {
                                 break;
                             }
                             if (retryRes.statusCode != 404 || tried >= 3) {
+                                activeModel = fallbackModel;
                                 res = retryRes;
                                 break;
                             }
                         }
                     }
+                }
+
+                if (appContext != null) {
+                    GeminiQuotaTracker.recordCall(
+                            appContext,
+                            GeminiQuotaTracker.TYPE_CHAT,
+                            activeModel,
+                            res.statusCode,
+                            System.currentTimeMillis() - startMs,
+                            res.statusCode >= 200 && res.statusCode < 300 ? "" : res.body
+                    );
                 }
 
                 if (res.statusCode >= 200 && res.statusCode < 300) {

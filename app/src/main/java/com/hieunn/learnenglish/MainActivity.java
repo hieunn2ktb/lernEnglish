@@ -20,6 +20,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.hieunn.learnenglish.ai.GeminiConfig;
+import com.hieunn.learnenglish.ai.GeminiQuotaTracker;
 import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.DatabaseSeeder;
@@ -122,6 +123,10 @@ public class MainActivity extends AppCompatActivity {
         View btnAiSettings = findViewById(R.id.btnAiSettings);
         if (btnAiSettings != null) {
             btnAiSettings.setOnClickListener(v -> GeminiConfig.showSettingsDialog(this, null));
+            btnAiSettings.setOnLongClickListener(v -> {
+                GeminiQuotaTracker.showQuotaDialog(this);
+                return true;
+            });
         }
 
         btnStarredLockScreen = findViewById(R.id.btnStarredLockScreen);

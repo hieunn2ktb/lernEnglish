@@ -11,6 +11,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -343,9 +344,33 @@ public class GeminiConfig {
         actionRow.addView(btnTest);
         container.addView(actionRow);
 
+        TextView tvQuotaSummary = new TextView(context);
+        tvQuotaSummary.setText(GeminiQuotaTracker.getCompactSummary(context));
+        tvQuotaSummary.setTextSize(12);
+        tvQuotaSummary.setTextColor(0xFF4B5563);
+        LinearLayout.LayoutParams lpQs = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpQs.topMargin = dpToPx(context, 12);
+        tvQuotaSummary.setLayoutParams(lpQs);
+        container.addView(tvQuotaSummary);
+
+        Button btnCheckQuota = new Button(context);
+        btnCheckQuota.setText("📊 Kiểm tra giới hạn lượt gọi (RPM / Ngày)");
+        btnCheckQuota.setAllCaps(false);
+        btnCheckQuota.setTextSize(12);
+        LinearLayout.LayoutParams lpQuota = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpQuota.topMargin = dpToPx(context, 4);
+        btnCheckQuota.setLayoutParams(lpQuota);
+        btnCheckQuota.setOnClickListener(v -> GeminiQuotaTracker.showQuotaDialog(context));
+        container.addView(btnCheckQuota);
+
+        ScrollView scrollView = new ScrollView(context);
+        scrollView.addView(container);
+
         new AlertDialog.Builder(context)
                 .setTitle("✨ Cài đặt Gemini AI")
-                .setView(container)
+                .setView(scrollView)
                 .setPositiveButton("Lưu", (dialog, which) -> {
                     String key = GeminiApiClient.sanitizeApiKey(etApiKey.getText().toString());
                     String selectedModel = spinnerModels.isEmpty()

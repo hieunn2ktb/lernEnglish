@@ -61,6 +61,11 @@ public class GeminiTtsHelper {
         return System.currentTimeMillis() < rateLimitedUntilMs;
     }
 
+    public static long getRateLimitRemainingSeconds() {
+        long diff = rateLimitedUntilMs - System.currentTimeMillis();
+        return diff > 0 ? (diff + 999L) / 1000L : 0L;
+    }
+
     private static String resolveVoiceName(Context context, String lang) {
         if ("ja".equals(lang)) {
             return "Aoede";
@@ -298,6 +303,7 @@ public class GeminiTtsHelper {
 
         for (String model : TTS_MODELS) {
             HttpURLConnection conn = null;
+            long startMs = System.currentTimeMillis();
             try {
                 JSONObject root = new JSONObject();
                 JSONArray contents = new JSONArray();
@@ -335,6 +341,16 @@ public class GeminiTtsHelper {
                 int code = conn.getResponseCode();
                 InputStream is = (code >= 200 && code < 300) ? conn.getInputStream() : conn.getErrorStream();
                 String respBody = readStream(is);
+                if (context != null) {
+                    GeminiQuotaTracker.recordCall(
+                            context,
+                            GeminiQuotaTracker.TYPE_TTS,
+                            model,
+                            code,
+                            System.currentTimeMillis() - startMs,
+                            code >= 200 && code < 300 ? "" : respBody
+                    );
+                }
 
                 if (code >= 200 && code < 300) {
                     JSONObject json = new JSONObject(respBody);
