@@ -3,6 +3,8 @@ package com.hieunn.learnenglish;
 import android.content.Intent;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
@@ -228,15 +230,15 @@ public class JapaneseGrammarDetailActivity extends AppCompatActivity {
     }
 
     private void speakLesson() {
-        if (tts != null && currentLesson != null) {
+        if (currentLesson != null) {
             if (!currentLesson.getPoints().isEmpty()) {
                 JapaneseGrammarPoint firstP = currentLesson.getPoints().get(0);
                 if (!firstP.getExamples().isEmpty()) {
-                    tts.speak(firstP.getExamples().get(0).getJapanese(), TextToSpeech.QUEUE_FLUSH, null, null);
+                    NaturalVoicePlayer.speak(this, firstP.getExamples().get(0).getJapanese(), "ja");
                     return;
                 }
             }
-            tts.speak(currentLesson.getTitle(), TextToSpeech.QUEUE_FLUSH, null, null);
+            NaturalVoicePlayer.speak(this, currentLesson.getTitle(), "ja");
         }
     }
 

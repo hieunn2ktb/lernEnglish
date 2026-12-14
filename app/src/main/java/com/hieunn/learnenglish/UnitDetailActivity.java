@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -265,16 +266,9 @@ public class UnitDetailActivity extends AppCompatActivity {
                 public void onPageSelected(int position) {
                     tvIndicator.setText((position + 1) + " / " + items.size());
                     updateHeaderStarIcon(position);
-                    if (tts != null) {
-                        String word = items.get(position).getEnglishWord();
-                        if (VocabItem.isJapaneseText(word)) {
-                            tts.setLanguage(Locale.JAPANESE);
-                            word = VocabItem.getCleanSpeechText(word);
-                        } else {
-                            tts.setLanguage(Locale.US);
-                        }
-                        tts.speak(word, TextToSpeech.QUEUE_FLUSH, null, null);
-                    }
+                    String word = items.get(position).getEnglishWord();
+                    NaturalVoicePlayer.speak(UnitDetailActivity.this, word,
+                            VocabItem.isJapaneseText(word) ? "ja" : "en");
                 }
             });
 

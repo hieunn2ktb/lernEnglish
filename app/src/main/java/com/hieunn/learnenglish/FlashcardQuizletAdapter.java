@@ -11,6 +11,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -63,7 +65,7 @@ public class FlashcardQuizletAdapter extends RecyclerView.Adapter<FlashcardQuizl
                 if (!item.isJapanese()) {
                     holder.tvExampleVi.setVisibility(View.GONE);
                 }
-                speakText(item.getEnglishWord(), item.isJapanese());
+                speakText(ctx, item.getEnglishWord(), item.isJapanese());
             }
         });
     }
@@ -76,7 +78,7 @@ public class FlashcardQuizletAdapter extends RecyclerView.Adapter<FlashcardQuizl
             holder.tvExampleEn.setText("💬 " + ex.english);
             holder.tvExampleVi.setText(ex.vietnamese);
             holder.tvExampleVi.setVisibility(showVi && !ex.vietnamese.isEmpty() ? View.VISIBLE : View.GONE);
-            holder.btnSpeakSentence.setOnClickListener(v -> speakText(ex.english, false));
+            holder.btnSpeakSentence.setOnClickListener(v -> speakText(ctx, ex.english, false));
         } else {
             holder.layoutExampleBox.setVisibility(View.GONE);
             holder.btnGenExampleAi.setVisibility(View.VISIBLE);
@@ -103,16 +105,9 @@ public class FlashcardQuizletAdapter extends RecyclerView.Adapter<FlashcardQuizl
         }
     }
 
-    private void speakText(String text, boolean isJapanese) {
-        if (tts == null || text == null || text.trim().isEmpty()) return;
-        String clean = text;
-        if (isJapanese) {
-            tts.setLanguage(Locale.JAPANESE);
-            clean = VocabItem.getCleanSpeechText(text);
-        } else {
-            tts.setLanguage(Locale.US);
-        }
-        tts.speak(clean, TextToSpeech.QUEUE_FLUSH, null, null);
+    private void speakText(Context ctx, String text, boolean isJapanese) {
+        if (ctx == null || text == null || text.trim().isEmpty()) return;
+        NaturalVoicePlayer.speak(ctx, text, isJapanese ? "ja" : "en");
     }
 
     @Override

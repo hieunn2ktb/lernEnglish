@@ -30,6 +30,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.hieunn.learnenglish.ai.AiConversationHistoryManager;
 import com.hieunn.learnenglish.ai.GeminiApiClient;
 import com.hieunn.learnenglish.ai.GeminiConfig;
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -857,11 +858,8 @@ public class AiWritingActivity extends AppCompatActivity {
     }
 
     private void speakSingleWord(String word) {
-        if (!isTtsReady || tts == null || word == null || word.trim().isEmpty()) return;
-        applyTtsLanguage();
-        tts.setSpeechRate(0.9f);
-        String clean = "ja".equals(currentLang) ? VocabItem.getCleanSpeechText(word) : word.trim();
-        tts.speak(clean, TextToSpeech.QUEUE_FLUSH, null, "writing_vocab_" + System.currentTimeMillis());
+        if (word == null || word.trim().isEmpty()) return;
+        NaturalVoicePlayer.speak(this, word, currentLang, 0.95f);
     }
 
     private String getScopeKey() {
@@ -1054,14 +1052,13 @@ public class AiWritingActivity extends AppCompatActivity {
     }
 
     private void speakImprovedText() {
-        if (!isTtsReady || tts == null || lastImprovedVersion.isEmpty()) return;
-        applyTtsLanguage();
-        tts.setSpeechRate(0.95f);
-        tts.speak(lastImprovedVersion, TextToSpeech.QUEUE_FLUSH, null, "gemini_writing_" + System.currentTimeMillis());
+        if (lastImprovedVersion.isEmpty()) return;
+        NaturalVoicePlayer.speak(this, lastImprovedVersion, currentLang, 0.95f);
     }
 
     @Override
     protected void onDestroy() {
+        NaturalVoicePlayer.stop();
         if (tts != null) {
             try {
                 tts.stop();

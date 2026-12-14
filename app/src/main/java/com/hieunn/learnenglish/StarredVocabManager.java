@@ -198,7 +198,7 @@ public class StarredVocabManager {
     public static void advanceToNextWord(Context context) {
         List<StarredWord> list = getAll(context);
         if (list.isEmpty()) {
-            LockScreenVocabHelper.cancelLockScreenCard(context);
+            LockScreenVocabHelper.refreshLockScreenCard(context);
             return;
         }
         int next = (getCurrentIndex(context) + 1) % list.size();
@@ -230,10 +230,44 @@ public class StarredVocabManager {
         });
         header.addView(swLockScreen);
 
+        Switch swDailySentence = new Switch(activity);
+        swDailySentence.setText("Hiện câu giao tiếp hằng ngày trên màn hình khóa");
+        swDailySentence.setChecked(DailySentenceManager.isLockScreenEnabled(activity));
+        swDailySentence.setTextSize(14);
+        LinearLayout.LayoutParams lpDailySw = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpDailySw.topMargin = pad / 3;
+        swDailySentence.setLayoutParams(lpDailySw);
+        swDailySentence.setOnCheckedChangeListener((btn, checked) -> {
+            if (checked) {
+                LockScreenVocabHelper.requestPermissionIfNeeded(activity);
+            }
+            DailySentenceManager.setLockScreenEnabled(activity, checked);
+            Toast.makeText(activity,
+                    checked ? "Đã bật câu giao tiếp hằng ngày trên màn hình khóa!" : "Đã tắt câu giao tiếp trên màn hình khóa",
+                    Toast.LENGTH_SHORT).show();
+            if (onChanged != null) onChanged.run();
+        });
+        header.addView(swDailySentence);
+
+        android.widget.Button btnWallpaperSetup = new android.widget.Button(activity);
+        btnWallpaperSetup.setText(LockScreenWallpaperHelper.isEnabled(activity)
+                ? "🖼️ Đang in thẳng lên hình nền khóa (Tùy chỉnh)"
+                : "🖼️ In thẳng lên màn hình khóa (Không cần thông báo)");
+        btnWallpaperSetup.setAllCaps(false);
+        btnWallpaperSetup.setTextSize(12);
+        LinearLayout.LayoutParams lpWallBtn = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpWallBtn.topMargin = pad / 2;
+        btnWallpaperSetup.setLayoutParams(lpWallBtn);
+        btnWallpaperSetup.setOnClickListener(v ->
+                activity.startActivity(new Intent(activity, LockScreenWallpaperActivity.class)));
+        header.addView(btnWallpaperSetup);
+
         TextView tvHint = new TextView(activity);
         tvHint.setText(list.isEmpty()
-                ? "Chưa có từ nào được gắn sao ⭐.\nHãy bấm biểu tượng ngôi sao ở từ bạn chưa biết để từ đó tự động hiện lên màn hình khóa!"
-                : "Hiện có " + list.size() + " từ đã gắn sao. Chạm vào từ bên dưới để bỏ sao (đã thuộc). Tự động đổi từ mỗi 30 phút hoặc bấm \"Từ tiếp theo\" ngay trên màn hình khóa.");
+                ? "Chưa có từ nào được gắn sao ⭐.\nHãy bấm biểu tượng ngôi sao ở từ bạn chưa biết để từ đó hiện cùng câu giao tiếp hằng ngày trên màn hình khóa!"
+                : "Hiện có " + list.size() + " từ đã gắn sao (hiển thị chung với câu giao tiếp hằng ngày trên màn hình khóa). Tự động đổi từ mỗi 30 phút hoặc bấm trực tiếp trên màn hình khóa.");
         tvHint.setTextSize(12);
         tvHint.setTextColor(0xFF4B5563);
         LinearLayout.LayoutParams lpHint = new LinearLayout.LayoutParams(

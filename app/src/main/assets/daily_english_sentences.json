@@ -1,0 +1,746 @@
+[
+  {
+    "en": "How's it going?",
+    "vi": "Dạo này bạn sao rồi?",
+    "situation": "Chào hỏi hằng ngày",
+    "tip": "Cách hỏi thăm thân mật, tự nhiên hơn 'How are you?'."
+  },
+  {
+    "en": "It slipped my mind.",
+    "vi": "Tôi quên khuấy mất.",
+    "situation": "Đời sống hằng ngày",
+    "tip": "Dùng khi bạn vô tình quên làm việc gì đó."
+  },
+  {
+    "en": "Could you give me a hand?",
+    "vi": "Bạn giúp tôi một tay được không?",
+    "situation": "Nhờ giúp đỡ",
+    "tip": "Cách nhờ ai đó giúp đỡ rất tự nhiên và lịch sự."
+  },
+  {
+    "en": "Take your time.",
+    "vi": "Cứ từ từ nhé, đừng vội.",
+    "situation": "Giao tiếp lịch sự",
+    "tip": "Dùng để trấn an người khác không cần gấp gáp."
+  },
+  {
+    "en": "I'm on my way.",
+    "vi": "Tôi đang trên đường đến rồi.",
+    "situation": "Hẹn gặp & Di chuyển",
+    "tip": "Cực kỳ thông dụng khi nhắn tin hoặc gọi báo sắp tới."
+  },
+  {
+    "en": "Sounds like a plan!",
+    "vi": "Nghe hợp lý đấy, chốt vậy nhé!",
+    "situation": "Lên kế hoạch",
+    "tip": "Dùng khi bạn đồng ý nhiệt tình với một đề xuất."
+  },
+  {
+    "en": "I'll keep that in mind.",
+    "vi": "Tôi sẽ ghi nhớ điều đó.",
+    "situation": "Công việc & Đời sống",
+    "tip": "Dùng khi ai đó cho bạn lời khuyên hoặc nhắc nhở."
+  },
+  {
+    "en": "No worries at all.",
+    "vi": "Không sao đâu, đừng bận tâm.",
+    "situation": "Đáp lại lời xin lỗi / cảm ơn",
+    "tip": "Rất phổ biến thay cho 'You're welcome' hoặc 'It's okay'."
+  },
+  {
+    "en": "Long time no see!",
+    "vi": "Lâu rồi không gặp!",
+    "situation": "Gặp lại bạn cũ",
+    "tip": "Câu chào thân mật khi lâu ngày mới gặp lại ai đó."
+  },
+  {
+    "en": "I'm running a bit late.",
+    "vi": "Tôi đang bị trễ một chút.",
+    "situation": "Hẹn gặp & Công việc",
+    "tip": "Cách báo trễ hẹn tự nhiên, lịch sự."
+  },
+  {
+    "en": "Let me sleep on it.",
+    "vi": "Để tôi suy nghĩ qua đêm đã nhé.",
+    "situation": "Ra quyết định",
+    "tip": "Dùng khi bạn cần thêm thời gian cân nhắc trước khi chốt."
+  },
+  {
+    "en": "Make yourself at home.",
+    "vi": "Cứ tự nhiên như ở nhà nhé.",
+    "situation": "Tiếp khách",
+    "tip": "Câu nói hiếu khách khi mời ai đó vào nhà."
+  },
+  {
+    "en": "I couldn't agree more.",
+    "vi": "Tôi hoàn toàn đồng ý.",
+    "situation": "Thảo luận & Phản hồi",
+    "tip": "Nhấn mạnh mức độ đồng tình rất cao."
+  },
+  {
+    "en": "It's up to you.",
+    "vi": "Tùy bạn quyết định đấy.",
+    "situation": "Lựa chọn",
+    "tip": "Dùng khi bạn để người kia chọn món, địa điểm hoặc thời gian."
+  },
+  {
+    "en": "Hang in there!",
+    "vi": "Cố lên nhé, đừng bỏ cuộc!",
+    "situation": "Động viên",
+    "tip": "Dùng để an ủi, khích lệ ai đó đang gặp khó khăn."
+  },
+  {
+    "en": "I owe you one.",
+    "vi": "Tôi nợ bạn một ân tình nhé.",
+    "situation": "Cảm ơn",
+    "tip": "Dùng khi ai đó giúp bạn việc quan trọng và bạn muốn cảm ơn thân mật."
+  },
+  {
+    "en": "Let's catch up soon.",
+    "vi": "Hôm nào rảnh gặp nhau hàn huyên nhé.",
+    "situation": "Xã giao & Bạn bè",
+    "tip": "'Catch up' nghĩa là cập nhật tình hình của nhau sau thời gian ít gặp."
+  },
+  {
+    "en": "Fair enough.",
+    "vi": "Nghe cũng hợp lý đấy.",
+    "situation": "Phản hồi",
+    "tip": "Dùng khi bạn chấp nhận lý do hoặc quan điểm của đối phương."
+  },
+  {
+    "en": "Can I take a rain check?",
+    "vi": "Để dịp khác được không?",
+    "situation": "Từ chối khéo",
+    "tip": "Cách từ chối lời mời lịch sự nhưng vẫn muốn hẹn lại lần sau."
+  },
+  {
+    "en": "Better late than never.",
+    "vi": "Muộn còn hơn không.",
+    "situation": "Đời sống hằng ngày",
+    "tip": "Dùng vui vẻ khi ai đó đến trễ hoặc hoàn thành việc hơi muộn."
+  },
+  {
+    "en": "What are you up to?",
+    "vi": "Bạn đang làm gì thế?",
+    "situation": "Bắt chuyện",
+    "tip": "Cách hỏi thăm thân mật về việc hiện tại hoặc kế hoạch sắp tới."
+  },
+  {
+    "en": "I'm just grabbing a quick bite.",
+    "vi": "Tôi chỉ ăn nhanh chút gì đó thôi.",
+    "situation": "Ăn uống",
+    "tip": "'Grab a bite' là cụm rất phổ biến nghĩa là đi ăn nhẹ/ăn nhanh."
+  },
+  {
+    "en": "Keep me posted.",
+    "vi": "Có tin gì mới thì báo tôi nhé.",
+    "situation": "Công việc & Đời sống",
+    "tip": "Dùng khi bạn muốn được cập nhật tiến độ công việc hoặc sự việc."
+  },
+  {
+    "en": "That makes total sense.",
+    "vi": "Điều đó hoàn toàn có lý.",
+    "situation": "Thảo luận",
+    "tip": "Dùng khi bạn hiểu rõ và thấy lời giải thích rất thuyết phục."
+  },
+  {
+    "en": "I didn't catch that.",
+    "vi": "Tôi chưa nghe rõ câu vừa rồi.",
+    "situation": "Nghe hiểu",
+    "tip": "Tự nhiên hơn 'I didn't hear you' khi muốn nhờ ai đó nói lại."
+  },
+  {
+    "en": "Sorry to bother you.",
+    "vi": "Xin lỗi đã làm phiền bạn.",
+    "situation": "Giao tiếp lịch sự",
+    "tip": "Mở lời lịch sự trước khi hỏi hoặc nhờ ai đó đang bận."
+  },
+  {
+    "en": "Let's call it a day.",
+    "vi": "Hôm nay nghỉ ở đây thôi nhé.",
+    "situation": "Công việc & Học tập",
+    "tip": "Dùng khi kết thúc một ngày làm việc hoặc buổi học."
+  },
+  {
+    "en": "I'm beat today.",
+    "vi": "Hôm nay tôi mệt rã rời luôn.",
+    "situation": "Cảm xúc & Sức khỏe",
+    "tip": "'Be beat' là cách nói bản xứ cho 'very tired'."
+  },
+  {
+    "en": "Give me a second.",
+    "vi": "Chờ tôi một chút xíu nhé.",
+    "situation": "Đời sống hằng ngày",
+    "tip": "Có thể nói gọn là 'Just a sec' trong giao tiếp thân mật."
+  },
+  {
+    "en": "Don't take it personally.",
+    "vi": "Đừng để bụng chuyện đó nhé.",
+    "situation": "An ủi & Góp ý",
+    "tip": "Dùng khi góp ý công việc và muốn người nghe không buồn."
+  },
+  {
+    "en": "It's worth a shot.",
+    "vi": "Cũng đáng để thử đấy.",
+    "situation": "Khích lệ",
+    "tip": "Dùng khi cơ hội không chắc 100% nhưng vẫn nên thử."
+  },
+  {
+    "en": "I'm tied up right now.",
+    "vi": "Hiện tại tôi đang bận túi bụi.",
+    "situation": "Công việc",
+    "tip": "Cách nói lịch sự rằng bạn không rảnh ngay lúc này."
+  },
+  {
+    "en": "Can we touch base tomorrow?",
+    "vi": "Ngày mai mình trao đổi nhanh lại nhé?",
+    "situation": "Công việc",
+    "tip": "'Touch base' nghĩa là liên lạc/cập nhật nhanh trong công việc."
+  },
+  {
+    "en": "My treat today!",
+    "vi": "Hôm nay để tôi mời nhé!",
+    "situation": "Ăn uống & Bạn bè",
+    "tip": "Dùng khi bạn muốn trả tiền bữa ăn hoặc ly cà phê cho bạn bè."
+  },
+  {
+    "en": "Let's split the bill.",
+    "vi": "Mình chia đôi hóa đơn nhé.",
+    "situation": "Quán ăn",
+    "tip": "Cách nói tự nhiên khi đi ăn chung và cùng chia tiền."
+  },
+  {
+    "en": "Could I get this to go?",
+    "vi": "Cho tôi mang phần này về được không?",
+    "situation": "Quán ăn & Cà phê",
+    "tip": "'To go' (Mỹ) hoặc 'takeaway' (Anh) dùng khi đặt đồ mang đi."
+  },
+  {
+    "en": "I'm just browsing, thanks.",
+    "vi": "Tôi chỉ xem qua thôi, cảm ơn nhé.",
+    "situation": "Mua sắm",
+    "tip": "Rất hữu ích khi nhân viên cửa hàng hỏi bạn cần giúp gì không."
+  },
+  {
+    "en": "It's on the tip of my tongue.",
+    "vi": "Từ đó ở ngay đầu lưỡi mà tôi quên mất.",
+    "situation": "Đời sống hằng ngày",
+    "tip": "Dùng khi bạn nhớ mang máng tên ai đó hoặc một từ nhưng chưa bật ra được."
+  },
+  {
+    "en": "Speak of the devil!",
+    "vi": "Vừa nhắc Tào Tháo là Tào Tháo đến!",
+    "situation": "Bạn bè",
+    "tip": "Dùng vui khi ai đó xuất hiện đúng lúc bạn vừa nhắc tên họ."
+  },
+  {
+    "en": "What a small world!",
+    "vi": "Trái đất thật nhỏ bé!",
+    "situation": "Tình cờ gặp gỡ",
+    "tip": "Dùng khi bất ngờ gặp người quen ở nơi không ngờ tới."
+  },
+  {
+    "en": "You made my day!",
+    "vi": "Bạn làm hôm nay của tôi vui hẳn lên!",
+    "situation": "Cảm ơn & Khen ngợi",
+    "tip": "Dùng khi ai đó làm điều tốt đẹp hoặc khen bạn thật lòng."
+  },
+  {
+    "en": "I'm really looking forward to it.",
+    "vi": "Tôi thực sự rất mong chờ điều đó.",
+    "situation": "Hẹn gặp & Sự kiện",
+    "tip": "Thể hiện sự hào hứng lịch sự trước một buổi hẹn hoặc chuyến đi."
+  },
+  {
+    "en": "Take care of yourself.",
+    "vi": "Giữ gìn sức khỏe nhé.",
+    "situation": "Chào tạm biệt",
+    "tip": "Lời dặn dò ấm áp khi chia tay hoặc khi bạn bè bị ốm."
+  },
+  {
+    "en": "Text me when you get home.",
+    "vi": "Về đến nhà nhớ nhắn tin cho tôi nhé.",
+    "situation": "Quan tâm bạn bè",
+    "tip": "Câu nói thể hiện sự quan tâm rất tự nhiên sau buổi đi chơi tối."
+  },
+  {
+    "en": "That's a relief!",
+    "vi": "Nhẹ cả người!",
+    "situation": "Cảm xúc",
+    "tip": "Dùng khi một nỗi lo vừa được giải quyết ổn thỏa."
+  },
+  {
+    "en": "I'm all ears.",
+    "vi": "Tôi đang chăm chú lắng nghe đây.",
+    "situation": "Trò chuyện",
+    "tip": "Dùng để báo cho người kia biết bạn sẵn sàng nghe họ kể chuyện."
+  },
+  {
+    "en": "No offense, but I disagree.",
+    "vi": "Không có ý xúc phạm đâu, nhưng tôi không đồng ý.",
+    "situation": "Tranh luận lịch sự",
+    "tip": "Giúp giảm nhẹ tông giọng trước khi nêu ý kiến trái chiều."
+  },
+  {
+    "en": "To be honest, I'm not sure.",
+    "vi": "Thành thật mà nói, tôi không chắc lắm.",
+    "situation": "Trò chuyện",
+    "tip": "'To be honest' giúp câu nói nghe chân thật và tự nhiên hơn."
+  },
+  {
+    "en": "By the way, did you hear the news?",
+    "vi": "À nhân tiện, bạn đã nghe tin gì chưa?",
+    "situation": "Chuyển chủ đề",
+    "tip": "'By the way' dùng để chuyển sang một chủ đề mới tự nhiên."
+  },
+  {
+    "en": "I'm working from home today.",
+    "vi": "Hôm nay tôi làm việc tại nhà.",
+    "situation": "Công việc",
+    "tip": "Câu rất thông dụng trong môi trường làm việc hiện đại."
+  },
+  {
+    "en": "Let me double-check that for you.",
+    "vi": "Để tôi kiểm tra kỹ lại giúp bạn nhé.",
+    "situation": "Công việc & Dịch vụ",
+    "tip": "Tạo cảm giác chuyên nghiệp và cẩn thận."
+  },
+  {
+    "en": "Sorry for the delay.",
+    "vi": "Xin lỗi vì đã phản hồi chậm trễ.",
+    "situation": "Email & Tin nhắn",
+    "tip": "Rất hữu ích khi trả lời tin nhắn hoặc email muộn."
+  },
+  {
+    "en": "I'll get back to you shortly.",
+    "vi": "Tôi sẽ phản hồi lại bạn ngay nhé.",
+    "situation": "Công việc",
+    "tip": "Dùng khi bạn cần kiểm tra thông tin rồi trả lời sau."
+  },
+  {
+    "en": "Can you do me a favor?",
+    "vi": "Bạn có thể giúp tôi một việc nhỏ không?",
+    "situation": "Nhờ giúp đỡ",
+    "tip": "Mở lời nhẹ nhàng trước khi đưa ra yêu cầu giúp đỡ."
+  },
+  {
+    "en": "I'd love to, but I can't.",
+    "vi": "Tôi rất muốn, nhưng tiếc là không đi được.",
+    "situation": "Từ chối lịch sự",
+    "tip": "Cách từ chối mềm mỏng, giữ thiện cảm với người mời."
+  },
+  {
+    "en": "It doesn't ring a bell.",
+    "vi": "Nghe không quen lắm, tôi không nhớ ra.",
+    "situation": "Trí nhớ",
+    "tip": "Dùng khi ai đó nhắc một cái tên hoặc sự việc bạn không nhớ."
+  },
+  {
+    "en": "That's easier said than done.",
+    "vi": "Nói thì dễ nhưng làm mới khó.",
+    "situation": "Thảo luận",
+    "tip": "Thành ngữ cực kỳ thông dụng trong cả đời sống và công việc."
+  },
+  {
+    "en": "Time flies when you're having fun.",
+    "vi": "Thời gian trôi nhanh thật khi mình đang vui.",
+    "situation": "Bạn bè",
+    "tip": "Câu nói tự nhiên khi buổi tụ tập kết thúc nhanh hơn tưởng tượng."
+  },
+  {
+    "en": "Let's play it by ear.",
+    "vi": "Cứ tùy cơ ứng biến nhé.",
+    "situation": "Lên kế hoạch",
+    "tip": "Dùng khi chưa cần chốt lịch cứng mà đợi tình hình thực tế."
+  },
+  {
+    "en": "I'm not in the mood right now.",
+    "vi": "Lúc này tôi không có tâm trạng lắm.",
+    "situation": "Cảm xúc",
+    "tip": "Cách diễn đạt chân thật khi bạn không muốn làm việc gì đó."
+  },
+  {
+    "en": "Are you free this weekend?",
+    "vi": "Cuối tuần này bạn có rảnh không?",
+    "situation": "Hẹn gặp",
+    "tip": "Câu mở đầu đơn giản, hiệu quả để rủ bạn đi chơi."
+  },
+  {
+    "en": "How was your day?",
+    "vi": "Hôm nay của bạn thế nào?",
+    "situation": "Gia đình & Bạn bè",
+    "tip": "Câu hỏi thăm ấm áp vào cuối ngày."
+  },
+  {
+    "en": "Same old, same old.",
+    "vi": "Vẫn như mọi khi thôi.",
+    "situation": "Trả lời thăm hỏi",
+    "tip": "Cách trả lời thân mật khi cuộc sống gần đây không có gì mới."
+  },
+  {
+    "en": "Can't complain!",
+    "vi": "Mọi thứ vẫn ổn, không có gì để phàn nàn cả!",
+    "situation": "Trả lời thăm hỏi",
+    "tip": "Cách đáp lại 'How are you?' cực kỳ tự nhiên của người bản xứ."
+  },
+  {
+    "en": "I really appreciate it.",
+    "vi": "Tôi thực sự rất trân trọng điều đó.",
+    "situation": "Cảm ơn",
+    "tip": "Trang trọng và chân thành hơn 'Thanks a lot'."
+  },
+  {
+    "en": "Anytime! Happy to help.",
+    "vi": "Lúc nào cũng sẵn lòng! Rất vui được giúp bạn.",
+    "situation": "Đáp lại lời cảm ơn",
+    "tip": "Thể hiện thái độ thân thiện và nhiệt tình."
+  },
+  {
+    "en": "Mind if I sit here?",
+    "vi": "Bạn có phiền nếu tôi ngồi đây không?",
+    "situation": "Nơi công cộng",
+    "tip": "Cách hỏi xin chỗ ngồi ngắn gọn và lịch sự."
+  },
+  {
+    "en": "Go right ahead!",
+    "vi": "Cứ tự nhiên đi nhé!",
+    "situation": "Cho phép",
+    "tip": "Dùng để đồng ý khi ai đó hỏi 'Mind if I...?' hoặc 'Can I...?'."
+  },
+  {
+    "en": "Excuse me, coming through!",
+    "vi": "Xin lỗi, cho tôi đi qua nhờ chút nhé!",
+    "situation": "Nơi đông người",
+    "tip": "Rất tiện khi đi qua chỗ đông người hoặc đang bê đồ."
+  },
+  {
+    "en": "Watch your step!",
+    "vi": "Cẩn thận bước chân nhé!",
+    "situation": "Nhắc nhở",
+    "tip": "Dùng khi thấy bậc thềm, sàn trơn hoặc vật cản."
+  },
+  {
+    "en": "It's pouring outside!",
+    "vi": "Ngoài trời đang mưa như trút nước!",
+    "situation": "Thời tiết",
+    "tip": "'Pouring' diễn tả mưa rất to, tự nhiên hơn 'raining heavily'."
+  },
+  {
+    "en": "It's freezing today.",
+    "vi": "Hôm nay lạnh cóng luôn.",
+    "situation": "Thời tiết",
+    "tip": "'Freezing' là cách nói quen thuộc khi trời cực kỳ lạnh."
+  },
+  {
+    "en": "I'm starving! Let's eat.",
+    "vi": "Tôi đói meo rồi! Đi ăn thôi.",
+    "situation": "Ăn uống",
+    "tip": "'Starving' nghĩa là rất đói trong văn nói hằng ngày."
+  },
+  {
+    "en": "That hits the spot!",
+    "vi": "Đúng thứ tôi đang thèm luôn, đã quá!",
+    "situation": "Ăn uống",
+    "tip": "Dùng sau khi ăn hoặc uống thứ gì đó cực kỳ hợp ý."
+  },
+  {
+    "en": "I'm stuffed!",
+    "vi": "Tôi no căng bụng rồi!",
+    "situation": "Ăn uống",
+    "tip": "Tự nhiên hơn 'I am very full' trong giao tiếp thân mật."
+  },
+  {
+    "en": "Does this come with rice?",
+    "vi": "Món này có kèm cơm không ạ?",
+    "situation": "Gọi món",
+    "tip": "Mẫu câu 'Does this come with...?' rất tiện khi gọi đồ ăn."
+  },
+  {
+    "en": "Could we get the check, please?",
+    "vi": "Cho chúng tôi xin hóa đơn tính tiền nhé?",
+    "situation": "Nhà hàng",
+    "tip": "Cách gọi tính tiền lịch sự ở Mỹ (ở Anh hay dùng 'the bill')."
+  },
+  {
+    "en": "Keep the change.",
+    "vi": "Không cần thối lại tiền thừa đâu.",
+    "situation": "Thanh toán",
+    "tip": "Dùng khi trả tiền mặt ở quán ăn hoặc đi taxi."
+  },
+  {
+    "en": "Do you take credit cards?",
+    "vi": "Ở đây có nhận thẻ tín dụng không ạ?",
+    "situation": "Mua sắm & Thanh toán",
+    "tip": "Cực kỳ hữu ích khi đi du lịch hoặc mua đồ."
+  },
+  {
+    "en": "How much does this cost?",
+    "vi": "Cái này giá bao nhiêu vậy ạ?",
+    "situation": "Mua sắm",
+    "tip": "Cách hỏi giá rõ ràng và lịch sự."
+  },
+  {
+    "en": "That's a bit out of my budget.",
+    "vi": "Món này hơi vượt quá ngân sách của tôi.",
+    "situation": "Mua sắm",
+    "tip": "Cách nói khéo rằng món đồ hơi đắt."
+  },
+  {
+    "en": "It's a total bargain!",
+    "vi": "Mua được giá quá hời luôn!",
+    "situation": "Mua sắm",
+    "tip": "'Bargain' là món hàng mua được với giá rất rẻ so với chất lượng."
+  },
+  {
+    "en": "I'll take this one.",
+    "vi": "Tôi lấy cái này nhé.",
+    "situation": "Mua sắm",
+    "tip": "Câu chốt đơn gọn gàng khi mua hàng trực tiếp."
+  },
+  {
+    "en": "Where is the nearest subway station?",
+    "vi": "Ga tàu điện ngầm gần nhất ở đâu ạ?",
+    "situation": "Hỏi đường",
+    "tip": "Dễ thay 'subway station' bằng 'ATM', 'pharmacy', 'bus stop'..."
+  },
+  {
+    "en": "You can't miss it.",
+    "vi": "Bạn chắc chắn sẽ nhìn thấy ngay thôi.",
+    "situation": "Chỉ đường",
+    "tip": "Dùng khi địa điểm rất dễ nhận ra, không thể đi lố được."
+  },
+  {
+    "en": "I'm stuck in traffic.",
+    "vi": "Tôi đang bị kẹt xe rồi.",
+    "situation": "Di chuyển",
+    "tip": "Câu thông báo cực phổ biến khi đi làm hoặc đi hẹn bị tắc đường."
+  },
+  {
+    "en": "Sorry, I missed your call.",
+    "vi": "Xin lỗi, tôi bị lỡ cuộc gọi của bạn.",
+    "situation": "Điện thoại",
+    "tip": "Dùng khi gọi lại hoặc nhắn tin sau cuộc gọi nhỡ."
+  },
+  {
+    "en": "You're breaking up.",
+    "vi": "Tiếng của bạn bị rè / chập chờn rồi.",
+    "situation": "Điện thoại & Họp online",
+    "tip": "Rất hay dùng khi gọi điện hoặc họp Zoom mà mạng yếu."
+  },
+  {
+    "en": "You're on mute!",
+    "vi": "Bạn đang tắt mic kìa!",
+    "situation": "Họp online",
+    "tip": "Câu kinh điển trong mọi cuộc họp trực tuyến."
+  },
+  {
+    "en": "Can you see my screen?",
+    "vi": "Mọi người có thấy màn hình của tôi không?",
+    "situation": "Họp online",
+    "tip": "Câu hỏi mở đầu quen thuộc khi chia sẻ màn hình."
+  },
+  {
+    "en": "Let's wrap this up.",
+    "vi": "Mình chốt lại và kết thúc ở đây nhé.",
+    "situation": "Công việc & Họp hành",
+    "tip": "'Wrap up' nghĩa là tóm gọn và hoàn tất một buổi họp/công việc."
+  },
+  {
+    "en": "We're on the same page.",
+    "vi": "Chúng ta đã hiểu thống nhất với nhau rồi.",
+    "situation": "Công việc",
+    "tip": "Dùng để xác nhận hai bên có chung góc nhìn hoặc kế hoạch."
+  },
+  {
+    "en": "Let's figure it out together.",
+    "vi": "Hãy cùng nhau tìm cách giải quyết nhé.",
+    "situation": "Làm việc nhóm",
+    "tip": "'Figure out' là cụm động từ siêu thông dụng nghĩa là tìm ra lời giải."
+  },
+  {
+    "en": "My bad! I'll fix it right away.",
+    "vi": "Lỗi của tôi! Tôi sẽ sửa ngay lập tức.",
+    "situation": "Nhận lỗi",
+    "tip": "'My bad' là cách nhận lỗi nhanh, thân thiện cho sai sót nhỏ."
+  },
+  {
+    "en": "No harm done.",
+    "vi": "Không có thiệt hại gì đâu, không sao cả.",
+    "situation": "Tha thứ",
+    "tip": "Dùng để trấn an người vừa lỡ tay làm hỏng việc nhỏ."
+  },
+  {
+    "en": "Fingers crossed!",
+    "vi": "Cầu chúc may mắn nhé!",
+    "situation": "Chúc may mắn",
+    "tip": "Dùng khi hy vọng kết quả tốt đẹp cho kỳ thi, phỏng vấn, dự án..."
+  },
+  {
+    "en": "Good for you!",
+    "vi": "Tuyệt quá, mừng cho bạn nhé!",
+    "situation": "Chúc mừng",
+    "tip": "Nhớ nói với giọng hào hứng, chân thành để chúc mừng ai đó."
+  },
+  {
+    "en": "I'm so proud of you.",
+    "vi": "Tôi rất tự hào về bạn.",
+    "situation": "Động viên & Chúc mừng",
+    "tip": "Lời khen giàu cảm xúc dành cho người thân, bạn bè hoặc đồng nghiệp."
+  },
+  {
+    "en": "Don't sweat it.",
+    "vi": "Đừng lo lắng quá làm gì.",
+    "situation": "An ủi",
+    "tip": "Cách nói thân mật tương đương 'Don't worry about it'."
+  },
+  {
+    "en": "Everything will work out.",
+    "vi": "Mọi chuyện rồi sẽ ổn thỏa thôi.",
+    "situation": "Động viên",
+    "tip": "'Work out' ở đây nghĩa là diễn ra suôn sẻ, có kết quả tốt."
+  },
+  {
+    "en": "I need to recharge my batteries.",
+    "vi": "Tôi cần nghỉ ngơi để nạp lại năng lượng.",
+    "situation": "Nghỉ ngơi",
+    "tip": "Cách nói sinh động khi bạn cần thời gian thư giãn sau tuần làm việc căng thẳng."
+  },
+  {
+    "en": "I'm going to hit the sack.",
+    "vi": "Tôi chuẩn bị đi ngủ đây.",
+    "situation": "Buổi tối",
+    "tip": "'Hit the sack' là thành ngữ thân mật nghĩa là lên giường đi ngủ."
+  },
+  {
+    "en": "Sleep tight!",
+    "vi": "Ngủ thật ngon nhé!",
+    "situation": "Chúc ngủ ngon",
+    "tip": "Lời chúc ngủ ngon ấm áp, thân mật."
+  },
+  {
+    "en": "I overslept this morning.",
+    "vi": "Sáng nay tôi ngủ quên mất.",
+    "situation": "Buổi sáng",
+    "tip": "'Oversleep' nghĩa là ngủ quá giờ dự định."
+  },
+  {
+    "en": "I'm not a morning person.",
+    "vi": "Tôi không phải kiểu người dậy sớm được.",
+    "situation": "Thói quen",
+    "tip": "Rất hay dùng để nói vui khi bạn hay buồn ngủ vào buổi sáng."
+  },
+  {
+    "en": "What's on your mind?",
+    "vi": "Bạn đang suy nghĩ chuyện gì thế?",
+    "situation": "Quan tâm",
+    "tip": "Dùng khi thấy ai đó có vẻ trầm tư hoặc muốn chia sẻ điều gì."
+  },
+  {
+    "en": "Thanks for hearing me out.",
+    "vi": "Cảm ơn bạn đã chịu khó lắng nghe tôi.",
+    "situation": "Tâm sự",
+    "tip": "'Hear someone out' nghĩa là nghe ai đó nói hết lòng mà không ngắt lời."
+  },
+  {
+    "en": "I see what you mean.",
+    "vi": "Tôi hiểu ý bạn muốn nói rồi.",
+    "situation": "Trò chuyện",
+    "tip": "Thể hiện bạn đã nắm bắt được quan điểm của đối phương."
+  },
+  {
+    "en": "Point taken.",
+    "vi": "Tôi tiếp thu ý kiến đó.",
+    "situation": "Thảo luận",
+    "tip": "Ngắn gọn, lịch sự khi công nhận lý lẽ hợp lý của người khác."
+  },
+  {
+    "en": "That's a good point.",
+    "vi": "Đó là một ý kiến rất hay đấy.",
+    "situation": "Thảo luận",
+    "tip": "Cách khen và khuyến khích người đối diện khi bàn bạc."
+  },
+  {
+    "en": "Let's get straight to the point.",
+    "vi": "Mình đi thẳng vào vấn đề chính nhé.",
+    "situation": "Công việc",
+    "tip": "Giúp tiết kiệm thời gian và giữ cuộc trò chuyện tập trung."
+  },
+  {
+    "en": "I'm sorry to interrupt, but...",
+    "vi": "Xin lỗi vì ngắt lời, nhưng...",
+    "situation": "Giao tiếp lịch sự",
+    "tip": "Mở lời khéo léo khi cần chen ngang bổ sung thông tin quan trọng."
+  },
+  {
+    "en": "Could you speak a little slower?",
+    "vi": "Bạn có thể nói chậm lại một chút được không?",
+    "situation": "Học tiếng Anh",
+    "tip": "Câu cứu cánh cực kỳ lịch sự khi nói chuyện với người nước ngoài."
+  },
+  {
+    "en": "How do you say this in English?",
+    "vi": "Cái này trong tiếng Anh nói thế nào nhỉ?",
+    "situation": "Học tiếng Anh",
+    "tip": "Rất hữu ích khi bạn muốn hỏi từ vựng ngay trong lúc giao tiếp."
+  },
+  {
+    "en": "That rings a bell!",
+    "vi": "Nghe quen lắm luôn!",
+    "situation": "Trí nhớ",
+    "tip": "Dùng khi bạn bắt đầu nhớ mang máng về điều ai đó nhắc tới."
+  },
+  {
+    "en": "Better safe than sorry.",
+    "vi": "Cẩn tắc vô áy náy.",
+    "situation": "Lời khuyên",
+    "tip": "Dùng khi khuyên ai đó chuẩn bị kỹ (như mang ô, sao lưu dữ liệu)."
+  },
+  {
+    "en": "I have mixed feelings about it.",
+    "vi": "Tôi có cảm xúc lẫn lộn về chuyện đó.",
+    "situation": "Cảm xúc",
+    "tip": "Dùng khi một việc vừa có mặt tốt vừa có mặt khiến bạn băn khoăn."
+  },
+  {
+    "en": "It's not a big deal.",
+    "vi": "Chuyện nhỏ thôi, không có gì to tát đâu.",
+    "situation": "Trấn an",
+    "tip": "Dùng để xoa dịu khi ai đó quá lo lắng về một vấn đề nhỏ."
+  },
+  {
+    "en": "Count me in!",
+    "vi": "Cho tôi tham gia với nhé!",
+    "situation": "Rủ rê & Sự kiện",
+    "tip": "Cách nhận lời tham gia cực kỳ hào hứng và ngắn gọn."
+  },
+  {
+    "en": "Have a safe trip!",
+    "vi": "Chúc bạn thượng lộ bình an nhé!",
+    "situation": "Du lịch & Tiễn biệt",
+    "tip": "Lời chúc lịch sự khi ai đó chuẩn bị đi công tác hoặc du lịch."
+  },
+  {
+    "en": "I can't wait to see you!",
+    "vi": "Tôi nóng lòng muốn gặp bạn quá!",
+    "situation": "Hẹn gặp",
+    "tip": "Thể hiện sự mong chờ rất ấm áp trước khi gặp bạn bè hoặc người thân."
+  },
+  {
+    "en": "You've got this!",
+    "vi": "Bạn làm được mà, tự tin lên!",
+    "situation": "Cổ vũ",
+    "tip": "Câu cổ vũ ngắn gọn, cực kỳ truyền động lực trước thử thách."
+  },
+  {
+    "en": "Let me think about it.",
+    "vi": "Để tôi suy nghĩ một chút đã nhé.",
+    "situation": "Ra quyết định",
+    "tip": "Câu kéo thời gian lịch sự trước khi đưa ra câu trả lời."
+  },
+  {
+    "en": "That's totally fine with me.",
+    "vi": "Với tôi như vậy hoàn toàn ổn.",
+    "situation": "Đồng ý",
+    "tip": "Dùng khi bạn thoải mái với đề xuất của người khác."
+  }
+]

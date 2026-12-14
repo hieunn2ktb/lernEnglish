@@ -35,6 +35,7 @@ import com.hieunn.learnenglish.ai.AiChatMessage;
 import com.hieunn.learnenglish.ai.AiConversationHistoryManager;
 import com.hieunn.learnenglish.ai.GeminiApiClient;
 import com.hieunn.learnenglish.ai.GeminiConfig;
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -424,13 +425,12 @@ public class AiSpeakingActivity extends AppCompatActivity {
     }
 
     private void speakText(String text, float rate) {
-        if (!isTtsReady || tts == null || text == null || text.trim().isEmpty()) return;
-        applyTtsLanguage();
-        tts.setSpeechRate(rate);
-        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "gemini_speaking_" + System.currentTimeMillis());
+        if (text == null || text.trim().isEmpty()) return;
+        NaturalVoicePlayer.speak(this, text, currentLang, rate);
     }
 
     private void stopTts() {
+        NaturalVoicePlayer.stop();
         if (tts != null) {
             try {
                 tts.stop();

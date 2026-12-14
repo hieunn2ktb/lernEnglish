@@ -36,8 +36,26 @@ public class GeminiConfig {
     private static final String KEY_DISCOVERED_MODELS = "gemini_discovered_models";
     private static final String KEY_AUTO_SPEAK = "gemini_auto_speak";
     private static final String KEY_SPEECH_RATE = "gemini_speech_rate";
+    private static final String KEY_TTS_VOICE = "gemini_tts_voice";
 
     public static final String DEFAULT_MODEL = "gemini-flash-latest";
+    public static final String DEFAULT_TTS_VOICE = "Kore";
+
+    public static final String[] TTS_VOICE_IDS = {
+            "Kore",
+            "Zephyr",
+            "Puck",
+            "Charon",
+            "Aoede"
+    };
+
+    public static final String[] TTS_VOICE_LABELS = {
+            "Kore — Nữ Mỹ trầm ấm, rõ ràng (Khuyên dùng)",
+            "Zephyr — Nữ Mỹ sáng, tự nhiên",
+            "Puck — Nam Mỹ trẻ trung, nhấn nhá",
+            "Charon — Nam trầm ấm, chững chạc",
+            "Aoede — Nữ dịu dàng, dễ nghe"
+    };
 
     private static final List<String> FALLBACK_MODEL_IDS = Arrays.asList(
             "gemini-flash-latest",
@@ -132,6 +150,18 @@ public class GeminiConfig {
         prefs.edit().putFloat(KEY_SPEECH_RATE, rate).apply();
     }
 
+    public static String getTtsVoice(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String voice = prefs.getString(KEY_TTS_VOICE, DEFAULT_TTS_VOICE);
+        return (voice == null || voice.trim().isEmpty()) ? DEFAULT_TTS_VOICE : voice.trim();
+    }
+
+    public static void setTtsVoice(Context context, String voiceId) {
+        if (voiceId == null || voiceId.trim().isEmpty()) return;
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putString(KEY_TTS_VOICE, voiceId.trim()).apply();
+    }
+
     public static void showSettingsDialog(Context context, Runnable onSaved) {
         int pad = dpToPx(context, 20);
         LinearLayout container = new LinearLayout(context);
@@ -200,6 +230,30 @@ public class GeminiConfig {
             spModel.setSelection(initIdx);
         }
         container.addView(spModel);
+
+        TextView tvVoiceLabel = new TextView(context);
+        tvVoiceLabel.setText("Giọng đọc AI tự nhiên (giống người thật):");
+        tvVoiceLabel.setTextSize(13);
+        tvVoiceLabel.setTextColor(0xFF1F2937);
+        tvVoiceLabel.setTypeface(null, android.graphics.Typeface.BOLD);
+        LinearLayout.LayoutParams lpVoice = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpVoice.topMargin = dpToPx(context, 10);
+        tvVoiceLabel.setLayoutParams(lpVoice);
+        container.addView(tvVoiceLabel);
+
+        Spinner spVoice = new Spinner(context);
+        ArrayAdapter<String> voiceAdapter = new ArrayAdapter<>(
+                context, android.R.layout.simple_spinner_dropdown_item, TTS_VOICE_LABELS);
+        spVoice.setAdapter(voiceAdapter);
+        String curVoice = getTtsVoice(context);
+        for (int i = 0; i < TTS_VOICE_IDS.length; i++) {
+            if (TTS_VOICE_IDS[i].equalsIgnoreCase(curVoice)) {
+                spVoice.setSelection(i);
+                break;
+            }
+        }
+        container.addView(spVoice);
 
         TextView tvStatus = new TextView(context);
         tvStatus.setTextSize(12);
@@ -299,7 +353,9 @@ public class GeminiConfig {
                             : spinnerModels.get(Math.max(0, spModel.getSelectedItemPosition()));
                     setApiKey(context, key);
                     setModel(context, selectedModel);
-                    Toast.makeText(context, "Đã lưu Gemini AI (" + selectedModel + ")", Toast.LENGTH_SHORT).show();
+                    int voiceIdx = Math.max(0, Math.min(TTS_VOICE_IDS.length - 1, spVoice.getSelectedItemPosition()));
+                    setTtsVoice(context, TTS_VOICE_IDS[voiceIdx]);
+                    Toast.makeText(context, "Đã lưu Gemini AI (" + selectedModel + " • Giọng " + TTS_VOICE_IDS[voiceIdx] + ")", Toast.LENGTH_SHORT).show();
                     if (onSaved != null) onSaved.run();
                 })
                 .setNegativeButton("Đóng", null)

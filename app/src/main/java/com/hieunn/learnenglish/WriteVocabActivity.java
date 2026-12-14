@@ -3,7 +3,9 @@ package com.hieunn.learnenglish;
 import android.content.Context;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -16,9 +18,12 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -96,6 +101,16 @@ public class WriteVocabActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         btnSubmit.setOnClickListener(v -> onSubmitClicked());
+        etAnswer.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE
+                    || actionId == EditorInfo.IME_ACTION_GO
+                    || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == KeyEvent.ACTION_DOWN)) {
+                onSubmitClicked();
+                return true;
+            }
+            return false;
+        });
 
         tts = new TextToSpeech(this, status -> {
             if (status == TextToSpeech.SUCCESS) {
@@ -147,6 +162,7 @@ public class WriteVocabActivity extends AppCompatActivity {
 
     private void nextQuestion() {
         if (learningList.isEmpty()) {
+            hideKeyboard();
             Toast.makeText(this, "Chúc mừng! Bạn đã hoàn thành phần Viết.", Toast.LENGTH_LONG).show();
             finish();
             return;
@@ -155,6 +171,7 @@ public class WriteVocabActivity extends AppCompatActivity {
         isShowingCorrection = false;
         isWaitingNextAfterCorrect = false;
         correctionAttempts = 0;
+        etAnswer.setEnabled(true);
         etAnswer.setText("");
         currentWord = learningList.get(0);
         if (VocabItem.isJapaneseText(currentWord.getEnglishWord())) {
@@ -243,6 +260,8 @@ public class WriteVocabActivity extends AppCompatActivity {
                     : null;
             if (ex != null && tvWriteExample != null) {
                 isWaitingNextAfterCorrect = true;
+                etAnswer.setEnabled(false);
+                hideKeyboard();
                 llFeedback.setVisibility(View.VISIBLE);
                 if (tvFeedbackHeader != null) {
                     tvFeedbackHeader.setText("✓ Chính xác!");
@@ -253,12 +272,8 @@ public class WriteVocabActivity extends AppCompatActivity {
                 tvWriteExample.setText("💬 " + ex.english
                         + (ex.vietnamese.isEmpty() ? "" : "\n↳ " + ex.vietnamese)
                         + "\n🔊 Chạm vào đây để nghe cả câu");
-                tvWriteExample.setOnClickListener(v -> {
-                    if (tts != null) {
-                        tts.setLanguage(java.util.Locale.US);
-                        tts.speak(ex.english, TextToSpeech.QUEUE_FLUSH, null, null);
-                    }
-                });
+                tvWriteExample.setOnClickListener(v -> NaturalVoicePlayer.speak(this, ex.english, "en"));
+                NaturalVoicePlayer.prefetch(this, ex.english);
                 if (tvCorrectionHint != null) tvCorrectionHint.setVisibility(View.GONE);
                 if (btnSkipQuestion != null) btnSkipQuestion.setVisibility(View.GONE);
                 btnSubmit.setText("Tiếp tục →");
@@ -289,12 +304,8 @@ public class WriteVocabActivity extends AppCompatActivity {
                     tvWriteExample.setText("💬 " + ex.english
                             + (ex.vietnamese.isEmpty() ? "" : "\n↳ " + ex.vietnamese)
                             + "\n🔊 Chạm vào đây để nghe cả câu");
-                    tvWriteExample.setOnClickListener(v -> {
-                        if (tts != null) {
-                            tts.setLanguage(java.util.Locale.US);
-                            tts.speak(ex.english, TextToSpeech.QUEUE_FLUSH, null, null);
-                        }
-                    });
+                    tvWriteExample.setOnClickListener(v -> NaturalVoicePlayer.speak(this, ex.english, "en"));
+                    NaturalVoicePlayer.prefetch(this, ex.english);
                 } else {
                     tvWriteExample.setVisibility(View.GONE);
                 }
@@ -316,8 +327,29 @@ public class WriteVocabActivity extends AppCompatActivity {
         }
     }
 
+    private void hideKeyboard() {
+        if (etAnswer != null) {
+            etAnswer.clearFocus();
+        }
+        View target = getCurrentFocus();
+        if (target == null) {
+            target = etAnswer != null ? etAnswer : findViewById(R.id.main);
+        }
+        if (target != null) {
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.hideSoftInputFromWindow(target.getWindowToken(), 0);
+            }
+            WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), target);
+            if (controller != null) {
+                controller.hide(WindowInsetsCompat.Type.ime());
+            }
+        }
+    }
+
     @Override
     protected void onDestroy() {
+        NaturalVoicePlayer.stop();
         if (tts != null) {
             tts.stop();
             tts.shutdown();

@@ -3,6 +3,8 @@ package com.hieunn.learnenglish;
 import android.content.Intent;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -170,11 +172,7 @@ public class JapaneseGrammarPointStudyActivity extends AppCompatActivity {
             tvRom.setText(ex.getRomaji());
             tvVn.setText(ex.getVietnamese());
 
-            btnSpeak.setOnClickListener(v -> {
-                if (tts != null) {
-                    tts.speak(ex.getJapanese(), TextToSpeech.QUEUE_FLUSH, null, null);
-                }
-            });
+            btnSpeak.setOnClickListener(v -> NaturalVoicePlayer.speak(this, ex.getJapanese(), "ja"));
 
             llExamplesContainer.addView(exView);
         }

@@ -1,8 +1,12 @@
 package com.hieunn.learnenglish;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -17,9 +21,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -151,15 +158,6 @@ public class LearnVocabActivity extends AppCompatActivity {
             if (status == TextToSpeech.SUCCESS) {
                 ttsReady = true;
                 tts.setLanguage(Locale.US);
-
-                // The first card may appear before the speech engine is ready.
-                // Play that word once after initialization finishes.
-                if (pendingAutoSpeakWord != null
-                        && pendingAutoSpeakWord == currentWord
-                        && !isWriteMode) {
-                    pendingAutoSpeakWord = null;
-                    speakCurrentWord();
-                }
             }
         });
 
@@ -172,6 +170,16 @@ public class LearnVocabActivity extends AppCompatActivity {
         btnStarWord.setOnClickListener(v -> toggleStar());
         btnSubmitWrite.setOnClickListener(v -> onWriteSubmit());
         btnContinue.setOnClickListener(v -> nextQuestion());
+        etWriteAnswer.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE
+                    || actionId == EditorInfo.IME_ACTION_GO
+                    || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == KeyEvent.ACTION_DOWN)) {
+                onWriteSubmit();
+                return true;
+            }
+            return false;
+        });
 
         // Settings button
         findViewById(R.id.btnSettings).setOnClickListener(v -> showSettingsDialog());
@@ -483,15 +491,10 @@ public class LearnVocabActivity extends AppCompatActivity {
     // ======================== SHOW MODES ========================
 
     private void speakCurrentWord() {
-        if (currentWord == null || tts == null || !ttsReady) return;
+        if (currentWord == null) return;
         String word = currentWord.getEnglishWord();
-        if (VocabItem.isJapaneseText(word)) {
-            tts.setLanguage(Locale.JAPANESE);
-            word = VocabItem.getCleanSpeechText(word);
-        } else {
-            tts.setLanguage(Locale.US);
-        }
-        tts.speak(word, TextToSpeech.QUEUE_FLUSH, null, null);
+        String lang = VocabItem.isJapaneseText(word) ? "ja" : "en";
+        NaturalVoicePlayer.speak(this, word, lang);
     }
 
     private void showWriteMode() {
@@ -513,15 +516,19 @@ public class LearnVocabActivity extends AppCompatActivity {
         tvWord.setText(currentWord.getVietnameseMeaning());
 
         if (btnAudio != null) btnAudio.setVisibility(View.GONE);
+        etWriteAnswer.setEnabled(true);
         etWriteAnswer.setText("");
         tvWriteFeedback.setVisibility(View.GONE);
         btnSubmitWrite.setVisibility(View.VISIBLE);
         if (layoutLearnExample != null) {
             layoutLearnExample.setVisibility(View.GONE);
         }
+        etWriteAnswer.requestFocus();
+        etWriteAnswer.post(this::showKeyboard);
     }
 
     private void showMultipleChoiceMode() {
+        hideKeyboard();
         layoutMultipleChoice.setVisibility(View.VISIBLE);
         layoutWriteMode.setVisibility(View.GONE);
 
@@ -537,11 +544,7 @@ public class LearnVocabActivity extends AppCompatActivity {
         tvWord.setText(currentWord.getEnglishWord());
 
         if (btnAudio != null) btnAudio.setVisibility(View.VISIBLE);
-        if (ttsReady) {
-            speakCurrentWord();
-        } else {
-            pendingAutoSpeakWord = currentWord;
-        }
+        speakCurrentWord();
 
         for (int i = 0; i < 4; i++) {
             cards[i].setCardBackgroundColor(0xFFFFFFFF);
@@ -624,12 +627,8 @@ public class LearnVocabActivity extends AppCompatActivity {
         tvLearnExampleEn.setText("💬 " + ex.english);
         tvLearnExampleVi.setText(ex.vietnamese);
         tvLearnExampleVi.setVisibility(showVietnamese && !ex.vietnamese.isEmpty() ? View.VISIBLE : View.GONE);
-        btnSpeakLearnSentence.setOnClickListener(v -> {
-            if (tts != null && ttsReady) {
-                tts.setLanguage(Locale.US);
-                tts.speak(ex.english, TextToSpeech.QUEUE_FLUSH, null, null);
-            }
-        });
+        NaturalVoicePlayer.prefetch(this, ex.english);
+        btnSpeakLearnSentence.setOnClickListener(v -> NaturalVoicePlayer.speak(this, ex.english, "en"));
         return true;
     }
 
@@ -637,12 +636,15 @@ public class LearnVocabActivity extends AppCompatActivity {
         if (answered) return;
         answered = true;
 
+        String answer = (imeController != null) ? imeController.finalizeAnswer() : etWriteAnswer.getText().toString().trim();
+        etWriteAnswer.setEnabled(false);
+        hideKeyboard();
+
         // Mark word as at least LEARNING
         if (wordState.get(currentWord) != null && wordState.get(currentWord) == STATE_NEW) {
             wordState.put(currentWord, STATE_LEARNING);
         }
 
-        String answer = (imeController != null) ? imeController.finalizeAnswer() : etWriteAnswer.getText().toString().trim();
         tvWriteFeedback.setVisibility(View.VISIBLE);
 
         if (VocabItem.isAnswerMatching(answer, currentWord.getEnglishWord(), currentWord.getPhonetic())) {
@@ -766,9 +768,38 @@ public class LearnVocabActivity extends AppCompatActivity {
         return count;
     }
 
+    private void showKeyboard() {
+        if (etWriteAnswer == null) return;
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null) {
+            imm.showSoftInput(etWriteAnswer, InputMethodManager.SHOW_IMPLICIT);
+        }
+    }
+
+    private void hideKeyboard() {
+        if (etWriteAnswer != null) {
+            etWriteAnswer.clearFocus();
+        }
+        View target = getCurrentFocus();
+        if (target == null) {
+            target = etWriteAnswer != null ? etWriteAnswer : findViewById(R.id.main);
+        }
+        if (target != null) {
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.hideSoftInputFromWindow(target.getWindowToken(), 0);
+            }
+            WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), target);
+            if (controller != null) {
+                controller.hide(WindowInsetsCompat.Type.ime());
+            }
+        }
+    }
+
     // ======================== COMPLETION ========================
 
     private void showCompletionDialog() {
+        hideKeyboard();
         saveCurrentSession(true);
         updateStatusCounts();
         int total = sessionCorrect + sessionWrong;
@@ -793,6 +824,7 @@ public class LearnVocabActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
+        NaturalVoicePlayer.stop();
         saveCurrentSession(false);
     }
 

@@ -12,6 +12,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -104,18 +106,8 @@ public class VocabListQuizletAdapter extends RecyclerView.Adapter<VocabListQuizl
     }
 
     private void speakText(Context ctx, String text, boolean isJapanese) {
-        if (tts != null) {
-            String clean = text;
-            if (isJapanese) {
-                tts.setLanguage(Locale.JAPANESE);
-                clean = VocabItem.getCleanSpeechText(text);
-            } else {
-                tts.setLanguage(Locale.US);
-            }
-            tts.speak(clean, TextToSpeech.QUEUE_FLUSH, null, null);
-        } else {
-            Toast.makeText(ctx, "TextToSpeech chưa sẵn sàng", Toast.LENGTH_SHORT).show();
-        }
+        if (ctx == null || text == null || text.trim().isEmpty()) return;
+        NaturalVoicePlayer.speak(ctx, text, isJapanese ? "ja" : "en");
     }
 
     @Override

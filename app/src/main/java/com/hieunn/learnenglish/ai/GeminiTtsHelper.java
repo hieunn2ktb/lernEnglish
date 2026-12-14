@@ -26,8 +26,8 @@ import java.util.regex.Pattern;
 
 /**
  * Generates human-like conversational audio using Gemini 2.5 Flash TTS
- * (single-speaker and multi-speaker with natural pauses, breathing, and intonation),
- * wraps raw 24kHz PCM into WAV, and caches locally in app cacheDir for instant replay.
+ * (single-speaker and multi-speaker with natural pauses, breathing, word stress, and intonation),
+ * wraps raw 24kHz PCM into WAV, and caches locally in app cacheDir for instant offline replay.
  */
 public class GeminiTtsHelper {
 
@@ -37,8 +37,10 @@ public class GeminiTtsHelper {
             "gemini-2.5-flash-tts"
     };
 
-    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
+    private static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(2);
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+    private static final long RATE_LIMIT_COOLDOWN_MS = 45_000L;
+    private static volatile long rateLimitedUntilMs = 0L;
 
     public static class DialogueTurn {
         public final String speaker;
@@ -55,8 +57,55 @@ public class GeminiTtsHelper {
         void onFallbackNeeded(String reason);
     }
 
+    public static boolean isInRateLimitCooldown() {
+        return System.currentTimeMillis() < rateLimitedUntilMs;
+    }
+
+    private static String resolveVoiceName(Context context, String lang) {
+        if ("ja".equals(lang)) {
+            return "Aoede";
+        }
+        return GeminiConfig.getTtsVoice(context);
+    }
+
+    private static String buildSingleCacheKey(Context context, String text, String lang, boolean slowStyle) {
+        String voiceName = resolveVoiceName(context, lang);
+        return "v2_single_" + lang + "_" + (slowStyle ? "slow_" : "norm_") + voiceName + "_" + text.trim();
+    }
+
     /**
-     * Synthesizes a single sentence with natural pacing and clear pronunciation.
+     * Synchronous check for an already-cached human WAV audio file (0ms instant replay, even offline).
+     */
+    public static File getCachedSingle(Context context, String text, String lang, boolean slowStyle) {
+        if (context == null || text == null || text.trim().isEmpty()) return null;
+        File cached = getCacheFile(context, buildSingleCacheKey(context, text, lang, slowStyle));
+        if (cached != null && cached.exists() && cached.length() > 100) {
+            return cached;
+        }
+        return null;
+    }
+
+    /**
+     * Silently pre-fetches and caches natural human audio in the background so playback is instant.
+     */
+    public static void prefetchSingle(Context context, String text, String lang) {
+        if (context == null || text == null || text.trim().isEmpty()) return;
+        if (!GeminiConfig.hasApiKey(context) || isInRateLimitCooldown()) return;
+        if (getCachedSingle(context, text, lang, false) != null) return;
+        synthesizeSingle(context.getApplicationContext(), text, lang, false, new AudioCallback() {
+            @Override
+            public void onReady(File wavFile) {
+            }
+
+            @Override
+            public void onFallbackNeeded(String reason) {
+            }
+        });
+    }
+
+    /**
+     * Synthesizes a word or sentence with human-like warmth, natural word/sentence stress,
+     * and expressive native intonation.
      */
     public static void synthesizeSingle(
             Context context,
@@ -65,28 +114,54 @@ public class GeminiTtsHelper {
             boolean slowStyle,
             AudioCallback callback
     ) {
-        String apiKey = GeminiConfig.getApiKey(context);
-        if (apiKey.isEmpty() || text == null || text.trim().isEmpty()) {
-            MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Chưa có API Key"));
+        if (context == null || text == null || text.trim().isEmpty()) {
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Nội dung trống"));
             return;
         }
 
-        String voiceName = "ja".equals(lang) ? "Aoede" : "Kore";
-        String direction = "ja".equals(lang)
-                ? (slowStyle
-                ? "Read this Japanese sentence slowly, warmly, and clearly with natural pauses for a language learner:\n"
-                : "Read this Japanese sentence in a natural, warm everyday conversational tone with natural pauses:\n")
-                : (slowStyle
-                ? "Speak this English sentence slowly, clearly, and naturally with gentle pauses for a language learner:\n"
-                : "Speak this English sentence in a natural, warm everyday conversational tone with natural rhythm and pauses:\n");
+        final String trimmed = text.trim();
+        final File alreadyCached = getCachedSingle(context, trimmed, lang, slowStyle);
+        if (alreadyCached != null) {
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onReady(alreadyCached));
+            return;
+        }
 
-        String prompt = direction + text.trim();
-        String cacheKey = "single_" + lang + "_" + (slowStyle ? "slow_" : "norm_") + voiceName + "_" + text.trim();
+        String apiKey = GeminiConfig.getApiKey(context);
+        if (apiKey.isEmpty()) {
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Chưa có API Key"));
+            return;
+        }
+
+        if (isInRateLimitCooldown()) {
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Đang chờ giới hạn lượt gọi"));
+            return;
+        }
+
+        String voiceName = resolveVoiceName(context, lang);
+        boolean isShortWord = trimmed.split("\\s+").length <= 3 && !trimmed.contains(".") && !trimmed.contains("?") && !trimmed.contains("!");
+
+        String direction;
+        if ("ja".equals(lang)) {
+            direction = slowStyle
+                    ? "Speak this Japanese naturally and gently at a clear learner pace with authentic pitch accent (say only the Japanese text):\n"
+                    : "Speak this Japanese like a warm, expressive native speaker in real everyday conversation with authentic pitch accent and natural rhythm (say only the Japanese text):\n";
+        } else if (isShortWord) {
+            direction = slowStyle
+                    ? "Pronounce this English word slowly and warmly like a native American English coach, with crisp syllable stress and clear ending sounds (say ONLY the word/phrase itself):\n"
+                    : "Pronounce this English word naturally and warmly like a native American English speaker, with authentic word stress and clear ending sounds (say ONLY the word/phrase itself):\n";
+        } else {
+            direction = slowStyle
+                    ? "Speak this English sentence gently and clearly like a warm native English tutor, using natural sentence stress, expressive intonation, and subtle breathing pauses (say ONLY the sentence itself):\n"
+                    : "Speak this English sentence like a warm, expressive native American English speaker in real-life conversation — use natural sentence stress, rising or falling intonation, connected speech, and authentic rhythm (say ONLY the sentence itself):\n";
+        }
+
+        String prompt = direction + trimmed;
+        String cacheKey = buildSingleCacheKey(context, trimmed, lang, slowStyle);
 
         EXECUTOR.execute(() -> {
             File cached = getCacheFile(context, cacheKey);
             if (cached != null && cached.exists() && cached.length() > 100) {
-                MAIN_HANDLER.post(() -> callback.onReady(cached));
+                if (callback != null) MAIN_HANDLER.post(() -> callback.onReady(cached));
                 return;
             }
             try {
@@ -99,7 +174,7 @@ public class GeminiTtsHelper {
 
                 requestAndSaveAudio(context, apiKey, prompt, speechConfig, cached, callback);
             } catch (Exception e) {
-                MAIN_HANDLER.post(() -> callback.onFallbackNeeded(e.getMessage()));
+                if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded(e.getMessage()));
             }
         });
     }
@@ -116,7 +191,7 @@ public class GeminiTtsHelper {
     ) {
         String apiKey = GeminiConfig.getApiKey(context);
         if (apiKey.isEmpty() || turns == null || turns.isEmpty()) {
-            MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Chưa có API Key"));
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Chưa có API Key"));
             return;
         }
 
@@ -148,14 +223,14 @@ public class GeminiTtsHelper {
 
         final String scriptStr = script.toString().trim();
         if (scriptStr.isEmpty()) {
-            MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Nội dung trống"));
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Nội dung trống"));
             return;
         }
 
         final boolean multiSpeaker = hasTwoSpeakers;
         String prompt = ("ja".equals(lang)
                 ? "TTS the following natural Japanese conversation between two people with authentic rhythm, gentle emotion, and clear natural pauses between turns:\n"
-                : "TTS the following natural English conversation between two people with authentic rhythm, warm intonation, and natural conversational pauses between turns:\n")
+                : "TTS the following natural English conversation between two people with authentic rhythm, warm intonation, expressive stress, and natural conversational pauses between turns:\n")
                 + scriptStr;
 
         String cacheKey = "dialogue_" + lang + "_" + (multiSpeaker ? "multi_" : "single_") + scriptStr;
@@ -163,7 +238,11 @@ public class GeminiTtsHelper {
         EXECUTOR.execute(() -> {
             File cached = getCacheFile(context, cacheKey);
             if (cached != null && cached.exists() && cached.length() > 100) {
-                MAIN_HANDLER.post(() -> callback.onReady(cached));
+                if (callback != null) MAIN_HANDLER.post(() -> callback.onReady(cached));
+                return;
+            }
+            if (isInRateLimitCooldown()) {
+                if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Đang chờ giới hạn lượt gọi"));
                 return;
             }
             try {
@@ -175,7 +254,7 @@ public class GeminiTtsHelper {
                     s1.put("speaker", "Speaker1");
                     JSONObject vc1 = new JSONObject();
                     JSONObject pv1 = new JSONObject();
-                    pv1.put("voiceName", "Kore");
+                    pv1.put("voiceName", resolveVoiceName(context, lang));
                     vc1.put("prebuiltVoiceConfig", pv1);
                     s1.put("voiceConfig", vc1);
                     speakers.put(s1);
@@ -195,14 +274,14 @@ public class GeminiTtsHelper {
                 } else {
                     JSONObject vc = new JSONObject();
                     JSONObject pv = new JSONObject();
-                    pv.put("voiceName", "Kore");
+                    pv.put("voiceName", resolveVoiceName(context, lang));
                     vc.put("prebuiltVoiceConfig", pv);
                     speechConfig.put("voiceConfig", vc);
                 }
 
                 requestAndSaveAudio(context, apiKey, prompt, speechConfig, cached, callback);
             } catch (Exception e) {
-                MAIN_HANDLER.post(() -> callback.onFallbackNeeded(e.getMessage()));
+                if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded(e.getMessage()));
             }
         });
     }
@@ -239,13 +318,14 @@ public class GeminiTtsHelper {
                 genCfg.put("speechConfig", speechConfig);
                 root.put("generationConfig", genCfg);
 
-                URL url = new URL(BASE_URL + model + ":generateContent?key=" + apiKey);
+                URL url = new URL(BASE_URL + model + ":generateContent");
                 conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
-                conn.setConnectTimeout(15000);
-                conn.setReadTimeout(45000);
+                conn.setConnectTimeout(12000);
+                conn.setReadTimeout(35000);
                 conn.setDoOutput(true);
                 conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+                conn.setRequestProperty("x-goog-api-key", apiKey);
 
                 byte[] bodyBytes = root.toString().getBytes(StandardCharsets.UTF_8);
                 try (OutputStream os = conn.getOutputStream()) {
@@ -277,7 +357,7 @@ public class GeminiTtsHelper {
                                                 int sampleRate = parseSampleRate(mime, 24000);
                                                 writePcmAsWav(targetFile, rawAudio, sampleRate, 1, 16);
                                             }
-                                            MAIN_HANDLER.post(() -> callback.onReady(targetFile));
+                                            if (callback != null) MAIN_HANDLER.post(() -> callback.onReady(targetFile));
                                             return;
                                         }
                                     }
@@ -288,8 +368,11 @@ public class GeminiTtsHelper {
                     lastError = "Phản hồi âm thanh trống";
                 } else {
                     lastError = "HTTP " + code;
-                    // Try next model on 404/400; stop immediately on auth/quota error
-                    if (code == 401 || code == 403 || code == 429) {
+                    if (code == 429) {
+                        rateLimitedUntilMs = System.currentTimeMillis() + RATE_LIMIT_COOLDOWN_MS;
+                        break;
+                    }
+                    if (code == 401 || code == 403) {
                         break;
                     }
                 }
@@ -301,7 +384,7 @@ public class GeminiTtsHelper {
         }
 
         final String finalErr = lastError;
-        MAIN_HANDLER.post(() -> callback.onFallbackNeeded(finalErr));
+        if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded(finalErr));
     }
 
     private static int parseSampleRate(String mimeType, int fallbackRate) {
@@ -345,20 +428,17 @@ public class GeminiTtsHelper {
         int chunkSize = 36 + dataSize;
 
         byte[] header = new byte[44];
-        // RIFF header
         header[0] = 'R'; header[1] = 'I'; header[2] = 'F'; header[3] = 'F';
         writeIntLE(header, 4, chunkSize);
         header[8] = 'W'; header[9] = 'A'; header[10] = 'V'; header[11] = 'E';
-        // fmt subchunk
         header[12] = 'f'; header[13] = 'm'; header[14] = 't'; header[15] = ' ';
-        writeIntLE(header, 16, 16); // Subchunk1Size for PCM
-        writeShortLE(header, 20, (short) 1); // AudioFormat = PCM
+        writeIntLE(header, 16, 16);
+        writeShortLE(header, 20, (short) 1);
         writeShortLE(header, 22, (short) channels);
         writeIntLE(header, 24, sampleRate);
         writeIntLE(header, 28, byteRate);
         writeShortLE(header, 32, (short) blockAlign);
         writeShortLE(header, 34, (short) bitsPerSample);
-        // data subchunk
         header[36] = 'd'; header[37] = 'a'; header[38] = 't'; header[39] = 'a';
         writeIntLE(header, 40, dataSize);
 

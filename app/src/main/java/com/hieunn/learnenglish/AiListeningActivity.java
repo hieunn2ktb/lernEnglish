@@ -39,6 +39,7 @@ import com.hieunn.learnenglish.ai.AiConversationHistoryManager;
 import com.hieunn.learnenglish.ai.GeminiApiClient;
 import com.hieunn.learnenglish.ai.GeminiConfig;
 import com.hieunn.learnenglish.ai.GeminiTtsHelper;
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.VocabEntity;
 
@@ -610,16 +611,9 @@ public class AiListeningActivity extends AppCompatActivity {
     }
 
     private void speakVocabChipInstant(String word) {
-        if (!isTtsReady || tts == null || word == null || word.trim().isEmpty()) return;
+        if (word == null || word.trim().isEmpty()) return;
         stopAudioPlayback();
-        applyTtsLanguage();
-        if (voiceSpeaker1 != null) {
-            try { tts.setVoice(voiceSpeaker1); } catch (Exception ignored) {}
-        }
-        tts.setSpeechRate(0.9f);
-        tts.setPitch(1.0f);
-        String clean = "ja".equals(currentLang) ? VocabItem.getCleanSpeechText(word) : word.trim();
-        tts.speak(clean, TextToSpeech.QUEUE_FLUSH, null, "vocab_chip_" + System.currentTimeMillis());
+        NaturalVoicePlayer.speak(this, word, currentLang, 0.95f);
     }
 
     private void setSingleAudioButtonsLoading(boolean loading) {

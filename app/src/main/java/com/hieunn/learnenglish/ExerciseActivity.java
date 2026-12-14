@@ -23,6 +23,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.hieunn.learnenglish.ai.GeminiStudyAssistant;
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.GrammarQuizEntity;
 
@@ -703,16 +704,16 @@ public class ExerciseActivity extends AppCompatActivity {
     }
 
     private void speakCurrentQuestion() {
-        if (currentQuestion == null || tts == null) return;
+        if (currentQuestion == null) return;
         String textToSpeak = getSpeakableText(currentQuestion);
         if (!textToSpeak.isEmpty()) {
-            tts.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, null, null);
+            NaturalVoicePlayer.speak(this, textToSpeak, "en");
         }
     }
 
     private void speakText(String text) {
-        if (tts != null && text != null && !text.trim().isEmpty()) {
-            tts.speak(text.trim(), TextToSpeech.QUEUE_FLUSH, null, null);
+        if (text != null && !text.trim().isEmpty()) {
+            NaturalVoicePlayer.speak(this, text.trim(), "en");
         }
     }
 

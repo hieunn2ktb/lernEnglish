@@ -142,6 +142,7 @@
             android:padding="16dp"
             android:textSize="18sp"
             android:inputType="textNoSuggestions"
+            android:imeOptions="actionDone"
             android:maxLines="1" />
 
         <LinearLayout

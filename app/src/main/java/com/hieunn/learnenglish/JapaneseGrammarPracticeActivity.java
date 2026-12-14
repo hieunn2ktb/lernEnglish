@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
@@ -158,12 +160,12 @@ public class JapaneseGrammarPracticeActivity extends AppCompatActivity {
         }
 
         btnSpeakQuestion.setOnClickListener(v -> {
-            if (tts != null && currentQuizIndex < quizList.size()) {
+            if (currentQuizIndex < quizList.size()) {
                 GrammarQuiz quiz = quizList.get(currentQuizIndex);
                 String textToSpeak = hasAnsweredCurrentQuestion
                         ? buildCompletedSentence(quiz)
                         : quiz.getQuestion().replaceAll("[（(]\\s*[　\\s]*[）)]", "...").replaceAll("_+", "...");
-                tts.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, null, null);
+                NaturalVoicePlayer.speak(this, textToSpeak, "ja");
             }
         });
 
@@ -276,9 +278,7 @@ public class JapaneseGrammarPracticeActivity extends AppCompatActivity {
         String completedSentence = buildCompletedSentence(quiz);
         if (!completedSentence.isEmpty()) {
             tvQuestionSentence.setText(completedSentence);
-            if (tts != null) {
-                tts.speak(completedSentence, TextToSpeech.QUEUE_FLUSH, null, null);
-            }
+            NaturalVoicePlayer.speak(this, completedSentence, "ja");
         }
 
         // Highlight options

@@ -9,6 +9,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
@@ -19,12 +20,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.hieunn.learnenglish.ai.GeminiConfig;
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.DatabaseSeeder;
 import com.hieunn.learnenglish.db.LessonEntity;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -44,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
     private Button btnCreateLesson;
     private Button btnLearnAll;
     private TextView btnStarredLockScreen;
+    private TextView btnDailySentenceLockScreen;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -123,13 +127,54 @@ public class MainActivity extends AppCompatActivity {
         btnStarredLockScreen = findViewById(R.id.btnStarredLockScreen);
         if (btnStarredLockScreen != null) {
             btnStarredLockScreen.setOnClickListener(v ->
-                    StarredVocabManager.showManagerDialog(this, this::updateStarredBadge));
+                    StarredVocabManager.showManagerDialog(this, () -> {
+                        updateStarredBadge();
+                        refreshDailySentenceUi();
+                    }));
         }
+
+        btnDailySentenceLockScreen = findViewById(R.id.btnDailySentenceLockScreen);
+        if (btnDailySentenceLockScreen != null) {
+            btnDailySentenceLockScreen.setOnClickListener(v ->
+                    DailySentenceManager.showDialog(this, this::refreshDailySentenceUi));
+        }
+
         updateStarredBadge();
+        if (DailySentenceManager.isLockScreenEnabled(this)
+                && !LockScreenVocabHelper.hasNotificationPermission(this)
+                && DailySentenceManager.shouldAskPermissionOnLaunch(this)) {
+            LockScreenVocabHelper.requestPermissionIfNeeded(this);
+        }
         LockScreenVocabHelper.refreshLockScreenCard(this);
+        DailySentenceManager.upgradeTodayWithAiIfNeeded(this, (sentence, byAi) -> {
+            if (byAi && !isFinishing()) {
+                refreshDailySentenceUi();
+            }
+        });
 
         updateTabUI();
         loadLessons();
+
+        if (getIntent() != null && getIntent().getBooleanExtra(LockScreenVocabHelper.EXTRA_OPEN_DAILY_SENTENCE, false)) {
+            getIntent().removeExtra(LockScreenVocabHelper.EXTRA_OPEN_DAILY_SENTENCE);
+            DailySentenceManager.showDialog(this, this::refreshDailySentenceUi);
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent != null && intent.getBooleanExtra(LockScreenVocabHelper.EXTRA_OPEN_DAILY_SENTENCE, false)) {
+            intent.removeExtra(LockScreenVocabHelper.EXTRA_OPEN_DAILY_SENTENCE);
+            DailySentenceManager.showDialog(this, this::refreshDailySentenceUi);
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        NaturalVoicePlayer.stop();
+        super.onDestroy();
     }
 
     private void switchTab(boolean toJapanese) {
@@ -313,12 +358,30 @@ public class MainActivity extends AppCompatActivity {
         loadLessons();
         updateStarredBadge();
         LockScreenVocabHelper.refreshLockScreenCard(this);
+        DailySentenceManager.upgradeTodayWithAiIfNeeded(this, (sentence, byAi) -> {
+            if (byAi && !isFinishing()) {
+                refreshDailySentenceUi();
+            }
+        });
+    }
+
+    private void refreshDailySentenceUi() {
+        updateStarredBadge();
+        if (!isJapaneseTab) {
+            loadLessons();
+        }
     }
 
     private void updateStarredBadge() {
-        if (btnStarredLockScreen == null) return;
-        int count = StarredVocabManager.getAll(this).size();
-        btnStarredLockScreen.setText("⭐ Từ gắn sao màn hình khóa (" + count + ")");
+        if (btnStarredLockScreen != null) {
+            int count = StarredVocabManager.getAll(this).size();
+            btnStarredLockScreen.setText("⭐ Từ gắn sao (" + count + ")");
+        }
+        if (btnDailySentenceLockScreen != null) {
+            boolean enabled = DailySentenceManager.isLockScreenEnabled(this);
+            btnDailySentenceLockScreen.setText(enabled ? "🗣️ Câu hôm nay" : "🗣️ Câu hôm nay (Tắt)");
+            btnDailySentenceLockScreen.setTextColor(enabled ? 0xFF2563EB : 0xFF6B7280);
+        }
     }
 
     @Override
@@ -341,6 +404,8 @@ public class MainActivity extends AppCompatActivity {
                 loadKanjiLessons(layoutLessons);
                 return;
             }
+        } else {
+            addDailySentenceCard(layoutLessons);
         }
 
         AppDatabase db = AppDatabase.getInstance(this);
@@ -669,5 +734,135 @@ public class MainActivity extends AppCompatActivity {
 
             layoutLessons.addView(itemView);
         }
+    }
+
+    private void addDailySentenceCard(LinearLayout layoutLessons) {
+        DailySentenceManager.DailySentence daily = DailySentenceManager.getOrCreateTodaySync(this);
+        if (daily == null || daily.english.isEmpty()) return;
+
+        CardView card = new CardView(this);
+        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        cardParams.bottomMargin = dpToPx(12);
+        card.setLayoutParams(cardParams);
+        card.setRadius(dpToPx(16));
+        card.setCardElevation(dpToPx(3));
+        card.setCardBackgroundColor(0xFFEFF6FF);
+
+        LinearLayout inner = new LinearLayout(this);
+        inner.setOrientation(LinearLayout.VERTICAL);
+        inner.setPadding(dpToPx(14), dpToPx(12), dpToPx(14), dpToPx(12));
+
+        // Header row: title + lockscreen status + speak + refresh
+        LinearLayout headerRow = new LinearLayout(this);
+        headerRow.setOrientation(LinearLayout.HORIZONTAL);
+        headerRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView tvLabel = new TextView(this);
+        String sourceTag = daily.fromAi ? " • ✨ AI" : "";
+        tvLabel.setText("🗣️ Câu giao tiếp hôm nay (" + DailySentenceManager.getTodayDisplayDate() + ")" + sourceTag);
+        tvLabel.setTextColor(0xFF1D4ED8);
+        tvLabel.setTextSize(12);
+        tvLabel.setTypeface(null, android.graphics.Typeface.BOLD);
+        LinearLayout.LayoutParams lpLabel = new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        tvLabel.setLayoutParams(lpLabel);
+        headerRow.addView(tvLabel);
+
+        TextView btnSpeak = new TextView(this);
+        btnSpeak.setText("🔊");
+        btnSpeak.setTextSize(15);
+        btnSpeak.setPadding(dpToPx(8), dpToPx(2), dpToPx(8), dpToPx(2));
+        btnSpeak.setOnClickListener(v -> NaturalVoicePlayer.speak(this, daily.english, "en"));
+        headerRow.addView(btnSpeak);
+
+        // Pre-warm natural human AI voice for today's sentence so tapping speaker is instant
+        NaturalVoicePlayer.prefetch(this, daily.english);
+
+        TextView btnRefresh = new TextView(this);
+        btnRefresh.setText("🔄");
+        btnRefresh.setTextSize(15);
+        btnRefresh.setPadding(dpToPx(6), dpToPx(2), dpToPx(4), dpToPx(2));
+        btnRefresh.setOnClickListener(v -> {
+            btnRefresh.setEnabled(false);
+            Toast.makeText(this, "Đang tạo câu giao tiếp mới...", Toast.LENGTH_SHORT).show();
+            DailySentenceManager.generateNewSentenceNow(this, (newSentence, byAi) -> {
+                if (isFinishing()) return;
+                btnRefresh.setEnabled(true);
+                refreshDailySentenceUi();
+                Toast.makeText(this,
+                        byAi ? "✨ Đã tạo câu giao tiếp mới trên màn hình khóa!"
+                                : "🔄 Đã đổi câu giao tiếp mới trên màn hình khóa!",
+                        Toast.LENGTH_SHORT).show();
+            });
+        });
+        headerRow.addView(btnRefresh);
+
+        inner.addView(headerRow);
+
+        TextView tvEnglish = new TextView(this);
+        tvEnglish.setText("\"" + daily.english + "\"");
+        tvEnglish.setTextColor(0xFF111827);
+        tvEnglish.setTextSize(16);
+        tvEnglish.setTypeface(null, android.graphics.Typeface.BOLD);
+        LinearLayout.LayoutParams lpEn = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpEn.topMargin = dpToPx(6);
+        tvEnglish.setLayoutParams(lpEn);
+        inner.addView(tvEnglish);
+
+        TextView tvVietnamese = new TextView(this);
+        tvVietnamese.setText("↳ " + daily.vietnamese);
+        tvVietnamese.setTextColor(0xFF374151);
+        tvVietnamese.setTextSize(13);
+        LinearLayout.LayoutParams lpVi = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpVi.topMargin = dpToPx(3);
+        tvVietnamese.setLayoutParams(lpVi);
+        inner.addView(tvVietnamese);
+
+        TextView tvFooter = new TextView(this);
+        boolean lockOn = DailySentenceManager.isLockScreenEnabled(this);
+        boolean wallpaperOn = LockScreenWallpaperHelper.isEnabled(this);
+        String tipPart = !daily.tip.isEmpty() ? "💡 " + daily.tip + "\n" : "";
+        String statusLine;
+        if (wallpaperOn) {
+            statusLine = "🖼️ Đang in thẳng lên hình nền khóa (không cần mở thông báo)";
+        } else if (lockOn) {
+            statusLine = "📌 Đang ghim thông báo màn hình khóa • Bấm nút bên dưới để in thẳng lên ảnh nền";
+        } else {
+            statusLine = "⏸ Đang tắt hiển thị màn hình khóa • Chạm để bật lại";
+        }
+        tvFooter.setText(tipPart + statusLine);
+        tvFooter.setTextColor(wallpaperOn ? 0xFF059669 : (lockOn ? 0xFF2563EB : 0xFF6B7280));
+        tvFooter.setTextSize(11);
+        LinearLayout.LayoutParams lpFoot = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpFoot.topMargin = dpToPx(5);
+        tvFooter.setLayoutParams(lpFoot);
+        inner.addView(tvFooter);
+
+        TextView btnWallpaperBanner = new TextView(this);
+        btnWallpaperBanner.setText(wallpaperOn
+                ? "🖼️ Tùy chỉnh chữ in trên màn hình khóa →"
+                : "🖼️ In thẳng lên màn hình khóa (như xem giờ, không cần thông báo) →");
+        btnWallpaperBanner.setTextColor(0xFFFFFFFF);
+        btnWallpaperBanner.setTextSize(12);
+        btnWallpaperBanner.setTypeface(null, android.graphics.Typeface.BOLD);
+        btnWallpaperBanner.setGravity(Gravity.CENTER);
+        btnWallpaperBanner.setBackgroundResource(R.drawable.bg_tab_active_blue);
+        btnWallpaperBanner.setPadding(dpToPx(12), dpToPx(8), dpToPx(12), dpToPx(8));
+        LinearLayout.LayoutParams lpWall = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpWall.topMargin = dpToPx(8);
+        btnWallpaperBanner.setLayoutParams(lpWall);
+        btnWallpaperBanner.setOnClickListener(v ->
+                startActivity(new Intent(this, LockScreenWallpaperActivity.class)));
+        inner.addView(btnWallpaperBanner);
+
+        card.addView(inner);
+        card.setOnClickListener(v -> DailySentenceManager.showDialog(this, this::refreshDailySentenceUi));
+        layoutLessons.addView(card);
     }
 }

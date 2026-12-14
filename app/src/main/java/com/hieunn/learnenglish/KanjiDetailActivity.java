@@ -6,6 +6,8 @@ import android.animation.ObjectAnimator;
 import android.content.Intent;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -122,8 +124,8 @@ public class KanjiDetailActivity extends AppCompatActivity {
     }
 
     private void speakJapanese(String text) {
-        if (tts != null && text != null && !text.isEmpty()) {
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, null);
+        if (text != null && !text.isEmpty()) {
+            NaturalVoicePlayer.speak(this, text, "ja");
         }
     }
 

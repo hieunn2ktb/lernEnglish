@@ -10,6 +10,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -60,12 +62,7 @@ public class VocabCardAdapter extends RecyclerView.Adapter<VocabCardAdapter.View
             holder.tvCardExampleEn.setText("💬 " + ex.english);
             holder.tvCardExampleVi.setText(ex.vietnamese);
             holder.tvCardExampleVi.setVisibility(View.GONE);
-            holder.btnSpeakCardSentence.setOnClickListener(v -> {
-                if (tts != null) {
-                    tts.setLanguage(Locale.US);
-                    tts.speak(ex.english, TextToSpeech.QUEUE_FLUSH, null, null);
-                }
-            });
+            holder.btnSpeakCardSentence.setOnClickListener(v -> NaturalVoicePlayer.speak(ctx, ex.english, "en"));
         } else {
             holder.layoutCardExample.setVisibility(View.GONE);
         }
