@@ -1,0 +1,330 @@
+{
+  "patterns": [
+    {
+      "id": "pat_iam",
+      "pattern": "I am …",
+      "meaningVi": "Tôi là … / Tôi đang (cảm thấy) …",
+      "formula": "I am + Tên / Nghề nghiệp / Tính từ / Nơi chốn",
+      "tip": "Đây là mẫu câu quan trọng nhất để giới thiệu bản thân! Khi nói nhanh người bản xứ đọc gọn thành 'I'm …'.",
+      "examples": [
+        {"en": "I am Nam.", "vi": "Tôi là Nam."},
+        {"en": "I am a student.", "vi": "Tôi là sinh viên."},
+        {"en": "I am happy today.", "vi": "Hôm nay tôi rất vui."},
+        {"en": "I am from Vietnam.", "vi": "Tôi đến từ Việt Nam."},
+        {"en": "I am at home now.", "vi": "Bây giờ tôi đang ở nhà."}
+      ],
+      "quizzes": [
+        {"vi": "Tôi là một giáo viên.", "answer": "I am a teacher", "tokens": ["I", "am", "a", "teacher"]},
+        {"vi": "Hôm nay tôi rất vui.", "answer": "I am very happy", "tokens": ["I", "am", "very", "happy"]},
+        {"vi": "Tôi đến từ Việt Nam.", "answer": "I am from Vietnam", "tokens": ["I", "am", "from", "Vietnam"]}
+      ]
+    },
+    {
+      "id": "pat_thisis",
+      "pattern": "This is …",
+      "meaningVi": "Đây là … (vật hoặc người ở gần)",
+      "formula": "This is + my/a/an + Danh từ số ít",
+      "tip": "Dùng khi bạn cầm trên tay, chỉ vào vật ở gần hoặc giới thiệu người đứng cạnh mình.",
+      "examples": [
+        {"en": "This is my phone.", "vi": "Đây là điện thoại của tôi."},
+        {"en": "This is my mother.", "vi": "Đây là mẹ của tôi."},
+        {"en": "This is a red apple.", "vi": "Đây là một quả táo đỏ."},
+        {"en": "This is my new book.", "vi": "Đây là quyển sách mới của tôi."},
+        {"en": "This is very good!", "vi": "Cái này rất ngon / rất tốt!"}
+      ],
+      "quizzes": [
+        {"vi": "Đây là cuốn sách của tôi.", "answer": "This is my book", "tokens": ["This", "is", "my", "book"]},
+        {"vi": "Đây là một chú chó nhỏ.", "answer": "This is a small dog", "tokens": ["This", "is", "a", "small", "dog"]},
+        {"vi": "Đây là gia đình của tôi.", "answer": "This is my family", "tokens": ["This", "is", "my", "family"]}
+      ]
+    },
+    {
+      "id": "pat_ihave",
+      "pattern": "I have …",
+      "meaningVi": "Tôi có …",
+      "formula": "I have + Số lượng / a / my + Danh từ",
+      "tip": "Dùng để kể đồ vật mình đang có, thành viên trong gia đình hoặc thú cưng. Phủ định: 'I don't have …'.",
+      "examples": [
+        {"en": "I have a cat.", "vi": "Tôi có một con mèo."},
+        {"en": "I have two sisters.", "vi": "Tôi có hai chị/em gái."},
+        {"en": "I have a blue pen.", "vi": "Tôi có một cây bút xanh."},
+        {"en": "I have a question.", "vi": "Tôi có một câu hỏi."},
+        {"en": "I don't have a car.", "vi": "Tôi không có ô tô."}
+      ],
+      "quizzes": [
+        {"vi": "Tôi có một chiếc túi đen.", "answer": "I have a black bag", "tokens": ["I", "have", "a", "black", "bag"]},
+        {"vi": "Tôi có hai người bạn tốt.", "answer": "I have two good friends", "tokens": ["I", "have", "two", "good", "friends"]},
+        {"vi": "Tôi có một câu hỏi.", "answer": "I have a question", "tokens": ["I", "have", "a", "question"]}
+      ]
+    },
+    {
+      "id": "pat_ilike",
+      "pattern": "I like …",
+      "meaningVi": "Tôi thích …",
+      "formula": "I like + Danh từ / Động từ thêm -ing (hoặc to + Động từ)",
+      "tip": "Rất dễ nói về sở thích ăn uống, màu sắc, âm nhạc. Phủ định: 'I don't like …' (Tôi không thích …).",
+      "examples": [
+        {"en": "I like hot coffee.", "vi": "Tôi thích cà phê nóng."},
+        {"en": "I like blue.", "vi": "Tôi thích màu xanh dương."},
+        {"en": "I like Vietnamese food.", "vi": "Tôi thích đồ ăn Việt Nam."},
+        {"en": "I like to read books.", "vi": "Tôi thích đọc sách."},
+        {"en": "I don't like cold weather.", "vi": "Tôi không thích trời lạnh."}
+      ],
+      "quizzes": [
+        {"vi": "Tôi thích nước ép cam.", "answer": "I like orange juice", "tokens": ["I", "like", "orange", "juice"]},
+        {"vi": "Tôi thích nhạc nhẹ.", "answer": "I like soft music", "tokens": ["I", "like", "soft", "music"]},
+        {"vi": "Tôi không thích trời mưa.", "answer": "I don't like rainy days", "tokens": ["I", "don't", "like", "rainy", "days"]}
+      ]
+    },
+    {
+      "id": "pat_iwant",
+      "pattern": "I want …",
+      "meaningVi": "Tôi muốn …",
+      "formula": "I want + Danh từ / to + Động từ",
+      "tip": "Dùng khi gọi đồ, nêu mong muốn. Muốn lịch sự hơn có thể thêm 'please' ở cuối câu.",
+      "examples": [
+        {"en": "I want some water, please.", "vi": "Làm ơn cho tôi chút nước."},
+        {"en": "I want to learn English.", "vi": "Tôi muốn học tiếng Anh."},
+        {"en": "I want a cup of tea.", "vi": "Tôi muốn một tách trà."},
+        {"en": "I want to go home.", "vi": "Tôi muốn về nhà."},
+        {"en": "I want a new phone.", "vi": "Tôi muốn một chiếc điện thoại mới."}
+      ],
+      "quizzes": [
+        {"vi": "Tôi muốn học tiếng Anh.", "answer": "I want to learn English", "tokens": ["I", "want", "to", "learn", "English"]},
+        {"vi": "Tôi muốn một tách cà phê.", "answer": "I want a cup of coffee", "tokens": ["I", "want", "a", "cup", "of", "coffee"]},
+        {"vi": "Tôi muốn đi ngủ.", "answer": "I want to sleep", "tokens": ["I", "want", "to", "sleep"]}
+      ]
+    },
+    {
+      "id": "pat_thatis",
+      "pattern": "That is …",
+      "meaningVi": "Kia là … / Điều đó thật …",
+      "formula": "That is + Danh từ / Tính từ",
+      "tip": "Dùng cho vật ở xa hoặc khen ngợi/đáp lại lời ai đó ('That is great!' — Tuyệt quá!).",
+      "examples": [
+        {"en": "That is my house.", "vi": "Kia là nhà của tôi."},
+        {"en": "That is a big tree.", "vi": "Kia là một cái cây lớn."},
+        {"en": "That is great!", "vi": "Điều đó tuyệt quá!"},
+        {"en": "That is easy.", "vi": "Cái đó dễ mà."},
+        {"en": "That is my friend.", "vi": "Kia là bạn của tôi."}
+      ],
+      "quizzes": [
+        {"vi": "Kia là chiếc xe của tôi.", "answer": "That is my car", "tokens": ["That", "is", "my", "car"]},
+        {"vi": "Điều đó rất hay!", "answer": "That is very nice", "tokens": ["That", "is", "very", "nice"]},
+        {"vi": "Kia là một con mèo trắng.", "answer": "That is a white cat", "tokens": ["That", "is", "a", "white", "cat"]}
+      ]
+    },
+    {
+      "id": "pat_cani",
+      "pattern": "Can I …? / Can you …?",
+      "meaningVi": "Tôi có thể … không? / Bạn có thể … không?",
+      "formula": "Can I / Can you + Động từ nguyên mẫu …?",
+      "tip": "Mẫu câu sinh tồn cực lịch sự khi gọi món, xin phép hoặc nhờ ai giúp đỡ!",
+      "examples": [
+        {"en": "Can I have some water?", "vi": "Cho tôi xin chút nước được không?"},
+        {"en": "Can you help me?", "vi": "Bạn giúp tôi được không?"},
+        {"en": "Can I sit here?", "vi": "Tôi ngồi ở đây được không?"},
+        {"en": "Can you speak slowly?", "vi": "Bạn nói chậm lại được không?"},
+        {"en": "Can I open the window?", "vi": "Tôi mở cửa sổ được không?"}
+      ],
+      "quizzes": [
+        {"vi": "Bạn giúp tôi được không?", "answer": "Can you help me", "tokens": ["Can", "you", "help", "me"]},
+        {"vi": "Tôi ngồi ở đây được không?", "answer": "Can I sit here", "tokens": ["Can", "I", "sit", "here"]},
+        {"vi": "Bạn nói chậm lại được không?", "answer": "Can you speak slowly", "tokens": ["Can", "you", "speak", "slowly"]}
+      ]
+    },
+    {
+      "id": "pat_thereis",
+      "pattern": "There is … / There are …",
+      "meaningVi": "Có (một / nhiều) … ở đâu đó",
+      "formula": "There is + 1 vật  |  There are + từ 2 vật trở lên",
+      "tip": "Dùng để mô tả căn phòng, bàn học hoặc địa điểm có gì.",
+      "examples": [
+        {"en": "There is a book on the table.", "vi": "Có một quyển sách trên bàn."},
+        {"en": "There is a park near my house.", "vi": "Có một công viên gần nhà tôi."},
+        {"en": "There are two chairs here.", "vi": "Có hai cái ghế ở đây."},
+        {"en": "There are three apples in the bag.", "vi": "Có ba quả táo trong túi."},
+        {"en": "There is a nice cafe over there.", "vi": "Có một quán cà phê đẹp ở đằng kia."}
+      ],
+      "quizzes": [
+        {"vi": "Có một cây bút trên bàn.", "answer": "There is a pen on the table", "tokens": ["There", "is", "a", "pen", "on", "the", "table"]},
+        {"vi": "Có hai con mèo ở đây.", "answer": "There are two cats here", "tokens": ["There", "are", "two", "cats", "here"]},
+        {"vi": "Có một quán cà phê gần đây.", "answer": "There is a cafe near here", "tokens": ["There", "is", "a", "cafe", "near", "here"]}
+      ]
+    },
+    {
+      "id": "pat_whereis",
+      "pattern": "Where is …?",
+      "meaningVi": "… ở đâu vậy?",
+      "formula": "Where is + the / my + Đồ vật / Địa điểm?",
+      "tip": "Câu hỏi siêu tiện khi tìm đồ trong nhà hoặc hỏi đường đi du lịch.",
+      "examples": [
+        {"en": "Where is my key?", "vi": "Chìa khóa của tôi ở đâu?"},
+        {"en": "Where is the bathroom?", "vi": "Nhà vệ sinh ở đâu ạ?"},
+        {"en": "Where is the bus station?", "vi": "Trạm xe buýt ở đâu ạ?"},
+        {"en": "Where is my phone?", "vi": "Điện thoại của tôi đâu rồi?"},
+        {"en": "Where is the nearest shop?", "vi": "Cửa hàng gần nhất ở đâu?"}
+      ],
+      "quizzes": [
+        {"vi": "Điện thoại của tôi ở đâu?", "answer": "Where is my phone", "tokens": ["Where", "is", "my", "phone"]},
+        {"vi": "Phòng tắm ở đâu?", "answer": "Where is the bathroom", "tokens": ["Where", "is", "the", "bathroom"]},
+        {"vi": "Công viên ở đâu?", "answer": "Where is the park", "tokens": ["Where", "is", "the", "park"]}
+      ]
+    },
+    {
+      "id": "pat_doyou",
+      "pattern": "Do you …?",
+      "meaningVi": "Bạn có … không?",
+      "formula": "Do you + like / have / want / speak …?",
+      "tip": "Câu hỏi Có/Không đơn giản nhất để bắt chuyện với bất kỳ ai! Trả lời: 'Yes, I do.' / 'No, I don't.'",
+      "examples": [
+        {"en": "Do you like coffee?", "vi": "Bạn có thích cà phê không?"},
+        {"en": "Do you have a pet?", "vi": "Bạn có nuôi thú cưng không?"},
+        {"en": "Do you speak English?", "vi": "Bạn có nói tiếng Anh không?"},
+        {"en": "Do you want some tea?", "vi": "Bạn có muốn uống chút trà không?"},
+        {"en": "Do you live near here?", "vi": "Bạn có sống gần đây không?"}
+      ],
+      "quizzes": [
+        {"vi": "Bạn có thích cà phê không?", "answer": "Do you like coffee", "tokens": ["Do", "you", "like", "coffee"]},
+        {"vi": "Bạn có nói tiếng Anh không?", "answer": "Do you speak English", "tokens": ["Do", "you", "speak", "English"]},
+        {"vi": "Bạn có thú cưng không?", "answer": "Do you have a pet", "tokens": ["Do", "you", "have", "a", "pet"]}
+      ]
+    },
+    {
+      "id": "pat_itis",
+      "pattern": "It is …",
+      "meaningVi": "Trời … / Bây giờ là … / Nó thì …",
+      "formula": "It is + Thời tiết / Giờ giấc / Tính từ",
+      "tip": "Dùng để nói về thời tiết, giờ giấc hoặc nhận xét nhanh một sự việc ('It's hot!', 'It's seven o'clock.').",
+      "examples": [
+        {"en": "It is sunny today.", "vi": "Hôm nay trời nắng."},
+        {"en": "It is seven o'clock.", "vi": "Bây giờ là bảy giờ."},
+        {"en": "It is very easy.", "vi": "Cái này rất dễ."},
+        {"en": "It is cold outside.", "vi": "Ngoài trời đang lạnh."},
+        {"en": "It is time to go.", "vi": "Đến giờ đi rồi."}
+      ],
+      "quizzes": [
+        {"vi": "Hôm nay trời rất nóng.", "answer": "It is very hot today", "tokens": ["It", "is", "very", "hot", "today"]},
+        {"vi": "Bây giờ là tám giờ.", "answer": "It is eight o'clock", "tokens": ["It", "is", "eight", "o'clock"]},
+        {"vi": "Nó rất dễ.", "answer": "It is very easy", "tokens": ["It", "is", "very", "easy"]}
+      ]
+    },
+    {
+      "id": "pat_daily",
+      "pattern": "I + Động từ … every day",
+      "meaningVi": "Tôi (làm gì đó) mỗi ngày",
+      "formula": "I + wake up / eat / go / study / work …",
+      "tip": "Không cần chia thì phức tạp! Chỉ cần ghép 'I + động từ gốc' để kể lịch trình hằng ngày của bạn.",
+      "examples": [
+        {"en": "I wake up at six.", "vi": "Tôi thức dậy lúc sáu giờ."},
+        {"en": "I drink water every morning.", "vi": "Tôi uống nước mỗi sáng."},
+        {"en": "I go to work by bike.", "vi": "Tôi đi làm bằng xe đạp."},
+        {"en": "I study English every day.", "vi": "Tôi học tiếng Anh mỗi ngày."},
+        {"en": "I go to bed at ten.", "vi": "Tôi đi ngủ lúc mười giờ."}
+      ],
+      "quizzes": [
+        {"vi": "Tôi học tiếng Anh mỗi ngày.", "answer": "I study English every day", "tokens": ["I", "study", "English", "every", "day"]},
+        {"vi": "Tôi uống cà phê mỗi sáng.", "answer": "I drink coffee every morning", "tokens": ["I", "drink", "coffee", "every", "morning"]},
+        {"vi": "Tôi đi làm lúc tám giờ.", "answer": "I go to work at eight", "tokens": ["I", "go", "to", "work", "at", "eight"]}
+      ]
+    }
+  ],
+  "shadowingSets": [
+    {
+      "id": "sh_greetings",
+      "icon": "👋",
+      "title": "Chào hỏi cực ngắn",
+      "sentences": [
+        {"en": "Good morning!", "vi": "Chào buổi sáng!", "rhythm": "Good MOR-ning!"},
+        {"en": "How are you?", "vi": "Bạn khỏe không?", "rhythm": "How ARE you?"},
+        {"en": "I am fine, thanks.", "vi": "Tôi khỏe, cảm ơn.", "rhythm": "I am FINE, thanks."},
+        {"en": "Nice to meet you!", "vi": "Rất vui được gặp bạn!", "rhythm": "NICE to MEET you!"},
+        {"en": "See you tomorrow!", "vi": "Hẹn gặp lại ngày mai!", "rhythm": "SEE you to-MOR-row!"},
+        {"en": "Have a nice day!", "vi": "Chúc một ngày tốt lành!", "rhythm": "Have a NICE day!"}
+      ]
+    },
+    {
+      "id": "sh_intro",
+      "icon": "🙋",
+      "title": "Giới thiệu bản thân",
+      "sentences": [
+        {"en": "My name is Minh.", "vi": "Tên tôi là Minh.", "rhythm": "My NAME is Minh."},
+        {"en": "I am from Vietnam.", "vi": "Tôi đến từ Việt Nam.", "rhythm": "I am from Viet-NAM."},
+        {"en": "I live in Hanoi.", "vi": "Tôi sống ở Hà Nội.", "rhythm": "I LIVE in Ha-NOI."},
+        {"en": "I am a student.", "vi": "Tôi là sinh viên.", "rhythm": "I am a STU-dent."},
+        {"en": "I learn English now.", "vi": "Bây giờ tôi đang học tiếng Anh.", "rhythm": "I LEARN ENG-lish now."},
+        {"en": "I love my family.", "vi": "Tôi yêu gia đình mình.", "rhythm": "I LOVE my FAM-i-ly."}
+      ]
+    },
+    {
+      "id": "sh_cafe",
+      "icon": "☕",
+      "title": "Quán ăn & Cà phê",
+      "sentences": [
+        {"en": "I am hungry now.", "vi": "Bây giờ tôi đói rồi.", "rhythm": "I am HUNG-ry now."},
+        {"en": "I want iced coffee.", "vi": "Tôi muốn cà phê đá.", "rhythm": "I WANT iced COF-fee."},
+        {"en": "Water, please.", "vi": "Làm ơn cho tôi nước.", "rhythm": "WA-ter, please."},
+        {"en": "This food is good!", "vi": "Món ăn này ngon quá!", "rhythm": "This FOOD is GOOD!"},
+        {"en": "No sugar, please.", "vi": "Làm ơn không đường.", "rhythm": "No SHU-gar, please."},
+        {"en": "Thank you so much!", "vi": "Cảm ơn bạn rất nhiều!", "rhythm": "THANK you so MUCH!"}
+      ]
+    },
+    {
+      "id": "sh_daily",
+      "icon": "☀️",
+      "title": "Hằng ngày đơn giản",
+      "sentences": [
+        {"en": "I wake up early.", "vi": "Tôi thức dậy sớm.", "rhythm": "I wake UP EAR-ly."},
+        {"en": "It is sunny today.", "vi": "Hôm nay trời nắng.", "rhythm": "It is SUN-ny to-DAY."},
+        {"en": "I go to work.", "vi": "Tôi đi làm.", "rhythm": "I GO to WORK."},
+        {"en": "I am at home.", "vi": "Tôi đang ở nhà.", "rhythm": "I am at HOME."},
+        {"en": "I am very happy.", "vi": "Tôi rất vui.", "rhythm": "I am VER-y HAP-py."},
+        {"en": "Good night! Sleep well.", "vi": "Chúc ngủ ngon!", "rhythm": "Good NIGHT! Sleep WELL."}
+      ]
+    },
+    {
+      "id": "sh_shopping",
+      "icon": "🛍️",
+      "title": "Hỏi đường & Mua sắm",
+      "sentences": [
+        {"en": "Excuse me!", "vi": "Xin lỗi cho tôi hỏi!", "rhythm": "Ex-CUSE me!"},
+        {"en": "How much is this?", "vi": "Cái này bao nhiêu tiền?", "rhythm": "How MUCH is this?"},
+        {"en": "I like this one.", "vi": "Tôi thích cái này.", "rhythm": "I LIKE this one."},
+        {"en": "Where is the park?", "vi": "Công viên ở đâu?", "rhythm": "WHERE is the PARK?"},
+        {"en": "Turn left here.", "vi": "Rẽ trái ở đây.", "rhythm": "Turn LEFT here."},
+        {"en": "Can you help me?", "vi": "Bạn giúp tôi được không?", "rhythm": "Can you HELP me?"}
+      ]
+    },
+    {
+      "id": "sh_hobbies",
+      "icon": "🎵",
+      "title": "Sở thích & Cảm xúc",
+      "sentences": [
+        {"en": "I like music.", "vi": "Tôi thích âm nhạc.", "rhythm": "I LIKE MU-sic."},
+        {"en": "I have a dog.", "vi": "Tôi có một chú chó.", "rhythm": "I HAVE a DOG."},
+        {"en": "I read every night.", "vi": "Tôi đọc sách mỗi tối.", "rhythm": "I READ ev-ery NIGHT."},
+        {"en": "This song is nice.", "vi": "Bài hát này hay quá.", "rhythm": "This SONG is NICE."},
+        {"en": "I am ready now!", "vi": "Bây giờ tôi sẵn sàng rồi!", "rhythm": "I am READ-y now!"},
+        {"en": "Let's practice together!", "vi": "Cùng luyện tập nào!", "rhythm": "Let's PRAC-tice to-GE-ther!"}
+      ]
+    }
+  ],
+  "stage2Resources": [
+    {"id": "res_peppa", "icon": "🐷", "title": "Peppa Pig (Tiếng Anh trẻ em)", "desc": "Câu cực ngắn, tốc độ chậm, lặp đi lặp lại từ vựng gia đình & đời sống. Xem 5–10 phút/ngày.", "url": "https://www.youtube.com/results?search_query=Peppa+Pig+English+full+episodes+subtitles"},
+    {"id": "res_songs", "icon": "🎵", "title": "Super Simple Songs", "desc": "Bài hát tiếng Anh dễ nghe, dễ hát theo, nhớ từ màu sắc, số đếm và câu ngắn cực nhanh.", "url": "https://www.youtube.com/@SuperSimpleSongs"},
+    {"id": "res_voa", "icon": "📻", "title": "VOA Learning English (Nói chậm)", "desc": "Phát thanh viên Mỹ đọc chậm hơn 30% so với bình thường, cực kỳ rõ ràng cho người mới.", "url": "https://learningenglish.voanews.com/"},
+    {"id": "res_bbc", "icon": "🇬🇧", "title": "BBC Learning English (6 Minute)", "desc": "Bài nghe ngắn 6 phút chuẩn Anh-Anh kèm lời thoại, phù hợp luyện nghe chủ động mỗi ngày.", "url": "https://www.bbc.co.uk/learningenglish/"}
+  ],
+  "stage3Movies": [
+    {"id": "mov_peppa_sub", "icon": "🐷", "title": "Peppa Pig (Phụ đề tiếng Anh)", "desc": "Tập 5 phút — xem Lần 1 nghe đoán ý, Lần 2 bật phụ đề Anh, Lần 3 nhại lại 3 câu hay nhất.", "url": "https://www.youtube.com/results?search_query=Peppa+Pig+English+subtitles"},
+    {"id": "mov_bluey", "icon": "🐶", "title": "Bluey (Hoạt hình gia đình)", "desc": "Hội thoại đời sống cực tự nhiên, ngắn gọn, hài hước — rất dễ bắt chước ngữ điệu.", "url": "https://www.youtube.com/results?search_query=Bluey+full+episode+English+subtitles"},
+    {"id": "mov_extra", "icon": "🎬", "title": "Extra English (Sitcom cho người học)", "desc": "Phim sitcom thiết kế riêng cho người mới học tiếng Anh, nói rõ, vui nhộn, có phụ đề tiếng Anh.", "url": "https://www.youtube.com/results?search_query=Extra+English+Episode+1+English+subtitles"},
+    {"id": "mov_short", "icon": "🎞️", "title": "Phim ngắn Pixar / Disney có phụ đề Anh", "desc": "Phim ngắn 5–10 phút dễ duy trì tập trung, không bị ngợp như phim dài 2 tiếng.", "url": "https://www.youtube.com/results?search_query=English+short+story+animation+with+English+subtitles"}
+  ],
+  "freeTools": [
+    {"id": "tool_duolingo", "icon": "🦉", "title": "Duolingo", "desc": "Học 5 phút mỗi ngày như chơi game, giữ thói quen cực tốt cho người từ số 0.", "url": "https://www.duolingo.com/"},
+    {"id": "tool_elsa", "icon": "🗣️", "title": "ELSA Speak", "desc": "AI chấm phát âm từng âm IPA, hướng dẫn sửa khẩu hình miệng chi tiết.", "url": "https://elsaspeak.com/"},
+    {"id": "tool_voa", "icon": "📻", "title": "VOA Learning English", "desc": "Bản tin & bài học nói chậm miễn phí cho người mới bắt đầu.", "url": "https://learningenglish.voanews.com/"},
+    {"id": "tool_bbc", "icon": "🇬🇧", "title": "BBC Learning English", "desc": "Khóa ngữ âm, từ vựng và nghe cơ bản miễn phí chất lượng cao.", "url": "https://www.bbc.co.uk/learningenglish/"}
+  ]
+}

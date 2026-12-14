@@ -32,13 +32,19 @@ import java.util.regex.Pattern;
 public class GeminiTtsHelper {
 
     private static final String BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/";
-    private static final String[] TTS_MODELS = {
+    private static final String LIST_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100";
+    private static final String PREF_TTS_MODEL = "gemini_tts_resolved_model";
+    public static final String DEFAULT_TTS_MODEL = "gemini-2.5-flash-preview-tts";
+
+    private static final String[] FALLBACK_TTS_MODELS = {
             "gemini-2.5-flash-preview-tts",
-            "gemini-2.5-flash-tts"
+            "gemini-2.5-pro-preview-tts"
     };
 
-    private static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(2);
+    private static final ExecutorService EXECUTOR = Executors.newCachedThreadPool();
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+    private static final int CONNECT_TIMEOUT_MS = 6000;
+    private static final int READ_TIMEOUT_MS = 10000;
     private static final long RATE_LIMIT_COOLDOWN_MS = 45_000L;
     private static volatile long rateLimitedUntilMs = 0L;
 
@@ -76,6 +82,162 @@ public class GeminiTtsHelper {
     private static String buildSingleCacheKey(Context context, String text, String lang, boolean slowStyle) {
         String voiceName = resolveVoiceName(context, lang);
         return "v2_single_" + lang + "_" + (slowStyle ? "slow_" : "norm_") + voiceName + "_" + text.trim();
+    }
+
+    public static String getResolvedTtsModel(Context context) {
+        if (context == null) return DEFAULT_TTS_MODEL;
+        String saved = context.getApplicationContext()
+                .getSharedPreferences("gemini_ai_prefs", Context.MODE_PRIVATE)
+                .getString(PREF_TTS_MODEL, DEFAULT_TTS_MODEL);
+        if (saved == null || saved.trim().isEmpty() || "gemini-2.5-flash-tts".equals(saved.trim())) {
+            return DEFAULT_TTS_MODEL;
+        }
+        return saved.trim();
+    }
+
+    private static void saveResolvedTtsModel(Context context, String model) {
+        if (context == null || model == null || model.trim().isEmpty()) return;
+        context.getApplicationContext()
+                .getSharedPreferences("gemini_ai_prefs", Context.MODE_PRIVATE)
+                .edit()
+                .putString(PREF_TTS_MODEL, model.trim())
+                .apply();
+    }
+
+    private static String buildIpaCacheKey(Context context, String ipaSymbol, boolean slowStyle) {
+        String voiceName = resolveVoiceName(context, "en");
+        return "v3_ipa_phoneme_" + (slowStyle ? "slow_" : "norm_") + voiceName + "_" + ipaSymbol.trim();
+    }
+
+    /**
+     * Synchronous check for an already-cached isolated IPA phoneme WAV file (0ms instant replay).
+     */
+    public static File getCachedIpaPhoneme(Context context, String ipaSymbol, boolean slowStyle) {
+        if (context == null || ipaSymbol == null || ipaSymbol.trim().isEmpty()) return null;
+        File persistent = getCacheFile(context, buildIpaCacheKey(context, ipaSymbol, slowStyle));
+        if (persistent != null && persistent.exists() && persistent.length() > 100) {
+            return persistent;
+        }
+        return null;
+    }
+
+    /**
+     * Synthesizes an ISOLATED IPA phoneme demonstration (the pure sound itself, not the word)
+     * like a real American English phonics coach, and caches permanently in filesDir/gemini_tts.
+     */
+    public static void synthesizeIpaPhoneme(
+            Context context,
+            String ipaSymbol,
+            String anchorWord,
+            boolean slowStyle,
+            AudioCallback callback
+    ) {
+        if (context == null || ipaSymbol == null || ipaSymbol.trim().isEmpty()) {
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Âm IPA trống"));
+            return;
+        }
+
+        final String sym = ipaSymbol.trim();
+        final File alreadyCached = getCachedIpaPhoneme(context, sym, slowStyle);
+        if (alreadyCached != null) {
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onReady(alreadyCached));
+            return;
+        }
+
+        String apiKey = GeminiConfig.getApiKey(context);
+        if (apiKey.isEmpty()) {
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Chưa có API Key"));
+            return;
+        }
+        if (isInRateLimitCooldown()) {
+            if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded("Đang chờ giới hạn lượt gọi"));
+            return;
+        }
+
+        String voiceName = resolveVoiceName(context, "en");
+        String demoWords = getIpaDemoWords(sym, anchorWord);
+        // Use 100% real English words (never fake 2-letter spellings like "ih" that TTS spells as "I-H"!)
+        String prompt = slowStyle
+                ? "Pronounce very slowly and clearly with a short pause between each word: " + demoWords
+                : "Pronounce slowly and clearly with a short pause between each word: " + demoWords;
+
+        String cacheKey = buildIpaCacheKey(context, sym, slowStyle);
+        Context appCtx = context.getApplicationContext();
+
+        EXECUTOR.execute(() -> {
+            File cached = getCacheFile(appCtx, cacheKey);
+            if (cached != null && cached.exists() && cached.length() > 100) {
+                if (callback != null) MAIN_HANDLER.post(() -> callback.onReady(cached));
+                return;
+            }
+            try {
+                JSONObject speechConfig = new JSONObject();
+                JSONObject voiceConfig = new JSONObject();
+                JSONObject prebuilt = new JSONObject();
+                prebuilt.put("voiceName", voiceName);
+                voiceConfig.put("prebuiltVoiceConfig", prebuilt);
+                speechConfig.put("voiceConfig", voiceConfig);
+
+                requestAndSaveAudio(appCtx, apiKey, prompt, speechConfig, cached, callback);
+            } catch (Exception e) {
+                if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded(e.getMessage()));
+            }
+        });
+    }
+
+    /**
+     * Returns 3-4 clean, real English words highlighting the target IPA sound.
+     * Avoids fake non-word spellings like "ih" or "fff" which TTS engines spell out as letters ("I-H", "F-F-F").
+     */
+    public static String getIpaDemoWords(String sym, String anchorWord) {
+        String w = (anchorWord != null && !anchorWord.trim().isEmpty()) ? anchorWord.trim() : "";
+        switch (sym) {
+            case "/iː/": return "see, tree, green";
+            case "/ɪ/": return "it, sit, big, milk";
+            case "/ʊ/": return "book, good, look";
+            case "/uː/": return "too, blue, food";
+            case "/e/": return "red, pen, bed";
+            case "/ə/": return "about, banana, water";
+            case "/ɜː/": return "her, bird, work";
+            case "/ɔː/": return "or, door, ball";
+            case "/æ/": return "at, cat, apple";
+            case "/ʌ/": return "up, cup, sun";
+            case "/ɑː/": return "are, car, star";
+            case "/ɒ/": return "on, hot, dog";
+            case "/ɪə/": return "ear, here, near";
+            case "/eɪ/": return "day, name, cake";
+            case "/ʊə/": return "sure, tour, pure";
+            case "/ɔɪ/": return "boy, toy, joy";
+            case "/əʊ/": return "oh, go, home";
+            case "/eə/": return "air, chair, hair";
+            case "/aɪ/": return "eye, I, like";
+            case "/aʊ/": return "out, now, house";
+            case "/p/": return "pen, park, cup";
+            case "/b/": return "book, bag, big";
+            case "/t/": return "tea, table, ten";
+            case "/d/": return "day, dog, door";
+            case "/tʃ/": return "chair, cheese, teacher";
+            case "/dʒ/": return "job, juice, jump";
+            case "/k/": return "cat, car, cup";
+            case "/ɡ/": return "go, good, green";
+            case "/f/": return "fish, food, five";
+            case "/v/": return "very, five, voice";
+            case "/θ/": return "think, thank, three";
+            case "/ð/": return "this, that, mother";
+            case "/s/": return "sun, six, see";
+            case "/z/": return "zoo, zero, music";
+            case "/ʃ/": return "she, shoe, shop";
+            case "/ʒ/": return "usually, pleasure, television";
+            case "/m/": return "man, milk, home";
+            case "/n/": return "name, nine, nice";
+            case "/ŋ/": return "sing, song, morning";
+            case "/h/": return "hello, happy, house";
+            case "/l/": return "like, love, look";
+            case "/r/": return "red, room, rain";
+            case "/w/": return "water, white, work";
+            case "/j/": return "yes, you, yellow";
+            default: return w.isEmpty() ? "hello" : w;
+        }
     }
 
     /**
@@ -148,16 +310,16 @@ public class GeminiTtsHelper {
         String direction;
         if ("ja".equals(lang)) {
             direction = slowStyle
-                    ? "Speak this Japanese naturally and gently at a clear learner pace with authentic pitch accent (say only the Japanese text):\n"
-                    : "Speak this Japanese like a warm, expressive native speaker in real everyday conversation with authentic pitch accent and natural rhythm (say only the Japanese text):\n";
+                    ? "Read slowly and naturally in Japanese: "
+                    : "Read naturally and warmly in Japanese: ";
         } else if (isShortWord) {
             direction = slowStyle
-                    ? "Pronounce this English word slowly and warmly like a native American English coach, with crisp syllable stress and clear ending sounds (say ONLY the word/phrase itself):\n"
-                    : "Pronounce this English word naturally and warmly like a native American English speaker, with authentic word stress and clear ending sounds (say ONLY the word/phrase itself):\n";
+                    ? "Pronounce slowly and clearly: "
+                    : "Say warmly and clearly: ";
         } else {
             direction = slowStyle
-                    ? "Speak this English sentence gently and clearly like a warm native English tutor, using natural sentence stress, expressive intonation, and subtle breathing pauses (say ONLY the sentence itself):\n"
-                    : "Speak this English sentence like a warm, expressive native American English speaker in real-life conversation — use natural sentence stress, rising or falling intonation, connected speech, and authentic rhythm (say ONLY the sentence itself):\n";
+                    ? "Say slowly with natural intonation: "
+                    : "Say warmly with natural conversational intonation: ";
         }
 
         String prompt = direction + trimmed;
@@ -301,7 +463,16 @@ public class GeminiTtsHelper {
     ) {
         String lastError = "Không thể tạo giọng đọc AI";
 
-        for (String model : TTS_MODELS) {
+        java.util.List<String> candidates = new java.util.ArrayList<>();
+        String primary = getResolvedTtsModel(context);
+        candidates.add(primary);
+        for (String fb : FALLBACK_TTS_MODELS) {
+            if (!candidates.contains(fb)) candidates.add(fb);
+        }
+
+        boolean discoveredOn404 = false;
+        for (int idx = 0; idx < candidates.size(); idx++) {
+            String model = candidates.get(idx);
             HttpURLConnection conn = null;
             long startMs = System.currentTimeMillis();
             try {
@@ -327,8 +498,8 @@ public class GeminiTtsHelper {
                 URL url = new URL(BASE_URL + model + ":generateContent");
                 conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
-                conn.setConnectTimeout(12000);
-                conn.setReadTimeout(35000);
+                conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+                conn.setReadTimeout(READ_TIMEOUT_MS);
                 conn.setDoOutput(true);
                 conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
                 conn.setRequestProperty("x-goog-api-key", apiKey);
@@ -354,9 +525,9 @@ public class GeminiTtsHelper {
 
                 if (code >= 200 && code < 300) {
                     JSONObject json = new JSONObject(respBody);
-                    JSONArray candidates = json.optJSONArray("candidates");
-                    if (candidates != null && candidates.length() > 0) {
-                        JSONObject content = candidates.getJSONObject(0).optJSONObject("content");
+                    JSONArray candidatesJson = json.optJSONArray("candidates");
+                    if (candidatesJson != null && candidatesJson.length() > 0) {
+                        JSONObject content = candidatesJson.getJSONObject(0).optJSONObject("content");
                         JSONArray outParts = content != null ? content.optJSONArray("parts") : null;
                         if (outParts != null) {
                             for (int i = 0; i < outParts.length(); i++) {
@@ -373,6 +544,7 @@ public class GeminiTtsHelper {
                                                 int sampleRate = parseSampleRate(mime, 24000);
                                                 writePcmAsWav(targetFile, rawAudio, sampleRate, 1, 16);
                                             }
+                                            saveResolvedTtsModel(context, model);
                                             if (callback != null) MAIN_HANDLER.post(() -> callback.onReady(targetFile));
                                             return;
                                         }
@@ -381,7 +553,9 @@ public class GeminiTtsHelper {
                             }
                         }
                     }
+                    // HTTP 200 succeeded on a valid model, just empty audio — don't try invalid 404 models!
                     lastError = "Phản hồi âm thanh trống";
+                    break;
                 } else {
                     lastError = "HTTP " + code;
                     if (code == 429) {
@@ -391,9 +565,18 @@ public class GeminiTtsHelper {
                     if (code == 401 || code == 403) {
                         break;
                     }
+                    if (code == 404 && !discoveredOn404) {
+                        discoveredOn404 = true;
+                        for (String discovered : discoverTtsModelsSync(apiKey)) {
+                            if (!candidates.contains(discovered)) {
+                                candidates.add(discovered);
+                            }
+                        }
+                    }
                 }
             } catch (Exception e) {
                 lastError = e.getMessage() != null ? e.getMessage() : "Lỗi kết nối";
+                break;
             } finally {
                 if (conn != null) conn.disconnect();
             }
@@ -401,6 +584,40 @@ public class GeminiTtsHelper {
 
         final String finalErr = lastError;
         if (callback != null) MAIN_HANDLER.post(() -> callback.onFallbackNeeded(finalErr));
+    }
+
+    private static java.util.List<String> discoverTtsModelsSync(String apiKey) {
+        java.util.List<String> found = new java.util.ArrayList<>();
+        HttpURLConnection conn = null;
+        try {
+            URL url = new URL(LIST_MODELS_URL);
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+            conn.setConnectTimeout(10000);
+            conn.setReadTimeout(15000);
+            conn.setRequestProperty("x-goog-api-key", apiKey);
+            if (conn.getResponseCode() >= 200 && conn.getResponseCode() < 300) {
+                String body = readStream(conn.getInputStream());
+                JSONObject root = new JSONObject(body);
+                JSONArray arr = root.optJSONArray("models");
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject m = arr.optJSONObject(i);
+                        if (m == null) continue;
+                        String name = m.optString("name", "").trim();
+                        if (name.startsWith("models/")) name = name.substring(7);
+                        String low = name.toLowerCase(java.util.Locale.US);
+                        if (low.contains("tts") && !found.contains(name)) {
+                            found.add(name);
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+        return found;
     }
 
     private static int parseSampleRate(String mimeType, int fallbackRate) {

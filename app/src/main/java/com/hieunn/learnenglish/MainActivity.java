@@ -22,6 +22,11 @@ import androidx.core.view.WindowInsetsCompat;
 import com.hieunn.learnenglish.ai.GeminiConfig;
 import com.hieunn.learnenglish.ai.GeminiQuotaTracker;
 import com.hieunn.learnenglish.ai.NaturalVoicePlayer;
+import com.hieunn.learnenglish.beginner.BeginnerIpaActivity;
+import com.hieunn.learnenglish.beginner.BeginnerPatternsActivity;
+import com.hieunn.learnenglish.beginner.BeginnerProgressManager;
+import com.hieunn.learnenglish.beginner.BeginnerRoadmapActivity;
+import com.hieunn.learnenglish.beginner.BeginnerTopicVocabActivity;
 import com.hieunn.learnenglish.db.AppDatabase;
 import com.hieunn.learnenglish.db.DatabaseSeeder;
 import com.hieunn.learnenglish.db.LessonEntity;
@@ -411,6 +416,7 @@ public class MainActivity extends AppCompatActivity {
             }
         } else {
             addDailySentenceCard(layoutLessons);
+            addBeginnerEcosystemCard(layoutLessons);
         }
 
         AppDatabase db = AppDatabase.getInstance(this);
@@ -869,5 +875,95 @@ public class MainActivity extends AppCompatActivity {
         card.addView(inner);
         card.setOnClickListener(v -> DailySentenceManager.showDialog(this, this::refreshDailySentenceUi));
         layoutLessons.addView(card);
+    }
+
+    private void addBeginnerEcosystemCard(LinearLayout layoutLessons) {
+        int ipa = BeginnerProgressManager.getIpaMasteredCount(this);
+        int vocab = BeginnerProgressManager.getBasicVocabLearnedCount(this);
+        int pat = BeginnerProgressManager.getPatternsDoneCount(this);
+        int overall = BeginnerProgressManager.getOverallPercent(this);
+
+        CardView card = new CardView(this);
+        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        cardParams.bottomMargin = dpToPx(12);
+        card.setLayoutParams(cardParams);
+        card.setRadius(dpToPx(16));
+        card.setCardElevation(dpToPx(3));
+        card.setCardBackgroundColor(0xFFECFDF5);
+
+        LinearLayout inner = new LinearLayout(this);
+        inner.setOrientation(LinearLayout.VERTICAL);
+        inner.setPadding(dpToPx(14), dpToPx(12), dpToPx(14), dpToPx(12));
+
+        LinearLayout headRow = new LinearLayout(this);
+        headRow.setOrientation(LinearLayout.HORIZONTAL);
+        headRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView tvTitle = new TextView(this);
+        tvTitle.setText("🌱 Hệ sinh thái Tiếng Anh từ số 0");
+        tvTitle.setTextColor(0xFF065F46);
+        tvTitle.setTextSize(15);
+        tvTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+        tvTitle.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        headRow.addView(tvTitle);
+
+        TextView tvPct = new TextView(this);
+        tvPct.setText(overall + "% →");
+        tvPct.setTextColor(0xFF059669);
+        tvPct.setTextSize(12);
+        tvPct.setTypeface(null, android.graphics.Typeface.BOLD);
+        tvPct.setBackgroundResource(R.drawable.bg_badge_green);
+        tvPct.setPadding(dpToPx(8), dpToPx(3), dpToPx(8), dpToPx(3));
+        headRow.addView(tvPct);
+        inner.addView(headRow);
+
+        TextView tvSub = new TextView(this);
+        tvSub.setText("3 Giai đoạn: 44 âm IPA (ghi âm so sánh) • 360 từ cơ bản • 12 mẫu câu • Shadowing ngắn • Phim phụ đề Anh");
+        tvSub.setTextColor(0xFF047857);
+        tvSub.setTextSize(12);
+        LinearLayout.LayoutParams lpSub = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpSub.topMargin = dpToPx(4);
+        tvSub.setLayoutParams(lpSub);
+        inner.addView(tvSub);
+
+        // 3 quick-jump shortcut pills
+        LinearLayout pillRow = new LinearLayout(this);
+        pillRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams lpPills = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpPills.topMargin = dpToPx(8);
+        pillRow.setLayoutParams(lpPills);
+
+        pillRow.addView(makeBeginnerQuickPill("🔤 IPA " + ipa + "/44",
+                () -> startActivity(new Intent(this, BeginnerIpaActivity.class))));
+        pillRow.addView(makeBeginnerQuickPill("📦 Từ " + vocab + "/360",
+                () -> startActivity(new Intent(this, BeginnerTopicVocabActivity.class))));
+        pillRow.addView(makeBeginnerQuickPill("🧩 Câu " + pat + "/12",
+                () -> startActivity(new Intent(this, BeginnerPatternsActivity.class))));
+        inner.addView(pillRow);
+
+        card.addView(inner);
+        card.setOnClickListener(v -> startActivity(new Intent(this, BeginnerRoadmapActivity.class)));
+        layoutLessons.addView(card);
+    }
+
+    private TextView makeBeginnerQuickPill(String text, Runnable onClick) {
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextSize(11);
+        tv.setTypeface(null, android.graphics.Typeface.BOLD);
+        tv.setTextColor(0xFF065F46);
+        tv.setBackgroundColor(0xFFFFFFFF);
+        tv.setGravity(Gravity.CENTER);
+        tv.setPadding(dpToPx(6), dpToPx(6), dpToPx(6), dpToPx(6));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        lp.leftMargin = dpToPx(3);
+        lp.rightMargin = dpToPx(3);
+        tv.setLayoutParams(lp);
+        tv.setOnClickListener(v -> onClick.run());
+        return tv;
     }
 }

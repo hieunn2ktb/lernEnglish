@@ -376,7 +376,7 @@ public class GeminiQuotaTracker {
             long t2 = System.currentTimeMillis();
             int ttsCode = 0;
             String ttsBody = "";
-            String ttsModel = "gemini-2.5-flash-preview-tts";
+            String ttsModel = GeminiTtsHelper.getResolvedTtsModel(appCtx);
             try {
                 JSONObject root = new JSONObject();
                 JSONArray contents = new JSONArray();
@@ -476,7 +476,7 @@ public class GeminiQuotaTracker {
         // TTS Card
         LinearLayout ttsCard = buildMetricCard(context);
         root.addView(ttsCard);
-        TextView tvTtsTitle = addBoldLine(context, ttsCard, "🔊 Giọng đọc người thật (Gemini 2.5 TTS)", 0xFF1D4ED8);
+        TextView tvTtsTitle = addBoldLine(context, ttsCard, "🔊 Giọng đọc người thật (" + GeminiTtsHelper.getResolvedTtsModel(context) + ")", 0xFF1D4ED8);
         TextView tvTtsStats = addBodyLine(context, ttsCard);
         TextView tvTtsStatus = addBodyLine(context, ttsCard);
 

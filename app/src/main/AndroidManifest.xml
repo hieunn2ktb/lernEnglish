@@ -63,6 +63,11 @@
         <activity android:name=".AiWritingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".AiListeningActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".LockScreenWallpaperActivity" android:exported="false" />
+        <activity android:name=".beginner.BeginnerRoadmapActivity" android:exported="false" />
+        <activity android:name=".beginner.BeginnerIpaActivity" android:exported="false" />
+        <activity android:name=".beginner.BeginnerTopicVocabActivity" android:exported="false" />
+        <activity android:name=".beginner.BeginnerPatternsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".beginner.BeginnerShadowingActivity" android:exported="false" />
 
         <receiver
             android:name=".LockScreenVocabReceiver"

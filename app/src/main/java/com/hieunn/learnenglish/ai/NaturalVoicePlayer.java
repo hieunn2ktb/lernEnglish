@@ -2,6 +2,7 @@ package com.hieunn.learnenglish.ai;
 
 import android.content.Context;
 import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.PlaybackParams;
 import android.os.Build;
@@ -9,6 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.Voice;
+import android.widget.Toast;
 
 import com.hieunn.learnenglish.VocabItem;
 
@@ -111,6 +113,86 @@ public class NaturalVoicePlayer {
         } else {
             // 3. Best local neural voice fallback (offline or no API key)
             speakWithBestLocalNeuralVoice(appCtx, clean, resolvedLang, clampedSpeed, token);
+        }
+    }
+
+    public interface StatusCallback {
+        void onStatus(String statusText, boolean finished);
+    }
+
+    /**
+     * Speaks a slow, clear real-word phonics demonstration for an IPA phoneme (e.g. /ɪ/ -> "it, sit, big, milk")
+     * using Gemini 2.5 Flash TTS (cached permanently on disk), falling back cleanly to offline local voice.
+     */
+    public static void speakIpaPhoneme(Context context, String ipaSymbol, String anchorWord, boolean slowStyle) {
+        speakIpaPhoneme(context, ipaSymbol, anchorWord, slowStyle, null);
+    }
+
+    public static void speakIpaPhoneme(
+            Context context,
+            String ipaSymbol,
+            String anchorWord,
+            boolean slowStyle,
+            StatusCallback statusCallback
+    ) {
+        if (context == null || ipaSymbol == null || ipaSymbol.trim().isEmpty()) return;
+        Context appCtx = context.getApplicationContext();
+        warnIfMediaMuted(appCtx);
+
+        String sym = ipaSymbol.trim();
+        String demoWords = GeminiTtsHelper.getIpaDemoWords(sym, anchorWord);
+        float speed = slowStyle ? 0.82f : 0.95f;
+
+        stop();
+        final int token = REQUEST_TOKEN.incrementAndGet();
+
+        // 1. Instant 0ms playback if already saved permanently on disk
+        File cached = GeminiTtsHelper.getCachedIpaPhoneme(appCtx, sym, slowStyle);
+        if (cached != null) {
+            postStatus(statusCallback, "🔊 Đang phát giọng AI (đã lưu): " + demoWords, true);
+            playWavFile(cached, speed, token, appCtx, demoWords, "en");
+            return;
+        }
+
+        // 2. Synthesize clear real-word IPA demo via Gemini 2.5 Flash TTS
+        if (GeminiConfig.hasApiKey(appCtx) && !GeminiTtsHelper.isInRateLimitCooldown()) {
+            postStatus(statusCallback, "⏳ Đang tạo giọng AI...", false);
+            GeminiTtsHelper.synthesizeIpaPhoneme(appCtx, sym, anchorWord, slowStyle, new GeminiTtsHelper.AudioCallback() {
+                @Override
+                public void onReady(File wavFile) {
+                    if (token != REQUEST_TOKEN.get()) return;
+                    postStatus(statusCallback, "🔊 Đang phát giọng AI: " + demoWords, true);
+                    playWavFile(wavFile, speed, token, appCtx, demoWords, "en");
+                }
+
+                @Override
+                public void onFallbackNeeded(String reason) {
+                    if (token != REQUEST_TOKEN.get()) return;
+                    postStatus(statusCallback, "🔊 Đọc giọng máy (" + reason + "): " + demoWords, true);
+                    speakWithBestLocalNeuralVoice(appCtx, demoWords, "en", slowStyle ? 0.72f : 0.85f, token);
+                }
+            });
+        } else {
+            String reason = !GeminiConfig.hasApiKey(appCtx) ? "chưa có API Key" : "AI đang nghỉ 429";
+            postStatus(statusCallback, "🔊 Đọc giọng máy (" + reason + "): " + demoWords, true);
+            speakWithBestLocalNeuralVoice(appCtx, demoWords, "en", slowStyle ? 0.72f : 0.85f, token);
+        }
+    }
+
+    private static void postStatus(StatusCallback cb, String text, boolean finished) {
+        if (cb == null) return;
+        MAIN_HANDLER.post(() -> cb.onStatus(text, finished));
+    }
+
+    private static void warnIfMediaMuted(Context appCtx) {
+        try {
+            AudioManager am = (AudioManager) appCtx.getSystemService(Context.AUDIO_SERVICE);
+            if (am != null && am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0) {
+                MAIN_HANDLER.post(() -> Toast.makeText(appCtx,
+                        "🔇 Âm lượng đa phương tiện đang ở mức 0%! Hãy bấm nút tăng âm lượng.",
+                        Toast.LENGTH_SHORT).show());
+            }
+        } catch (Exception ignored) {
         }
     }
 
@@ -253,7 +335,10 @@ public class NaturalVoicePlayer {
         try {
             Voice preferred = "ja".equals(lang) ? bestJaVoice : bestEnVoice;
             if (preferred != null) {
-                fallbackTts.setVoice(preferred);
+                int vRes = fallbackTts.setVoice(preferred);
+                if (vRes != TextToSpeech.SUCCESS) {
+                    fallbackTts.setLanguage("ja".equals(lang) ? Locale.JAPANESE : Locale.US);
+                }
             } else {
                 fallbackTts.setLanguage("ja".equals(lang) ? Locale.JAPANESE : Locale.US);
             }
@@ -265,7 +350,11 @@ public class NaturalVoicePlayer {
             // Split long sentences on natural clause punctuation for smoother human-like pauses
             String[] clauses = text.split("(?<=[,;:.!?—])\\s+");
             if (clauses.length <= 1) {
-                fallbackTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "nat_local_" + token);
+                int speakRes = fallbackTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "nat_local_" + token);
+                if (speakRes == TextToSpeech.ERROR) {
+                    fallbackTts.setLanguage("ja".equals(lang) ? Locale.JAPANESE : Locale.US);
+                    fallbackTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "nat_local_retry_" + token);
+                }
             } else {
                 for (int i = 0; i < clauses.length; i++) {
                     String part = clauses[i].trim();
@@ -273,7 +362,7 @@ public class NaturalVoicePlayer {
                     int mode = (i == 0) ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD;
                     fallbackTts.speak(part, mode, null, "nat_local_" + token + "_" + i);
                     if (i < clauses.length - 1) {
-                        long pauseMs = (part.endsWith(".") || part.endsWith("?") || part.endsWith("!")) ? 260L : 140L;
+                        long pauseMs = (part.endsWith(".") || part.endsWith("?") || part.endsWith("!")) ? 260L : 180L;
                         fallbackTts.playSilentUtterance(pauseMs, TextToSpeech.QUEUE_ADD, "nat_sil_" + token + "_" + i);
                     }
                 }
@@ -293,6 +382,11 @@ public class NaturalVoicePlayer {
                 if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) {
                     continue;
                 }
+                // IMPORTANT: Exclude network-required Google TTS voices — they frequently fail silently on Xiaomi/HyperOS!
+                String name = v.getName() == null ? "" : v.getName().toLowerCase(Locale.US);
+                if (v.isNetworkConnectionRequired() || name.contains("network")) {
+                    continue;
+                }
                 candidates.add(v);
             }
             if (candidates.isEmpty()) return null;
@@ -309,9 +403,8 @@ public class NaturalVoicePlayer {
         String country = v.getLocale() == null ? "" : v.getLocale().getCountry();
         if ("en".equals(targetLang) && "US".equalsIgnoreCase(country)) score += 60;
         if ("ja".equals(targetLang) && "JP".equalsIgnoreCase(country)) score += 60;
-        if (name.contains("studio") || name.contains("neural") || name.contains("wavenet")) score += 140;
-        if (name.contains("network")) score += 50;
-        if (v.getLatency() <= Voice.LATENCY_NORMAL) score += 15;
+        if (name.contains("local")) score += 40;
+        if (v.getLatency() <= Voice.LATENCY_NORMAL) score += 20;
         return score;
     }
 }

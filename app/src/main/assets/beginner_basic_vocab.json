@@ -1,0 +1,2618 @@
+[
+  {
+    "id": "colors_shapes",
+    "icon": "🎨",
+    "title": "Màu sắc & Hình dạng",
+    "subtitle": "30 từ siêu quen thuộc quanh bạn",
+    "words": [
+      {
+        "en": "red",
+        "ipa": "/red/",
+        "vi": "màu đỏ",
+        "exEn": "This is a red apple.",
+        "exVi": "Đây là một quả táo đỏ."
+      },
+      {
+        "en": "blue",
+        "ipa": "/bluː/",
+        "vi": "màu xanh dương",
+        "exEn": "I like the blue sky.",
+        "exVi": "Tôi thích bầu trời xanh."
+      },
+      {
+        "en": "green",
+        "ipa": "/ɡriːn/",
+        "vi": "màu xanh lá",
+        "exEn": "The tree is green.",
+        "exVi": "Cái cây có màu xanh lá."
+      },
+      {
+        "en": "yellow",
+        "ipa": "/ˈjeləʊ/",
+        "vi": "màu vàng",
+        "exEn": "I have a yellow pen.",
+        "exVi": "Tôi có một cây bút màu vàng."
+      },
+      {
+        "en": "white",
+        "ipa": "/waɪt/",
+        "vi": "màu trắng",
+        "exEn": "This is a white shirt.",
+        "exVi": "Đây là một chiếc áo trắng."
+      },
+      {
+        "en": "black",
+        "ipa": "/blæk/",
+        "vi": "màu đen",
+        "exEn": "I have a black bag.",
+        "exVi": "Tôi có một chiếc túi màu đen."
+      },
+      {
+        "en": "orange",
+        "ipa": "/ˈɒrɪndʒ/",
+        "vi": "màu cam",
+        "exEn": "This cup is orange.",
+        "exVi": "Chiếc cốc này màu cam."
+      },
+      {
+        "en": "pink",
+        "ipa": "/pɪŋk/",
+        "vi": "màu hồng",
+        "exEn": "She likes pink flowers.",
+        "exVi": "Cô ấy thích hoa màu hồng."
+      },
+      {
+        "en": "purple",
+        "ipa": "/ˈpɜːrpl/",
+        "vi": "màu tím",
+        "exEn": "I have a purple hat.",
+        "exVi": "Tôi có một chiếc mũ màu tím."
+      },
+      {
+        "en": "brown",
+        "ipa": "/braʊn/",
+        "vi": "màu nâu",
+        "exEn": "The dog is brown.",
+        "exVi": "Chú chó có màu nâu."
+      },
+      {
+        "en": "gray",
+        "ipa": "/ɡreɪ/",
+        "vi": "màu xám",
+        "exEn": "The clouds are gray.",
+        "exVi": "Những đám mây màu xám."
+      },
+      {
+        "en": "gold",
+        "ipa": "/ɡəʊld/",
+        "vi": "màu vàng kim",
+        "exEn": "This is a gold watch.",
+        "exVi": "Đây là một chiếc đồng hồ vàng."
+      },
+      {
+        "en": "silver",
+        "ipa": "/ˈsɪlvər/",
+        "vi": "màu bạc",
+        "exEn": "I have a silver ring.",
+        "exVi": "Tôi có một chiếc nhẫn bạc."
+      },
+      {
+        "en": "dark",
+        "ipa": "/dɑːrk/",
+        "vi": "tối / đậm",
+        "exEn": "I like dark blue.",
+        "exVi": "Tôi thích màu xanh đậm."
+      },
+      {
+        "en": "light",
+        "ipa": "/laɪt/",
+        "vi": "sáng / nhạt",
+        "exEn": "This is light green.",
+        "exVi": "Đây là màu xanh lá nhạt."
+      },
+      {
+        "en": "bright",
+        "ipa": "/braɪt/",
+        "vi": "tươi sáng",
+        "exEn": "The room is bright.",
+        "exVi": "Căn phòng rất sáng."
+      },
+      {
+        "en": "color",
+        "ipa": "/ˈkʌlər/",
+        "vi": "màu sắc",
+        "exEn": "What color do you like?",
+        "exVi": "Bạn thích màu gì?"
+      },
+      {
+        "en": "circle",
+        "ipa": "/ˈsɜːrkl/",
+        "vi": "hình tròn",
+        "exEn": "Draw a big circle.",
+        "exVi": "Hãy vẽ một hình tròn lớn."
+      },
+      {
+        "en": "square",
+        "ipa": "/skweər/",
+        "vi": "hình vuông",
+        "exEn": "This table is square.",
+        "exVi": "Cái bàn này hình vuông."
+      },
+      {
+        "en": "triangle",
+        "ipa": "/ˈtraɪæŋɡl/",
+        "vi": "hình tam giác",
+        "exEn": "This is a triangle.",
+        "exVi": "Đây là một hình tam giác."
+      },
+      {
+        "en": "star",
+        "ipa": "/stɑːr/",
+        "vi": "hình ngôi sao",
+        "exEn": "Look at the bright star.",
+        "exVi": "Nhìn ngôi sao sáng kìa."
+      },
+      {
+        "en": "heart",
+        "ipa": "/hɑːrt/",
+        "vi": "hình trái tim",
+        "exEn": "I draw a red heart.",
+        "exVi": "Tôi vẽ một trái tim đỏ."
+      },
+      {
+        "en": "line",
+        "ipa": "/laɪn/",
+        "vi": "đường thẳng",
+        "exEn": "Draw a straight line.",
+        "exVi": "Vẽ một đường thẳng nhé."
+      },
+      {
+        "en": "round",
+        "ipa": "/raʊnd/",
+        "vi": "tròn",
+        "exEn": "The ball is round.",
+        "exVi": "Quả bóng có hình tròn."
+      },
+      {
+        "en": "flat",
+        "ipa": "/flæt/",
+        "vi": "phẳng",
+        "exEn": "The box is flat.",
+        "exVi": "Chiếc hộp này phẳng."
+      },
+      {
+        "en": "size",
+        "ipa": "/saɪz/",
+        "vi": "kích thước",
+        "exEn": "What size is this?",
+        "exVi": "Cái này cỡ bao nhiêu?"
+      },
+      {
+        "en": "big",
+        "ipa": "/bɪɡ/",
+        "vi": "to / lớn",
+        "exEn": "This is a big house.",
+        "exVi": "Đây là một ngôi nhà lớn."
+      },
+      {
+        "en": "small",
+        "ipa": "/smɔːl/",
+        "vi": "nhỏ / bé",
+        "exEn": "I have a small cup.",
+        "exVi": "Tôi có một chiếc cốc nhỏ."
+      },
+      {
+        "en": "long",
+        "ipa": "/lɒŋ/",
+        "vi": "dài",
+        "exEn": "This road is long.",
+        "exVi": "Con đường này dài."
+      },
+      {
+        "en": "short",
+        "ipa": "/ʃɔːrt/",
+        "vi": "ngắn",
+        "exEn": "I have short hair.",
+        "exVi": "Tôi có mái tóc ngắn."
+      }
+    ]
+  },
+  {
+    "id": "numbers_time",
+    "icon": "🔢",
+    "title": "Số đếm & Thời gian",
+    "subtitle": "30 từ đếm số, giờ giấc, thứ ngày",
+    "words": [
+      {
+        "en": "zero",
+        "ipa": "/ˈzɪərəʊ/",
+        "vi": "số không",
+        "exEn": "My score is zero.",
+        "exVi": "Điểm của tôi là không."
+      },
+      {
+        "en": "one",
+        "ipa": "/wʌn/",
+        "vi": "số một",
+        "exEn": "I have one cat.",
+        "exVi": "Tôi có một con mèo."
+      },
+      {
+        "en": "two",
+        "ipa": "/tuː/",
+        "vi": "số hai",
+        "exEn": "I have two brothers.",
+        "exVi": "Tôi có hai anh em trai."
+      },
+      {
+        "en": "three",
+        "ipa": "/θriː/",
+        "vi": "số ba",
+        "exEn": "There are three apples.",
+        "exVi": "Có ba quả táo."
+      },
+      {
+        "en": "four",
+        "ipa": "/fɔːr/",
+        "vi": "số bốn",
+        "exEn": "I have four chairs.",
+        "exVi": "Tôi có bốn cái ghế."
+      },
+      {
+        "en": "five",
+        "ipa": "/faɪv/",
+        "vi": "số năm",
+        "exEn": "Give me five minutes.",
+        "exVi": "Cho tôi năm phút nhé."
+      },
+      {
+        "en": "six",
+        "ipa": "/sɪks/",
+        "vi": "số sáu",
+        "exEn": "I wake up at six.",
+        "exVi": "Tôi thức dậy lúc sáu giờ."
+      },
+      {
+        "en": "seven",
+        "ipa": "/ˈsevn/",
+        "vi": "số bảy",
+        "exEn": "It is seven o'clock.",
+        "exVi": "Bây giờ là bảy giờ."
+      },
+      {
+        "en": "eight",
+        "ipa": "/eɪt/",
+        "vi": "số tám",
+        "exEn": "I work at eight.",
+        "exVi": "Tôi làm việc lúc tám giờ."
+      },
+      {
+        "en": "nine",
+        "ipa": "/naɪn/",
+        "vi": "số chín",
+        "exEn": "There are nine books.",
+        "exVi": "Có chín quyển sách."
+      },
+      {
+        "en": "ten",
+        "ipa": "/ten/",
+        "vi": "số mười",
+        "exEn": "I have ten pens.",
+        "exVi": "Tôi có mười cây bút."
+      },
+      {
+        "en": "twenty",
+        "ipa": "/ˈtwenti/",
+        "vi": "hai mươi",
+        "exEn": "I am twenty years old.",
+        "exVi": "Tôi hai mươi tuổi."
+      },
+      {
+        "en": "hundred",
+        "ipa": "/ˈhʌndrəd/",
+        "vi": "một trăm",
+        "exEn": "It costs one hundred.",
+        "exVi": "Nó có giá một trăm."
+      },
+      {
+        "en": "thousand",
+        "ipa": "/ˈθaʊznd/",
+        "vi": "một nghìn",
+        "exEn": "I walk a thousand steps.",
+        "exVi": "Tôi đi bộ một nghìn bước."
+      },
+      {
+        "en": "time",
+        "ipa": "/taɪm/",
+        "vi": "thời gian",
+        "exEn": "What time is it?",
+        "exVi": "Bây giờ là mấy giờ?"
+      },
+      {
+        "en": "hour",
+        "ipa": "/ˈaʊər/",
+        "vi": "giờ đồng hồ",
+        "exEn": "Wait one hour, please.",
+        "exVi": "Vui lòng đợi một giờ."
+      },
+      {
+        "en": "minute",
+        "ipa": "/ˈmɪnɪt/",
+        "vi": "phút",
+        "exEn": "Wait a minute.",
+        "exVi": "Chờ một phút nhé."
+      },
+      {
+        "en": "second",
+        "ipa": "/ˈsekənd/",
+        "vi": "giây",
+        "exEn": "Just a second!",
+        "exVi": "Chờ một giây nhé!"
+      },
+      {
+        "en": "morning",
+        "ipa": "/ˈmɔːrnɪŋ/",
+        "vi": "buổi sáng",
+        "exEn": "Good morning!",
+        "exVi": "Chào buổi sáng!"
+      },
+      {
+        "en": "afternoon",
+        "ipa": "/ˌɑːftərˈnuːn/",
+        "vi": "buổi chiều",
+        "exEn": "Good afternoon!",
+        "exVi": "Chào buổi chiều!"
+      },
+      {
+        "en": "evening",
+        "ipa": "/ˈiːvnɪŋ/",
+        "vi": "buổi tối",
+        "exEn": "Good evening!",
+        "exVi": "Chào buổi tối!"
+      },
+      {
+        "en": "night",
+        "ipa": "/naɪt/",
+        "vi": "ban đêm",
+        "exEn": "Good night!",
+        "exVi": "Chúc ngủ ngon!"
+      },
+      {
+        "en": "today",
+        "ipa": "/təˈdeɪ/",
+        "vi": "hôm nay",
+        "exEn": "Today is a good day.",
+        "exVi": "Hôm nay là một ngày tốt lành."
+      },
+      {
+        "en": "tomorrow",
+        "ipa": "/təˈmɒrəʊ/",
+        "vi": "ngày mai",
+        "exEn": "See you tomorrow!",
+        "exVi": "Hẹn gặp lại ngày mai!"
+      },
+      {
+        "en": "yesterday",
+        "ipa": "/ˈjestərdeɪ/",
+        "vi": "hôm qua",
+        "exEn": "I was busy yesterday.",
+        "exVi": "Hôm qua tôi bận."
+      },
+      {
+        "en": "day",
+        "ipa": "/deɪ/",
+        "vi": "ngày",
+        "exEn": "Have a nice day!",
+        "exVi": "Chúc một ngày tốt lành!"
+      },
+      {
+        "en": "week",
+        "ipa": "/wiːk/",
+        "vi": "tuần",
+        "exEn": "See you next week.",
+        "exVi": "Hẹn gặp tuần sau nhé."
+      },
+      {
+        "en": "month",
+        "ipa": "/mʌnθ/",
+        "vi": "tháng",
+        "exEn": "This month is warm.",
+        "exVi": "Tháng này trời ấm."
+      },
+      {
+        "en": "year",
+        "ipa": "/jɪər/",
+        "vi": "năm",
+        "exEn": "Happy New Year!",
+        "exVi": "Chúc mừng năm mới!"
+      },
+      {
+        "en": "weekend",
+        "ipa": "/ˈwiːkend/",
+        "vi": "cuối tuần",
+        "exEn": "I like the weekend.",
+        "exVi": "Tôi thích cuối tuần."
+      }
+    ]
+  },
+  {
+    "id": "family_people",
+    "icon": "👨‍👩‍👧",
+    "title": "Gia đình & Con người",
+    "subtitle": "30 từ giới thiệu bản thân và người thân",
+    "words": [
+      {
+        "en": "family",
+        "ipa": "/ˈfæməli/",
+        "vi": "gia đình",
+        "exEn": "I love my family.",
+        "exVi": "Tôi yêu gia đình mình."
+      },
+      {
+        "en": "father",
+        "ipa": "/ˈfɑːðər/",
+        "vi": "bố / cha",
+        "exEn": "This is my father.",
+        "exVi": "Đây là bố của tôi."
+      },
+      {
+        "en": "mother",
+        "ipa": "/ˈmʌðər/",
+        "vi": "mẹ",
+        "exEn": "This is my mother.",
+        "exVi": "Đây là mẹ của tôi."
+      },
+      {
+        "en": "parents",
+        "ipa": "/ˈpeərənts/",
+        "vi": "bố mẹ",
+        "exEn": "I live with my parents.",
+        "exVi": "Tôi sống cùng bố mẹ."
+      },
+      {
+        "en": "brother",
+        "ipa": "/ˈbrʌðər/",
+        "vi": "anh / em trai",
+        "exEn": "I have one brother.",
+        "exVi": "Tôi có một anh/em trai."
+      },
+      {
+        "en": "sister",
+        "ipa": "/ˈsɪstər/",
+        "vi": "chị / em gái",
+        "exEn": "My sister is very kind.",
+        "exVi": "Chị/em gái tôi rất tốt bụng."
+      },
+      {
+        "en": "son",
+        "ipa": "/sʌn/",
+        "vi": "con trai",
+        "exEn": "He is my son.",
+        "exVi": "Cậu bé là con trai tôi."
+      },
+      {
+        "en": "daughter",
+        "ipa": "/ˈdɔːtər/",
+        "vi": "con gái",
+        "exEn": "She is my daughter.",
+        "exVi": "Cô bé là con gái tôi."
+      },
+      {
+        "en": "baby",
+        "ipa": "/ˈbeɪbi/",
+        "vi": "em bé",
+        "exEn": "The baby is sleeping.",
+        "exVi": "Em bé đang ngủ."
+      },
+      {
+        "en": "child",
+        "ipa": "/tʃaɪld/",
+        "vi": "đứa trẻ",
+        "exEn": "The child is happy.",
+        "exVi": "Đứa trẻ rất vui."
+      },
+      {
+        "en": "husband",
+        "ipa": "/ˈhʌzbənd/",
+        "vi": "chồng",
+        "exEn": "This is my husband.",
+        "exVi": "Đây là chồng của tôi."
+      },
+      {
+        "en": "wife",
+        "ipa": "/waɪf/",
+        "vi": "vợ",
+        "exEn": "This is my wife.",
+        "exVi": "Đây là vợ của tôi."
+      },
+      {
+        "en": "grandfather",
+        "ipa": "/ˈɡrænfɑːðər/",
+        "vi": "ông nội / ngoại",
+        "exEn": "My grandfather is kind.",
+        "exVi": "Ông tôi rất hiền."
+      },
+      {
+        "en": "grandmother",
+        "ipa": "/ˈɡrænmʌðər/",
+        "vi": "bà nội / ngoại",
+        "exEn": "My grandmother cooks well.",
+        "exVi": "Bà tôi nấu ăn rất ngon."
+      },
+      {
+        "en": "uncle",
+        "ipa": "/ˈʌŋkl/",
+        "vi": "chú / bác / cậu",
+        "exEn": "My uncle lives near here.",
+        "exVi": "Chú tôi sống gần đây."
+      },
+      {
+        "en": "aunt",
+        "ipa": "/ɑːnt/",
+        "vi": "cô / dì / bác gái",
+        "exEn": "My aunt is a teacher.",
+        "exVi": "Cô tôi là giáo viên."
+      },
+      {
+        "en": "cousin",
+        "ipa": "/ˈkʌzn/",
+        "vi": "anh/chị/em họ",
+        "exEn": "He is my cousin.",
+        "exVi": "Anh ấy là anh họ tôi."
+      },
+      {
+        "en": "friend",
+        "ipa": "/frend/",
+        "vi": "bạn bè",
+        "exEn": "You are my good friend.",
+        "exVi": "Bạn là người bạn tốt của tôi."
+      },
+      {
+        "en": "neighbor",
+        "ipa": "/ˈneɪbər/",
+        "vi": "hàng xóm",
+        "exEn": "My neighbor is friendly.",
+        "exVi": "Hàng xóm tôi rất thân thiện."
+      },
+      {
+        "en": "man",
+        "ipa": "/mæn/",
+        "vi": "người đàn ông",
+        "exEn": "That man is tall.",
+        "exVi": "Người đàn ông kia cao."
+      },
+      {
+        "en": "woman",
+        "ipa": "/ˈwʊmən/",
+        "vi": "người phụ nữ",
+        "exEn": "That woman is my aunt.",
+        "exVi": "Người phụ nữ kia là cô tôi."
+      },
+      {
+        "en": "boy",
+        "ipa": "/bɔɪ/",
+        "vi": "cậu bé",
+        "exEn": "The boy likes soccer.",
+        "exVi": "Cậu bé thích bóng đá."
+      },
+      {
+        "en": "girl",
+        "ipa": "/ɡɜːrl/",
+        "vi": "cô bé",
+        "exEn": "The girl has a cat.",
+        "exVi": "Cô bé có một con mèo."
+      },
+      {
+        "en": "person",
+        "ipa": "/ˈpɜːrsn/",
+        "vi": "một người",
+        "exEn": "He is a nice person.",
+        "exVi": "Anh ấy là người tốt."
+      },
+      {
+        "en": "people",
+        "ipa": "/ˈpiːpl/",
+        "vi": "mọi người",
+        "exEn": "People here are nice.",
+        "exVi": "Mọi người ở đây rất thân thiện."
+      },
+      {
+        "en": "name",
+        "ipa": "/neɪm/",
+        "vi": "tên",
+        "exEn": "My name is Minh.",
+        "exVi": "Tên tôi là Minh."
+      },
+      {
+        "en": "age",
+        "ipa": "/eɪdʒ/",
+        "vi": "tuổi tác",
+        "exEn": "What is your age?",
+        "exVi": "Bạn bao nhiêu tuổi?"
+      },
+      {
+        "en": "young",
+        "ipa": "/jʌŋ/",
+        "vi": "trẻ",
+        "exEn": "She is very young.",
+        "exVi": "Cô ấy còn rất trẻ."
+      },
+      {
+        "en": "old",
+        "ipa": "/əʊld/",
+        "vi": "già / cũ",
+        "exEn": "My house is old.",
+        "exVi": "Ngôi nhà của tôi đã cũ."
+      },
+      {
+        "en": "love",
+        "ipa": "/lʌv/",
+        "vi": "yêu thương",
+        "exEn": "I love my parents.",
+        "exVi": "Tôi yêu bố mẹ tôi."
+      }
+    ]
+  },
+  {
+    "id": "home_objects",
+    "icon": "🏠",
+    "title": "Nhà cửa & Đồ vật",
+    "subtitle": "30 từ đồ dùng quen thuộc trong nhà",
+    "words": [
+      {
+        "en": "house",
+        "ipa": "/haʊs/",
+        "vi": "ngôi nhà",
+        "exEn": "This is my house.",
+        "exVi": "Đây là ngôi nhà của tôi."
+      },
+      {
+        "en": "home",
+        "ipa": "/həʊm/",
+        "vi": "tổ ấm / nhà",
+        "exEn": "I am at home now.",
+        "exVi": "Bây giờ tôi đang ở nhà."
+      },
+      {
+        "en": "room",
+        "ipa": "/ruːm/",
+        "vi": "căn phòng",
+        "exEn": "My room is clean.",
+        "exVi": "Phòng tôi sạch sẽ."
+      },
+      {
+        "en": "bedroom",
+        "ipa": "/ˈbedruːm/",
+        "vi": "phòng ngủ",
+        "exEn": "This is my bedroom.",
+        "exVi": "Đây là phòng ngủ của tôi."
+      },
+      {
+        "en": "kitchen",
+        "ipa": "/ˈkɪtʃɪn/",
+        "vi": "nhà bếp",
+        "exEn": "Mom is in the kitchen.",
+        "exVi": "Mẹ đang ở trong bếp."
+      },
+      {
+        "en": "bathroom",
+        "ipa": "/ˈbɑːθruːm/",
+        "vi": "phòng tắm",
+        "exEn": "Where is the bathroom?",
+        "exVi": "Phòng tắm ở đâu?"
+      },
+      {
+        "en": "living room",
+        "ipa": "/ˈlɪvɪŋ ruːm/",
+        "vi": "phòng khách",
+        "exEn": "We sit in the living room.",
+        "exVi": "Chúng tôi ngồi ở phòng khách."
+      },
+      {
+        "en": "door",
+        "ipa": "/dɔːr/",
+        "vi": "cánh cửa",
+        "exEn": "Please close the door.",
+        "exVi": "Làm ơn đóng cửa lại."
+      },
+      {
+        "en": "window",
+        "ipa": "/ˈwɪndəʊ/",
+        "vi": "cửa sổ",
+        "exEn": "Open the window, please.",
+        "exVi": "Mở cửa sổ ra nhé."
+      },
+      {
+        "en": "table",
+        "ipa": "/ˈteɪbl/",
+        "vi": "cái bàn",
+        "exEn": "The book is on the table.",
+        "exVi": "Quyển sách ở trên bàn."
+      },
+      {
+        "en": "chair",
+        "ipa": "/tʃeər/",
+        "vi": "cái ghế",
+        "exEn": "This chair is nice.",
+        "exVi": "Cái ghế này đẹp."
+      },
+      {
+        "en": "bed",
+        "ipa": "/bed/",
+        "vi": "cái giường",
+        "exEn": "I go to bed at ten.",
+        "exVi": "Tôi đi ngủ lúc mười giờ."
+      },
+      {
+        "en": "sofa",
+        "ipa": "/ˈsəʊfə/",
+        "vi": "ghế sô pha",
+        "exEn": "The sofa is very soft.",
+        "exVi": "Ghế sô pha rất êm."
+      },
+      {
+        "en": "lamp",
+        "ipa": "/læmp/",
+        "vi": "cái đèn bàn",
+        "exEn": "Turn on the lamp.",
+        "exVi": "Bật đèn lên nhé."
+      },
+      {
+        "en": "clock",
+        "ipa": "/klɒk/",
+        "vi": "đồng hồ treo tường",
+        "exEn": "Look at the clock.",
+        "exVi": "Nhìn lên đồng hồ kìa."
+      },
+      {
+        "en": "mirror",
+        "ipa": "/ˈmɪrər/",
+        "vi": "cái gương",
+        "exEn": "I look in the mirror.",
+        "exVi": "Tôi soi gương."
+      },
+      {
+        "en": "key",
+        "ipa": "/kiː/",
+        "vi": "chìa khóa",
+        "exEn": "Where is my key?",
+        "exVi": "Chìa khóa của tôi đâu rồi?"
+      },
+      {
+        "en": "phone",
+        "ipa": "/fəʊn/",
+        "vi": "điện thoại",
+        "exEn": "This is my phone.",
+        "exVi": "Đây là điện thoại của tôi."
+      },
+      {
+        "en": "computer",
+        "ipa": "/kəmˈpjuːtər/",
+        "vi": "máy tính",
+        "exEn": "I have a computer.",
+        "exVi": "Tôi có một chiếc máy tính."
+      },
+      {
+        "en": "television",
+        "ipa": "/ˈtelɪvɪʒn/",
+        "vi": "ti vi",
+        "exEn": "We watch television.",
+        "exVi": "Chúng tôi xem ti vi."
+      },
+      {
+        "en": "fan",
+        "ipa": "/fæn/",
+        "vi": "cái quạt",
+        "exEn": "Turn on the fan.",
+        "exVi": "Bật quạt lên đi."
+      },
+      {
+        "en": "cup",
+        "ipa": "/kʌp/",
+        "vi": "cái cốc / tách",
+        "exEn": "I have a white cup.",
+        "exVi": "Tôi có một chiếc cốc trắng."
+      },
+      {
+        "en": "glass",
+        "ipa": "/ɡlɑːs/",
+        "vi": "cái ly thủy tinh",
+        "exEn": "Give me a glass of water.",
+        "exVi": "Cho tôi một ly nước."
+      },
+      {
+        "en": "plate",
+        "ipa": "/pleɪt/",
+        "vi": "cái đĩa",
+        "exEn": "Put the food on the plate.",
+        "exVi": "Để thức ăn lên đĩa nhé."
+      },
+      {
+        "en": "spoon",
+        "ipa": "/spuːn/",
+        "vi": "cái thìa / muỗng",
+        "exEn": "I need a spoon.",
+        "exVi": "Tôi cần một cái thìa."
+      },
+      {
+        "en": "bowl",
+        "ipa": "/bəʊl/",
+        "vi": "cái bát / tô",
+        "exEn": "This is a bowl of rice.",
+        "exVi": "Đây là một bát cơm."
+      },
+      {
+        "en": "knife",
+        "ipa": "/naɪf/",
+        "vi": "con dao",
+        "exEn": "Be careful with the knife.",
+        "exVi": "Cẩn thận với con dao nhé."
+      },
+      {
+        "en": "bag",
+        "ipa": "/bæɡ/",
+        "vi": "cái túi / cặp",
+        "exEn": "My bag is heavy.",
+        "exVi": "Túi của tôi nặng."
+      },
+      {
+        "en": "box",
+        "ipa": "/bɒks/",
+        "vi": "cái hộp",
+        "exEn": "Open the small box.",
+        "exVi": "Mở chiếc hộp nhỏ ra."
+      },
+      {
+        "en": "towel",
+        "ipa": "/ˈtaʊəl/",
+        "vi": "cái khăn tắm",
+        "exEn": "I need a clean towel.",
+        "exVi": "Tôi cần một cái khăn sạch."
+      }
+    ]
+  },
+  {
+    "id": "food_drinks",
+    "icon": "🍚",
+    "title": "Thức ăn & Đồ uống",
+    "subtitle": "30 từ đi ăn, gọi món hằng ngày",
+    "words": [
+      {
+        "en": "food",
+        "ipa": "/fuːd/",
+        "vi": "đồ ăn",
+        "exEn": "I like Vietnamese food.",
+        "exVi": "Tôi thích đồ ăn Việt Nam."
+      },
+      {
+        "en": "water",
+        "ipa": "/ˈwɔːtər/",
+        "vi": "nước lọc",
+        "exEn": "I drink water every day.",
+        "exVi": "Tôi uống nước mỗi ngày."
+      },
+      {
+        "en": "rice",
+        "ipa": "/raɪs/",
+        "vi": "cơm / gạo",
+        "exEn": "We eat rice for dinner.",
+        "exVi": "Chúng tôi ăn cơm vào bữa tối."
+      },
+      {
+        "en": "bread",
+        "ipa": "/bred/",
+        "vi": "bánh mì",
+        "exEn": "I eat bread for breakfast.",
+        "exVi": "Tôi ăn bánh mì bữa sáng."
+      },
+      {
+        "en": "noodles",
+        "ipa": "/ˈnuːdlz/",
+        "vi": "mì / phở / bún",
+        "exEn": "I like hot noodles.",
+        "exVi": "Tôi thích mì nóng."
+      },
+      {
+        "en": "egg",
+        "ipa": "/eɡ/",
+        "vi": "quả trứng",
+        "exEn": "I have two eggs.",
+        "exVi": "Tôi có hai quả trứng."
+      },
+      {
+        "en": "meat",
+        "ipa": "/miːt/",
+        "vi": "thịt",
+        "exEn": "This meat is fresh.",
+        "exVi": "Thịt này rất tươi."
+      },
+      {
+        "en": "chicken",
+        "ipa": "/ˈtʃɪkɪn/",
+        "vi": "thịt gà",
+        "exEn": "I like fried chicken.",
+        "exVi": "Tôi thích gà rán."
+      },
+      {
+        "en": "fish",
+        "ipa": "/fɪʃ/",
+        "vi": "cá",
+        "exEn": "My mom cooks fish.",
+        "exVi": "Mẹ tôi nấu cá."
+      },
+      {
+        "en": "soup",
+        "ipa": "/suːp/",
+        "vi": "canh / súp",
+        "exEn": "The soup is hot.",
+        "exVi": "Món canh đang nóng."
+      },
+      {
+        "en": "vegetable",
+        "ipa": "/ˈvedʒtəbl/",
+        "vi": "rau củ",
+        "exEn": "Eat more vegetables!",
+        "exVi": "Hãy ăn nhiều rau hơn!"
+      },
+      {
+        "en": "fruit",
+        "ipa": "/fruːt/",
+        "vi": "trái cây",
+        "exEn": "I like fresh fruit.",
+        "exVi": "Tôi thích trái cây tươi."
+      },
+      {
+        "en": "apple",
+        "ipa": "/ˈæpl/",
+        "vi": "quả táo",
+        "exEn": "I eat an apple.",
+        "exVi": "Tôi ăn một quả táo."
+      },
+      {
+        "en": "banana",
+        "ipa": "/bəˈnænə/",
+        "vi": "quả chuối",
+        "exEn": "This banana is sweet.",
+        "exVi": "Quả chuối này ngọt."
+      },
+      {
+        "en": "mango",
+        "ipa": "/ˈmæŋɡəʊ/",
+        "vi": "quả xoài",
+        "exEn": "I love sweet mango.",
+        "exVi": "Tôi rất thích xoài ngọt."
+      },
+      {
+        "en": "milk",
+        "ipa": "/mɪlk/",
+        "vi": "sữa",
+        "exEn": "I drink milk in the morning.",
+        "exVi": "Tôi uống sữa vào buổi sáng."
+      },
+      {
+        "en": "coffee",
+        "ipa": "/ˈkɒfi/",
+        "vi": "cà phê",
+        "exEn": "I like iced coffee.",
+        "exVi": "Tôi thích cà phê đá."
+      },
+      {
+        "en": "tea",
+        "ipa": "/tiː/",
+        "vi": "trà",
+        "exEn": "Would you like some tea?",
+        "exVi": "Bạn có muốn uống chút trà không?"
+      },
+      {
+        "en": "juice",
+        "ipa": "/dʒuːs/",
+        "vi": "nước ép",
+        "exEn": "I want orange juice.",
+        "exVi": "Tôi muốn nước ép cam."
+      },
+      {
+        "en": "sugar",
+        "ipa": "/ˈʃʊɡər/",
+        "vi": "đường",
+        "exEn": "No sugar, please.",
+        "exVi": "Làm ơn không đường nhé."
+      },
+      {
+        "en": "salt",
+        "ipa": "/sɔːlt/",
+        "vi": "muối",
+        "exEn": "Pass me the salt.",
+        "exVi": "Đưa tôi lọ muối với."
+      },
+      {
+        "en": "cake",
+        "ipa": "/keɪk/",
+        "vi": "bánh ngọt",
+        "exEn": "This cake is good.",
+        "exVi": "Chiếc bánh này ngon."
+      },
+      {
+        "en": "ice cream",
+        "ipa": "/ˈaɪs kriːm/",
+        "vi": "kem",
+        "exEn": "Kids love ice cream.",
+        "exVi": "Trẻ con thích kem lắm."
+      },
+      {
+        "en": "breakfast",
+        "ipa": "/ˈbrekfəst/",
+        "vi": "bữa sáng",
+        "exEn": "I eat breakfast at seven.",
+        "exVi": "Tôi ăn sáng lúc bảy giờ."
+      },
+      {
+        "en": "lunch",
+        "ipa": "/lʌntʃ/",
+        "vi": "bữa trưa",
+        "exEn": "Let's have lunch!",
+        "exVi": "Đi ăn trưa thôi!"
+      },
+      {
+        "en": "dinner",
+        "ipa": "/ˈdɪnər/",
+        "vi": "bữa tối",
+        "exEn": "Dinner is ready.",
+        "exVi": "Bữa tối sẵn sàng rồi."
+      },
+      {
+        "en": "hungry",
+        "ipa": "/ˈhʌŋɡri/",
+        "vi": "đói bụng",
+        "exEn": "I am very hungry.",
+        "exVi": "Tôi rất đói."
+      },
+      {
+        "en": "thirsty",
+        "ipa": "/ˈθɜːrsti/",
+        "vi": "khát nước",
+        "exEn": "I am thirsty.",
+        "exVi": "Tôi khát nước."
+      },
+      {
+        "en": "delicious",
+        "ipa": "/dɪˈlɪʃəs/",
+        "vi": "ngon miệng",
+        "exEn": "This food is delicious!",
+        "exVi": "Món ăn này ngon quá!"
+      },
+      {
+        "en": "sweet",
+        "ipa": "/swiːt/",
+        "vi": "ngọt",
+        "exEn": "The tea is sweet.",
+        "exVi": "Trà có vị ngọt."
+      }
+    ]
+  },
+  {
+    "id": "jobs",
+    "icon": "💼",
+    "title": "Nghề nghiệp",
+    "subtitle": "30 từ nói về công việc của bạn và người thân",
+    "words": [
+      {
+        "en": "job",
+        "ipa": "/dʒɒb/",
+        "vi": "công việc",
+        "exEn": "I like my job.",
+        "exVi": "Tôi thích công việc của mình."
+      },
+      {
+        "en": "work",
+        "ipa": "/wɜːrk/",
+        "vi": "làm việc",
+        "exEn": "I go to work at eight.",
+        "exVi": "Tôi đi làm lúc tám giờ."
+      },
+      {
+        "en": "student",
+        "ipa": "/ˈstjuːdnt/",
+        "vi": "học sinh / sinh viên",
+        "exEn": "I am a student.",
+        "exVi": "Tôi là sinh viên."
+      },
+      {
+        "en": "teacher",
+        "ipa": "/ˈtiːtʃər/",
+        "vi": "giáo viên",
+        "exEn": "She is an English teacher.",
+        "exVi": "Cô ấy là giáo viên tiếng Anh."
+      },
+      {
+        "en": "doctor",
+        "ipa": "/ˈdɒktər/",
+        "vi": "bác sĩ",
+        "exEn": "My father is a doctor.",
+        "exVi": "Bố tôi là bác sĩ."
+      },
+      {
+        "en": "nurse",
+        "ipa": "/nɜːrs/",
+        "vi": "y tá",
+        "exEn": "The nurse is very kind.",
+        "exVi": "Cô y tá rất tốt bụng."
+      },
+      {
+        "en": "engineer",
+        "ipa": "/ˌendʒɪˈnɪər/",
+        "vi": "kỹ sư",
+        "exEn": "I am a software engineer.",
+        "exVi": "Tôi là kỹ sư phần mềm."
+      },
+      {
+        "en": "driver",
+        "ipa": "/ˈdraɪvər/",
+        "vi": "tài xế",
+        "exEn": "He is a bus driver.",
+        "exVi": "Anh ấy là tài xế xe buýt."
+      },
+      {
+        "en": "cook",
+        "ipa": "/kʊk/",
+        "vi": "đầu bếp",
+        "exEn": "My uncle is a good cook.",
+        "exVi": "Chú tôi là đầu bếp giỏi."
+      },
+      {
+        "en": "farmer",
+        "ipa": "/ˈfɑːrmər/",
+        "vi": "nông dân",
+        "exEn": "My grandfather is a farmer.",
+        "exVi": "Ông tôi là nông dân."
+      },
+      {
+        "en": "worker",
+        "ipa": "/ˈwɜːrkər/",
+        "vi": "công nhân",
+        "exEn": "He is a factory worker.",
+        "exVi": "Anh ấy là công nhân nhà máy."
+      },
+      {
+        "en": "manager",
+        "ipa": "/ˈmænɪdʒər/",
+        "vi": "quản lý",
+        "exEn": "She is our manager.",
+        "exVi": "Chị ấy là quản lý của chúng tôi."
+      },
+      {
+        "en": "boss",
+        "ipa": "/bɒs/",
+        "vi": "sếp",
+        "exEn": "My boss is friendly.",
+        "exVi": "Sếp tôi rất thân thiện."
+      },
+      {
+        "en": "singer",
+        "ipa": "/ˈsɪŋər/",
+        "vi": "ca sĩ",
+        "exEn": "She is a famous singer.",
+        "exVi": "Cô ấy là ca sĩ nổi tiếng."
+      },
+      {
+        "en": "actor",
+        "ipa": "/ˈæktər/",
+        "vi": "diễn viên",
+        "exEn": "He is a great actor.",
+        "exVi": "Anh ấy là diễn viên giỏi."
+      },
+      {
+        "en": "artist",
+        "ipa": "/ˈɑːrtɪst/",
+        "vi": "họa sĩ / nghệ sĩ",
+        "exEn": "My sister is an artist.",
+        "exVi": "Chị tôi là họa sĩ."
+      },
+      {
+        "en": "writer",
+        "ipa": "/ˈraɪtər/",
+        "vi": "nhà văn",
+        "exEn": "He is a book writer.",
+        "exVi": "Anh ấy là nhà văn."
+      },
+      {
+        "en": "pilot",
+        "ipa": "/ˈpaɪlət/",
+        "vi": "phi công",
+        "exEn": "I want to be a pilot.",
+        "exVi": "Tôi muốn làm phi công."
+      },
+      {
+        "en": "police",
+        "ipa": "/pəˈliːs/",
+        "vi": "cảnh sát",
+        "exEn": "Call the police!",
+        "exVi": "Gọi cảnh sát đi!"
+      },
+      {
+        "en": "soldier",
+        "ipa": "/ˈsəʊldʒər/",
+        "vi": "bộ đội / người lính",
+        "exEn": "He is a brave soldier.",
+        "exVi": "Anh ấy là người lính dũng cảm."
+      },
+      {
+        "en": "dentist",
+        "ipa": "/ˈdentɪst/",
+        "vi": "nha sĩ",
+        "exEn": "I see the dentist today.",
+        "exVi": "Hôm nay tôi đi khám nha sĩ."
+      },
+      {
+        "en": "waiter",
+        "ipa": "/ˈweɪtər/",
+        "vi": "nhân viên phục vụ",
+        "exEn": "The waiter is polite.",
+        "exVi": "Nhân viên phục vụ rất lịch sự."
+      },
+      {
+        "en": "seller",
+        "ipa": "/ˈselər/",
+        "vi": "người bán hàng",
+        "exEn": "The seller is helpful.",
+        "exVi": "Người bán hàng rất nhiệt tình."
+      },
+      {
+        "en": "designer",
+        "ipa": "/dɪˈzaɪnər/",
+        "vi": "nhà thiết kế",
+        "exEn": "She is a web designer.",
+        "exVi": "Cô ấy là nhà thiết kế web."
+      },
+      {
+        "en": "office",
+        "ipa": "/ˈɒfɪs/",
+        "vi": "văn phòng",
+        "exEn": "I work in an office.",
+        "exVi": "Tôi làm việc ở văn phòng."
+      },
+      {
+        "en": "company",
+        "ipa": "/ˈkʌmpəni/",
+        "vi": "công ty",
+        "exEn": "This is a big company.",
+        "exVi": "Đây là một công ty lớn."
+      },
+      {
+        "en": "team",
+        "ipa": "/tiːm/",
+        "vi": "đội / nhóm",
+        "exEn": "I love my team.",
+        "exVi": "Tôi yêu nhóm của mình."
+      },
+      {
+        "en": "meeting",
+        "ipa": "/ˈmiːtɪŋ/",
+        "vi": "cuộc họp",
+        "exEn": "I have a meeting at ten.",
+        "exVi": "Tôi có cuộc họp lúc mười giờ."
+      },
+      {
+        "en": "salary",
+        "ipa": "/ˈsæləri/",
+        "vi": "tiền lương",
+        "exEn": "He has a good salary.",
+        "exVi": "Anh ấy có mức lương tốt."
+      },
+      {
+        "en": "busy",
+        "ipa": "/ˈbɪzi/",
+        "vi": "bận rộn",
+        "exEn": "I am busy today.",
+        "exVi": "Hôm nay tôi bận."
+      }
+    ]
+  },
+  {
+    "id": "animals_nature",
+    "icon": "🐾",
+    "title": "Động vật & Thiên nhiên",
+    "subtitle": "30 từ về thú cưng, cây cối và thiên nhiên",
+    "words": [
+      {
+        "en": "dog",
+        "ipa": "/dɒɡ/",
+        "vi": "con chó",
+        "exEn": "I have a cute dog.",
+        "exVi": "Tôi có một chú chó dễ thương."
+      },
+      {
+        "en": "cat",
+        "ipa": "/kæt/",
+        "vi": "con mèo",
+        "exEn": "The cat is on the bed.",
+        "exVi": "Con mèo đang ở trên giường."
+      },
+      {
+        "en": "bird",
+        "ipa": "/bɜːrd/",
+        "vi": "con chim",
+        "exEn": "A small bird can fly.",
+        "exVi": "Chú chim nhỏ biết bay."
+      },
+      {
+        "en": "duck",
+        "ipa": "/dʌk/",
+        "vi": "con vịt",
+        "exEn": "The duck is in the lake.",
+        "exVi": "Con vịt đang ở dưới hồ."
+      },
+      {
+        "en": "cow",
+        "ipa": "/kaʊ/",
+        "vi": "con bò",
+        "exEn": "The cow gives milk.",
+        "exVi": "Con bò cho sữa."
+      },
+      {
+        "en": "pig",
+        "ipa": "/pɪɡ/",
+        "vi": "con lợn / heo",
+        "exEn": "This is a pink pig.",
+        "exVi": "Đây là một chú heo hồng."
+      },
+      {
+        "en": "horse",
+        "ipa": "/hɔːrs/",
+        "vi": "con ngựa",
+        "exEn": "The horse runs fast.",
+        "exVi": "Con ngựa chạy rất nhanh."
+      },
+      {
+        "en": "sheep",
+        "ipa": "/ʃiːp/",
+        "vi": "con cừu",
+        "exEn": "The sheep is white.",
+        "exVi": "Con cừu có màu trắng."
+      },
+      {
+        "en": "rabbit",
+        "ipa": "/ˈræbɪt/",
+        "vi": "con thỏ",
+        "exEn": "The rabbit likes carrots.",
+        "exVi": "Con thỏ thích cà rốt."
+      },
+      {
+        "en": "mouse",
+        "ipa": "/maʊs/",
+        "vi": "con chuột",
+        "exEn": "That is a small mouse.",
+        "exVi": "Kia là một con chuột nhỏ."
+      },
+      {
+        "en": "monkey",
+        "ipa": "/ˈmʌŋki/",
+        "vi": "con khỉ",
+        "exEn": "The monkey likes bananas.",
+        "exVi": "Con khỉ thích chuối."
+      },
+      {
+        "en": "tiger",
+        "ipa": "/ˈtaɪɡər/",
+        "vi": "con hổ",
+        "exEn": "The tiger is strong.",
+        "exVi": "Con hổ rất khỏe."
+      },
+      {
+        "en": "lion",
+        "ipa": "/ˈlaɪən/",
+        "vi": "con sư tử",
+        "exEn": "The lion is big.",
+        "exVi": "Con sư tử rất to."
+      },
+      {
+        "en": "elephant",
+        "ipa": "/ˈelɪfənt/",
+        "vi": "con voi",
+        "exEn": "The elephant has big ears.",
+        "exVi": "Con voi có đôi tai to."
+      },
+      {
+        "en": "bear",
+        "ipa": "/beər/",
+        "vi": "con gấu",
+        "exEn": "This is a brown bear.",
+        "exVi": "Đây là một chú gấu nâu."
+      },
+      {
+        "en": "pet",
+        "ipa": "/pet/",
+        "vi": "thú cưng",
+        "exEn": "Do you have a pet?",
+        "exVi": "Bạn có nuôi thú cưng không?"
+      },
+      {
+        "en": "tree",
+        "ipa": "/triː/",
+        "vi": "cái cây",
+        "exEn": "This tree is very tall.",
+        "exVi": "Cái cây này rất cao."
+      },
+      {
+        "en": "flower",
+        "ipa": "/ˈflaʊər/",
+        "vi": "bông hoa",
+        "exEn": "I like this red flower.",
+        "exVi": "Tôi thích bông hoa đỏ này."
+      },
+      {
+        "en": "grass",
+        "ipa": "/ɡrɑːs/",
+        "vi": "cỏ",
+        "exEn": "The grass is green.",
+        "exVi": "Cỏ có màu xanh lá."
+      },
+      {
+        "en": "leaf",
+        "ipa": "/liːf/",
+        "vi": "chiếc lá",
+        "exEn": "A leaf falls down.",
+        "exVi": "Một chiếc lá rơi xuống."
+      },
+      {
+        "en": "sun",
+        "ipa": "/sʌn/",
+        "vi": "mặt trời",
+        "exEn": "The sun is bright.",
+        "exVi": "Mặt trời đang tỏa sáng."
+      },
+      {
+        "en": "moon",
+        "ipa": "/muːn/",
+        "vi": "mặt trăng",
+        "exEn": "Look at the moon tonight.",
+        "exVi": "Nhìn mặt trăng tối nay kìa."
+      },
+      {
+        "en": "sky",
+        "ipa": "/skaɪ/",
+        "vi": "bầu trời",
+        "exEn": "The sky is clear.",
+        "exVi": "Bầu trời trong xanh."
+      },
+      {
+        "en": "sea",
+        "ipa": "/siː/",
+        "vi": "biển",
+        "exEn": "I love the blue sea.",
+        "exVi": "Tôi yêu biển xanh."
+      },
+      {
+        "en": "river",
+        "ipa": "/ˈrɪvər/",
+        "vi": "dòng sông",
+        "exEn": "This river is long.",
+        "exVi": "Dòng sông này rất dài."
+      },
+      {
+        "en": "lake",
+        "ipa": "/leɪk/",
+        "vi": "cái hồ",
+        "exEn": "We walk around the lake.",
+        "exVi": "Chúng tôi đi dạo quanh hồ."
+      },
+      {
+        "en": "mountain",
+        "ipa": "/ˈmaʊntən/",
+        "vi": "ngọn núi",
+        "exEn": "The mountain is high.",
+        "exVi": "Ngọn núi rất cao."
+      },
+      {
+        "en": "beach",
+        "ipa": "/biːtʃ/",
+        "vi": "bãi biển",
+        "exEn": "Let's go to the beach.",
+        "exVi": "Đi ra bãi biển thôi."
+      },
+      {
+        "en": "forest",
+        "ipa": "/ˈfɒrɪst/",
+        "vi": "khu rừng",
+        "exEn": "The forest is quiet.",
+        "exVi": "Khu rừng rất yên tĩnh."
+      },
+      {
+        "en": "earth",
+        "ipa": "/ɜːrθ/",
+        "vi": "trái đất",
+        "exEn": "We love our Earth.",
+        "exVi": "Chúng ta yêu Trái Đất."
+      }
+    ]
+  },
+  {
+    "id": "body_clothes",
+    "icon": "👕",
+    "title": "Cơ thể & Quần áo",
+    "subtitle": "30 từ mô tả cơ thể và trang phục hằng ngày",
+    "words": [
+      {
+        "en": "head",
+        "ipa": "/hed/",
+        "vi": "cái đầu",
+        "exEn": "My head hurts.",
+        "exVi": "Đầu tôi bị đau."
+      },
+      {
+        "en": "face",
+        "ipa": "/feɪs/",
+        "vi": "khuôn mặt",
+        "exEn": "Wash your face.",
+        "exVi": "Hãy rửa mặt đi."
+      },
+      {
+        "en": "hair",
+        "ipa": "/heər/",
+        "vi": "tóc",
+        "exEn": "She has long hair.",
+        "exVi": "Cô ấy có mái tóc dài."
+      },
+      {
+        "en": "eye",
+        "ipa": "/aɪ/",
+        "vi": "con mắt",
+        "exEn": "Close your eyes.",
+        "exVi": "Hãy nhắm mắt lại."
+      },
+      {
+        "en": "ear",
+        "ipa": "/ɪər/",
+        "vi": "cái tai",
+        "exEn": "I listen with my ears.",
+        "exVi": "Tôi nghe bằng đôi tai."
+      },
+      {
+        "en": "nose",
+        "ipa": "/nəʊz/",
+        "vi": "cái mũi",
+        "exEn": "Touch your nose.",
+        "exVi": "Chạm vào mũi của bạn."
+      },
+      {
+        "en": "mouth",
+        "ipa": "/maʊθ/",
+        "vi": "cái miệng",
+        "exEn": "Open your mouth.",
+        "exVi": "Mở miệng ra nhé."
+      },
+      {
+        "en": "tooth",
+        "ipa": "/tuːθ/",
+        "vi": "cái răng",
+        "exEn": "Brush your teeth.",
+        "exVi": "Đánh răng đi nhé."
+      },
+      {
+        "en": "hand",
+        "ipa": "/hænd/",
+        "vi": "bàn tay",
+        "exEn": "Wash your hands.",
+        "exVi": "Hãy rửa tay sạch nhé."
+      },
+      {
+        "en": "arm",
+        "ipa": "/ɑːrm/",
+        "vi": "cánh tay",
+        "exEn": "Raise your arm.",
+        "exVi": "Giơ cánh tay lên."
+      },
+      {
+        "en": "leg",
+        "ipa": "/leɡ/",
+        "vi": "cái chân",
+        "exEn": "My legs are tired.",
+        "exVi": "Chân tôi mỏi rồi."
+      },
+      {
+        "en": "foot",
+        "ipa": "/fʊt/",
+        "vi": "bàn chân",
+        "exEn": "My right foot hurts.",
+        "exVi": "Bàn chân phải tôi đau."
+      },
+      {
+        "en": "finger",
+        "ipa": "/ˈfɪŋɡər/",
+        "vi": "ngón tay",
+        "exEn": "I have ten fingers.",
+        "exVi": "Tôi có mười ngón tay."
+      },
+      {
+        "en": "back",
+        "ipa": "/bæk/",
+        "vi": "cái lưng",
+        "exEn": "My back feels better.",
+        "exVi": "Lưng tôi đỡ đau rồi."
+      },
+      {
+        "en": "smile",
+        "ipa": "/smaɪl/",
+        "vi": "nụ cười",
+        "exEn": "You have a nice smile.",
+        "exVi": "Bạn có nụ cười rất đẹp."
+      },
+      {
+        "en": "clothes",
+        "ipa": "/kləʊðz/",
+        "vi": "quần áo",
+        "exEn": "I buy new clothes.",
+        "exVi": "Tôi mua quần áo mới."
+      },
+      {
+        "en": "shirt",
+        "ipa": "/ʃɜːrt/",
+        "vi": "áo sơ mi",
+        "exEn": "I wear a white shirt.",
+        "exVi": "Tôi mặc áo sơ mi trắng."
+      },
+      {
+        "en": "T-shirt",
+        "ipa": "/ˈtiː ʃɜːrt/",
+        "vi": "áo phông",
+        "exEn": "I like this blue T-shirt.",
+        "exVi": "Tôi thích chiếc áo phông xanh này."
+      },
+      {
+        "en": "pants",
+        "ipa": "/pænts/",
+        "vi": "quần dài",
+        "exEn": "These pants are black.",
+        "exVi": "Chiếc quần này màu đen."
+      },
+      {
+        "en": "jeans",
+        "ipa": "/dʒiːnz/",
+        "vi": "quần bò / jean",
+        "exEn": "I wear blue jeans.",
+        "exVi": "Tôi mặc quần jean xanh."
+      },
+      {
+        "en": "dress",
+        "ipa": "/dres/",
+        "vi": "váy liền",
+        "exEn": "She has a red dress.",
+        "exVi": "Cô ấy có một chiếc váy đỏ."
+      },
+      {
+        "en": "skirt",
+        "ipa": "/skɜːrt/",
+        "vi": "chân váy",
+        "exEn": "This skirt is nice.",
+        "exVi": "Chiếc chân váy này đẹp."
+      },
+      {
+        "en": "jacket",
+        "ipa": "/ˈdʒækɪt/",
+        "vi": "áo khoác",
+        "exEn": "Wear your jacket today.",
+        "exVi": "Hôm nay nhớ mặc áo khoác nhé."
+      },
+      {
+        "en": "coat",
+        "ipa": "/kəʊt/",
+        "vi": "áo khoác dài",
+        "exEn": "My coat is warm.",
+        "exVi": "Áo khoác của tôi rất ấm."
+      },
+      {
+        "en": "hat",
+        "ipa": "/hæt/",
+        "vi": "cái mũ",
+        "exEn": "I have a sun hat.",
+        "exVi": "Tôi có một chiếc mũ che nắng."
+      },
+      {
+        "en": "shoe",
+        "ipa": "/ʃuː/",
+        "vi": "chiếc giày",
+        "exEn": "My shoes are clean.",
+        "exVi": "Đôi giày của tôi sạch sẽ."
+      },
+      {
+        "en": "sock",
+        "ipa": "/sɒk/",
+        "vi": "chiếc tất / vớ",
+        "exEn": "Where are my socks?",
+        "exVi": "Tất của tôi đâu rồi?"
+      },
+      {
+        "en": "glasses",
+        "ipa": "/ˈɡlɑːsɪz/",
+        "vi": "kính mắt",
+        "exEn": "I wear glasses.",
+        "exVi": "Tôi đeo kính."
+      },
+      {
+        "en": "watch",
+        "ipa": "/wɒtʃ/",
+        "vi": "đồng hồ đeo tay",
+        "exEn": "This is my new watch.",
+        "exVi": "Đây là đồng hồ mới của tôi."
+      },
+      {
+        "en": "wear",
+        "ipa": "/weər/",
+        "vi": "mặc / đeo / mang",
+        "exEn": "What do you wear today?",
+        "exVi": "Hôm nay bạn mặc gì?"
+      }
+    ]
+  },
+  {
+    "id": "school_study",
+    "icon": "🏫",
+    "title": "Trường học & Học tập",
+    "subtitle": "30 từ học tiếng Anh và đồ dùng học tập",
+    "words": [
+      {
+        "en": "school",
+        "ipa": "/skuːl/",
+        "vi": "trường học",
+        "exEn": "I go to school.",
+        "exVi": "Tôi đi học."
+      },
+      {
+        "en": "class",
+        "ipa": "/klɑːs/",
+        "vi": "lớp học",
+        "exEn": "My class starts at eight.",
+        "exVi": "Lớp tôi bắt đầu lúc tám giờ."
+      },
+      {
+        "en": "lesson",
+        "ipa": "/ˈlesn/",
+        "vi": "bài học",
+        "exEn": "This lesson is easy.",
+        "exVi": "Bài học này rất dễ."
+      },
+      {
+        "en": "book",
+        "ipa": "/bʊk/",
+        "vi": "quyển sách",
+        "exEn": "I read a book every night.",
+        "exVi": "Tôi đọc sách mỗi tối."
+      },
+      {
+        "en": "notebook",
+        "ipa": "/ˈnəʊtbʊk/",
+        "vi": "quyển vở",
+        "exEn": "Write it in your notebook.",
+        "exVi": "Hãy viết vào vở nhé."
+      },
+      {
+        "en": "pen",
+        "ipa": "/pen/",
+        "vi": "cây bút mực",
+        "exEn": "I have a blue pen.",
+        "exVi": "Tôi có cây bút xanh."
+      },
+      {
+        "en": "pencil",
+        "ipa": "/ˈpensl/",
+        "vi": "bút chì",
+        "exEn": "Can I borrow a pencil?",
+        "exVi": "Tôi mượn bút chì được không?"
+      },
+      {
+        "en": "paper",
+        "ipa": "/ˈpeɪpər/",
+        "vi": "tờ giấy",
+        "exEn": "Give me a piece of paper.",
+        "exVi": "Cho tôi một tờ giấy."
+      },
+      {
+        "en": "desk",
+        "ipa": "/desk/",
+        "vi": "bàn học",
+        "exEn": "My pen is on the desk.",
+        "exVi": "Bút của tôi ở trên bàn học."
+      },
+      {
+        "en": "board",
+        "ipa": "/bɔːrd/",
+        "vi": "cái bảng",
+        "exEn": "Look at the board.",
+        "exVi": "Hãy nhìn lên bảng."
+      },
+      {
+        "en": "word",
+        "ipa": "/wɜːrd/",
+        "vi": "từ vựng",
+        "exEn": "I learn ten words a day.",
+        "exVi": "Tôi học mười từ mỗi ngày."
+      },
+      {
+        "en": "sentence",
+        "ipa": "/ˈsentəns/",
+        "vi": "câu nói",
+        "exEn": "Read this short sentence.",
+        "exVi": "Hãy đọc câu ngắn này."
+      },
+      {
+        "en": "letter",
+        "ipa": "/ˈletər/",
+        "vi": "chữ cái / lá thư",
+        "exEn": "A is the first letter.",
+        "exVi": "A là chữ cái đầu tiên."
+      },
+      {
+        "en": "sound",
+        "ipa": "/saʊnd/",
+        "vi": "âm thanh",
+        "exEn": "Listen to the sound.",
+        "exVi": "Hãy lắng nghe âm thanh."
+      },
+      {
+        "en": "voice",
+        "ipa": "/vɔɪs/",
+        "vi": "giọng nói",
+        "exEn": "Your voice is clear.",
+        "exVi": "Giọng nói của bạn rất rõ."
+      },
+      {
+        "en": "English",
+        "ipa": "/ˈɪŋɡlɪʃ/",
+        "vi": "tiếng Anh",
+        "exEn": "I learn English every day.",
+        "exVi": "Tôi học tiếng Anh mỗi ngày."
+      },
+      {
+        "en": "question",
+        "ipa": "/ˈkwestʃən/",
+        "vi": "câu hỏi",
+        "exEn": "I have a question.",
+        "exVi": "Tôi có một câu hỏi."
+      },
+      {
+        "en": "answer",
+        "ipa": "/ˈɑːnsər/",
+        "vi": "câu trả lời",
+        "exEn": "That is the right answer.",
+        "exVi": "Đó là câu trả lời đúng."
+      },
+      {
+        "en": "test",
+        "ipa": "/test/",
+        "vi": "bài kiểm tra",
+        "exEn": "I have a test tomorrow.",
+        "exVi": "Ngày mai tôi có bài kiểm tra."
+      },
+      {
+        "en": "homework",
+        "ipa": "/ˈhəʊmwɜːrk/",
+        "vi": "bài tập về nhà",
+        "exEn": "I do my homework.",
+        "exVi": "Tôi làm bài tập về nhà."
+      },
+      {
+        "en": "read",
+        "ipa": "/riːd/",
+        "vi": "đọc",
+        "exEn": "I like to read.",
+        "exVi": "Tôi thích đọc sách."
+      },
+      {
+        "en": "write",
+        "ipa": "/raɪt/",
+        "vi": "viết",
+        "exEn": "Write your name here.",
+        "exVi": "Viết tên bạn ở đây."
+      },
+      {
+        "en": "listen",
+        "ipa": "/ˈlɪsn/",
+        "vi": "lắng nghe",
+        "exEn": "Listen and repeat!",
+        "exVi": "Nghe và lặp lại nhé!"
+      },
+      {
+        "en": "speak",
+        "ipa": "/spiːk/",
+        "vi": "nói",
+        "exEn": "I speak a little English.",
+        "exVi": "Tôi nói được một chút tiếng Anh."
+      },
+      {
+        "en": "learn",
+        "ipa": "/lɜːrn/",
+        "vi": "học",
+        "exEn": "I want to learn English.",
+        "exVi": "Tôi muốn học tiếng Anh."
+      },
+      {
+        "en": "study",
+        "ipa": "/ˈstʌdi/",
+        "vi": "học tập / ôn bài",
+        "exEn": "I study for ten minutes.",
+        "exVi": "Tôi học trong mười phút."
+      },
+      {
+        "en": "practice",
+        "ipa": "/ˈpræktɪs/",
+        "vi": "luyện tập",
+        "exEn": "Practice every day!",
+        "exVi": "Hãy luyện tập mỗi ngày!"
+      },
+      {
+        "en": "understand",
+        "ipa": "/ˌʌndərˈstænd/",
+        "vi": "hiểu",
+        "exEn": "I understand now.",
+        "exVi": "Bây giờ tôi hiểu rồi."
+      },
+      {
+        "en": "easy",
+        "ipa": "/ˈiːzi/",
+        "vi": "dễ dàng",
+        "exEn": "This word is easy.",
+        "exVi": "Từ này rất dễ."
+      },
+      {
+        "en": "hard",
+        "ipa": "/hɑːrd/",
+        "vi": "khó / chăm chỉ",
+        "exEn": "I study hard.",
+        "exVi": "Tôi học tập chăm chỉ."
+      }
+    ]
+  },
+  {
+    "id": "transport_places",
+    "icon": "🚗",
+    "title": "Giao thông & Địa điểm",
+    "subtitle": "30 từ đi lại, hỏi đường, địa điểm quen thuộc",
+    "words": [
+      {
+        "en": "car",
+        "ipa": "/kɑːr/",
+        "vi": "xe ô tô",
+        "exEn": "I have a small car.",
+        "exVi": "Tôi có một chiếc ô tô nhỏ."
+      },
+      {
+        "en": "bus",
+        "ipa": "/bʌs/",
+        "vi": "xe buýt",
+        "exEn": "I take the bus to work.",
+        "exVi": "Tôi đi xe buýt đi làm."
+      },
+      {
+        "en": "bike",
+        "ipa": "/baɪk/",
+        "vi": "xe đạp",
+        "exEn": "I ride my bike.",
+        "exVi": "Tôi đạp xe đạp."
+      },
+      {
+        "en": "motorbike",
+        "ipa": "/ˈməʊtərbaɪk/",
+        "vi": "xe máy",
+        "exEn": "I go by motorbike.",
+        "exVi": "Tôi đi bằng xe máy."
+      },
+      {
+        "en": "train",
+        "ipa": "/treɪn/",
+        "vi": "tàu hỏa",
+        "exEn": "The train is fast.",
+        "exVi": "Tàu hỏa chạy rất nhanh."
+      },
+      {
+        "en": "plane",
+        "ipa": "/pleɪn/",
+        "vi": "máy bay",
+        "exEn": "The plane flies high.",
+        "exVi": "Máy bay bay rất cao."
+      },
+      {
+        "en": "taxi",
+        "ipa": "/ˈtæksi/",
+        "vi": "xe taxi",
+        "exEn": "Let's take a taxi.",
+        "exVi": "Mình đi taxi nhé."
+      },
+      {
+        "en": "boat",
+        "ipa": "/bəʊt/",
+        "vi": "con thuyền",
+        "exEn": "The boat is on the river.",
+        "exVi": "Con thuyền ở trên sông."
+      },
+      {
+        "en": "road",
+        "ipa": "/rəʊd/",
+        "vi": "con đường",
+        "exEn": "This road is wide.",
+        "exVi": "Con đường này rộng."
+      },
+      {
+        "en": "street",
+        "ipa": "/striːt/",
+        "vi": "đường phố",
+        "exEn": "I live on this street.",
+        "exVi": "Tôi sống trên con phố này."
+      },
+      {
+        "en": "city",
+        "ipa": "/ˈsɪti/",
+        "vi": "thành phố",
+        "exEn": "Hanoi is a big city.",
+        "exVi": "Hà Nội là thành phố lớn."
+      },
+      {
+        "en": "town",
+        "ipa": "/taʊn/",
+        "vi": "thị trấn",
+        "exEn": "My town is peaceful.",
+        "exVi": "Thị trấn của tôi yên bình."
+      },
+      {
+        "en": "village",
+        "ipa": "/ˈvɪlɪdʒ/",
+        "vi": "ngôi làng",
+        "exEn": "My grandparents live in a village.",
+        "exVi": "Ông bà tôi sống ở làng quê."
+      },
+      {
+        "en": "park",
+        "ipa": "/pɑːrk/",
+        "vi": "công viên",
+        "exEn": "I walk in the park.",
+        "exVi": "Tôi đi bộ ở công viên."
+      },
+      {
+        "en": "shop",
+        "ipa": "/ʃɒp/",
+        "vi": "cửa hàng",
+        "exEn": "This shop is open.",
+        "exVi": "Cửa hàng này đang mở."
+      },
+      {
+        "en": "market",
+        "ipa": "/ˈmɑːrkɪt/",
+        "vi": "chợ",
+        "exEn": "Mom goes to the market.",
+        "exVi": "Mẹ đi chợ."
+      },
+      {
+        "en": "supermarket",
+        "ipa": "/ˈsuːpərmɑːrkɪt/",
+        "vi": "siêu thị",
+        "exEn": "I buy food at the supermarket.",
+        "exVi": "Tôi mua đồ ăn ở siêu thị."
+      },
+      {
+        "en": "restaurant",
+        "ipa": "/ˈrestrɒnt/",
+        "vi": "nhà hàng",
+        "exEn": "This restaurant is great.",
+        "exVi": "Nhà hàng này rất tuyệt."
+      },
+      {
+        "en": "cafe",
+        "ipa": "/ˈkæfeɪ/",
+        "vi": "quán cà phê",
+        "exEn": "Let's meet at the cafe.",
+        "exVi": "Gặp nhau ở quán cà phê nhé."
+      },
+      {
+        "en": "hospital",
+        "ipa": "/ˈhɒspɪtl/",
+        "vi": "bệnh viện",
+        "exEn": "Where is the hospital?",
+        "exVi": "Bệnh viện ở đâu?"
+      },
+      {
+        "en": "bank",
+        "ipa": "/bæŋk/",
+        "vi": "ngân hàng",
+        "exEn": "The bank is near here.",
+        "exVi": "Ngân hàng ở gần đây."
+      },
+      {
+        "en": "hotel",
+        "ipa": "/həʊˈtel/",
+        "vi": "khách sạn",
+        "exEn": "This hotel is clean.",
+        "exVi": "Khách sạn này sạch sẽ."
+      },
+      {
+        "en": "airport",
+        "ipa": "/ˈeəpɔːrt/",
+        "vi": "sân bay",
+        "exEn": "I go to the airport.",
+        "exVi": "Tôi đi ra sân bay."
+      },
+      {
+        "en": "station",
+        "ipa": "/ˈsteɪʃn/",
+        "vi": "nhà ga / trạm",
+        "exEn": "Wait at the bus station.",
+        "exVi": "Đợi ở trạm xe buýt nhé."
+      },
+      {
+        "en": "here",
+        "ipa": "/hɪər/",
+        "vi": "ở đây",
+        "exEn": "Come here, please.",
+        "exVi": "Lại đây nào."
+      },
+      {
+        "en": "there",
+        "ipa": "/ðeər/",
+        "vi": "ở kia",
+        "exEn": "The shop is over there.",
+        "exVi": "Cửa hàng ở đằng kia."
+      },
+      {
+        "en": "near",
+        "ipa": "/nɪər/",
+        "vi": "gần",
+        "exEn": "My school is near home.",
+        "exVi": "Trường tôi ở gần nhà."
+      },
+      {
+        "en": "far",
+        "ipa": "/fɑːr/",
+        "vi": "xa",
+        "exEn": "Is it far from here?",
+        "exVi": "Chỗ đó có xa đây không?"
+      },
+      {
+        "en": "left",
+        "ipa": "/left/",
+        "vi": "bên trái",
+        "exEn": "Turn left here.",
+        "exVi": "Rẽ trái ở đây nhé."
+      },
+      {
+        "en": "right",
+        "ipa": "/raɪt/",
+        "vi": "bên phải",
+        "exEn": "Turn right at the corner.",
+        "exVi": "Rẽ phải ở góc đường."
+      }
+    ]
+  },
+  {
+    "id": "weather_feelings",
+    "icon": "☀️",
+    "title": "Thời tiết & Cảm xúc",
+    "subtitle": "30 từ nói về trời nắng mưa và tâm trạng",
+    "words": [
+      {
+        "en": "weather",
+        "ipa": "/ˈweðər/",
+        "vi": "thời tiết",
+        "exEn": "The weather is nice today.",
+        "exVi": "Thời tiết hôm nay đẹp quá."
+      },
+      {
+        "en": "sunny",
+        "ipa": "/ˈsʌni/",
+        "vi": "có nắng",
+        "exEn": "It is sunny today.",
+        "exVi": "Hôm nay trời nắng."
+      },
+      {
+        "en": "rain",
+        "ipa": "/reɪn/",
+        "vi": "mưa",
+        "exEn": "I like the soft rain.",
+        "exVi": "Tôi thích cơn mưa nhẹ."
+      },
+      {
+        "en": "rainy",
+        "ipa": "/ˈreɪni/",
+        "vi": "trời mưa",
+        "exEn": "It is a rainy day.",
+        "exVi": "Hôm nay là một ngày mưa."
+      },
+      {
+        "en": "wind",
+        "ipa": "/wɪnd/",
+        "vi": "gió",
+        "exEn": "The wind is cool.",
+        "exVi": "Gió thật mát."
+      },
+      {
+        "en": "cloud",
+        "ipa": "/klaʊd/",
+        "vi": "đám mây",
+        "exEn": "Look at the white clouds.",
+        "exVi": "Nhìn những đám mây trắng kìa."
+      },
+      {
+        "en": "snow",
+        "ipa": "/snəʊ/",
+        "vi": "tuyết",
+        "exEn": "I want to see snow.",
+        "exVi": "Tôi muốn ngắm tuyết."
+      },
+      {
+        "en": "hot",
+        "ipa": "/hɒt/",
+        "vi": "nóng",
+        "exEn": "It is very hot today.",
+        "exVi": "Hôm nay trời rất nóng."
+      },
+      {
+        "en": "cold",
+        "ipa": "/kəʊld/",
+        "vi": "lạnh",
+        "exEn": "It is cold in winter.",
+        "exVi": "Mùa đông trời lạnh."
+      },
+      {
+        "en": "warm",
+        "ipa": "/wɔːrm/",
+        "vi": "ấm áp",
+        "exEn": "The morning is warm.",
+        "exVi": "Buổi sáng thật ấm áp."
+      },
+      {
+        "en": "cool",
+        "ipa": "/kuːl/",
+        "vi": "mát mẻ",
+        "exEn": "The evening is cool.",
+        "exVi": "Buổi tối thật mát mẻ."
+      },
+      {
+        "en": "spring",
+        "ipa": "/sprɪŋ/",
+        "vi": "mùa xuân",
+        "exEn": "Flowers bloom in spring.",
+        "exVi": "Hoa nở vào mùa xuân."
+      },
+      {
+        "en": "summer",
+        "ipa": "/ˈsʌmər/",
+        "vi": "mùa hè",
+        "exEn": "Summer is very sunny.",
+        "exVi": "Mùa hè rất nhiều nắng."
+      },
+      {
+        "en": "autumn",
+        "ipa": "/ˈɔːtəm/",
+        "vi": "mùa thu",
+        "exEn": "I love cool autumn.",
+        "exVi": "Tôi thích mùa thu mát mẻ."
+      },
+      {
+        "en": "winter",
+        "ipa": "/ˈwɪntər/",
+        "vi": "mùa đông",
+        "exEn": "Winter is cold.",
+        "exVi": "Mùa đông rất lạnh."
+      },
+      {
+        "en": "happy",
+        "ipa": "/ˈhæpi/",
+        "vi": "vui vẻ / hạnh phúc",
+        "exEn": "I am very happy today.",
+        "exVi": "Hôm nay tôi rất vui."
+      },
+      {
+        "en": "sad",
+        "ipa": "/sæd/",
+        "vi": "buồn",
+        "exEn": "Don't be sad!",
+        "exVi": "Đừng buồn nhé!"
+      },
+      {
+        "en": "tired",
+        "ipa": "/ˈtaɪərd/",
+        "vi": "mệt mỏi",
+        "exEn": "I am a little tired.",
+        "exVi": "Tôi hơi mệt một chút."
+      },
+      {
+        "en": "fine",
+        "ipa": "/faɪn/",
+        "vi": "ổn / khỏe",
+        "exEn": "I am fine, thank you.",
+        "exVi": "Tôi khỏe, cảm ơn bạn."
+      },
+      {
+        "en": "good",
+        "ipa": "/ɡʊd/",
+        "vi": "tốt / giỏi",
+        "exEn": "I feel good today.",
+        "exVi": "Hôm nay tôi thấy khỏe."
+      },
+      {
+        "en": "great",
+        "ipa": "/ɡreɪt/",
+        "vi": "tuyệt vời",
+        "exEn": "That is great!",
+        "exVi": "Tuyệt vời quá!"
+      },
+      {
+        "en": "bad",
+        "ipa": "/bæd/",
+        "vi": "tệ / xấu",
+        "exEn": "I had a bad day.",
+        "exVi": "Tôi có một ngày không vui."
+      },
+      {
+        "en": "angry",
+        "ipa": "/ˈæŋɡri/",
+        "vi": "tức giận",
+        "exEn": "Don't be angry.",
+        "exVi": "Đừng giận nhé."
+      },
+      {
+        "en": "scared",
+        "ipa": "/skeərd/",
+        "vi": "sợ hãi",
+        "exEn": "I am not scared.",
+        "exVi": "Tôi không sợ đâu."
+      },
+      {
+        "en": "excited",
+        "ipa": "/ɪkˈsaɪtɪd/",
+        "vi": "hào hứng",
+        "exEn": "I am excited to learn!",
+        "exVi": "Tôi rất hào hứng học!"
+      },
+      {
+        "en": "bored",
+        "ipa": "/bɔːrd/",
+        "vi": "chán",
+        "exEn": "I feel bored at home.",
+        "exVi": "Ở nhà tôi thấy chán."
+      },
+      {
+        "en": "sleepy",
+        "ipa": "/ˈsliːpi/",
+        "vi": "buồn ngủ",
+        "exEn": "I am very sleepy.",
+        "exVi": "Tôi rất buồn ngủ."
+      },
+      {
+        "en": "sick",
+        "ipa": "/sɪk/",
+        "vi": "bị ốm",
+        "exEn": "He is sick today.",
+        "exVi": "Hôm nay anh ấy bị ốm."
+      },
+      {
+        "en": "ready",
+        "ipa": "/ˈredi/",
+        "vi": "sẵn sàng",
+        "exEn": "I am ready!",
+        "exVi": "Tôi sẵn sàng rồi!"
+      },
+      {
+        "en": "sorry",
+        "ipa": "/ˈsɒri/",
+        "vi": "xin lỗi",
+        "exEn": "I am sorry!",
+        "exVi": "Tôi xin lỗi!"
+      }
+    ]
+  },
+  {
+    "id": "core_verbs_adj",
+    "icon": "⚡",
+    "title": "Động từ & Tính từ cốt lõi",
+    "subtitle": "30 từ hành động và mô tả dùng mỗi ngày",
+    "words": [
+      {
+        "en": "be",
+        "ipa": "/biː/",
+        "vi": "thì / là / ở",
+        "exEn": "I am at home.",
+        "exVi": "Tôi đang ở nhà."
+      },
+      {
+        "en": "have",
+        "ipa": "/hæv/",
+        "vi": "có",
+        "exEn": "I have a new book.",
+        "exVi": "Tôi có một quyển sách mới."
+      },
+      {
+        "en": "like",
+        "ipa": "/laɪk/",
+        "vi": "thích",
+        "exEn": "I like music.",
+        "exVi": "Tôi thích âm nhạc."
+      },
+      {
+        "en": "want",
+        "ipa": "/wɒnt/",
+        "vi": "muốn",
+        "exEn": "I want some water.",
+        "exVi": "Tôi muốn chút nước."
+      },
+      {
+        "en": "need",
+        "ipa": "/niːd/",
+        "vi": "cần",
+        "exEn": "I need your help.",
+        "exVi": "Tôi cần sự giúp đỡ của bạn."
+      },
+      {
+        "en": "go",
+        "ipa": "/ɡəʊ/",
+        "vi": "đi",
+        "exEn": "I go home now.",
+        "exVi": "Bây giờ tôi về nhà."
+      },
+      {
+        "en": "come",
+        "ipa": "/kʌm/",
+        "vi": "đến",
+        "exEn": "Come with me!",
+        "exVi": "Đi cùng tôi nhé!"
+      },
+      {
+        "en": "eat",
+        "ipa": "/iːt/",
+        "vi": "ăn",
+        "exEn": "Let's eat together.",
+        "exVi": "Cùng ăn nhé."
+      },
+      {
+        "en": "drink",
+        "ipa": "/drɪŋk/",
+        "vi": "uống",
+        "exEn": "I drink coffee every morning.",
+        "exVi": "Tôi uống cà phê mỗi sáng."
+      },
+      {
+        "en": "sleep",
+        "ipa": "/sliːp/",
+        "vi": "ngủ",
+        "exEn": "I sleep eight hours.",
+        "exVi": "Tôi ngủ tám tiếng."
+      },
+      {
+        "en": "walk",
+        "ipa": "/wɔːk/",
+        "vi": "đi bộ",
+        "exEn": "I walk to the park.",
+        "exVi": "Tôi đi bộ ra công viên."
+      },
+      {
+        "en": "run",
+        "ipa": "/rʌn/",
+        "vi": "chạy",
+        "exEn": "I run every morning.",
+        "exVi": "Tôi chạy bộ mỗi sáng."
+      },
+      {
+        "en": "sit",
+        "ipa": "/sɪt/",
+        "vi": "ngồi",
+        "exEn": "Please sit down.",
+        "exVi": "Mời ngồi xuống."
+      },
+      {
+        "en": "stand",
+        "ipa": "/stænd/",
+        "vi": "đứng",
+        "exEn": "Please stand up.",
+        "exVi": "Xin mời đứng lên."
+      },
+      {
+        "en": "see",
+        "ipa": "/siː/",
+        "vi": "nhìn thấy / gặp",
+        "exEn": "See you soon!",
+        "exVi": "Hẹn gặp lại sớm nhé!"
+      },
+      {
+        "en": "look",
+        "ipa": "/lʊk/",
+        "vi": "nhìn vào",
+        "exEn": "Look at this!",
+        "exVi": "Nhìn cái này xem!"
+      },
+      {
+        "en": "watch",
+        "ipa": "/wɒtʃ/",
+        "vi": "xem (phim/tivi)",
+        "exEn": "I watch cartoons.",
+        "exVi": "Tôi xem phim hoạt hình."
+      },
+      {
+        "en": "buy",
+        "ipa": "/baɪ/",
+        "vi": "mua",
+        "exEn": "I buy fresh fruit.",
+        "exVi": "Tôi mua trái cây tươi."
+      },
+      {
+        "en": "give",
+        "ipa": "/ɡɪv/",
+        "vi": "cho / đưa",
+        "exEn": "Give me a hand.",
+        "exVi": "Giúp tôi một tay nhé."
+      },
+      {
+        "en": "help",
+        "ipa": "/help/",
+        "vi": "giúp đỡ",
+        "exEn": "Can you help me?",
+        "exVi": "Bạn giúp tôi được không?"
+      },
+      {
+        "en": "open",
+        "ipa": "/ˈəʊpən/",
+        "vi": "mở ra",
+        "exEn": "Open your book.",
+        "exVi": "Hãy mở sách ra."
+      },
+      {
+        "en": "close",
+        "ipa": "/kləʊz/",
+        "vi": "đóng lại",
+        "exEn": "Close the window.",
+        "exVi": "Đóng cửa sổ lại."
+      },
+      {
+        "en": "make",
+        "ipa": "/meɪk/",
+        "vi": "làm / tạo ra",
+        "exEn": "I make breakfast.",
+        "exVi": "Tôi làm bữa sáng."
+      },
+      {
+        "en": "play",
+        "ipa": "/pleɪ/",
+        "vi": "chơi",
+        "exEn": "I play with my dog.",
+        "exVi": "Tôi chơi với chú chó."
+      },
+      {
+        "en": "new",
+        "ipa": "/njuː/",
+        "vi": "mới",
+        "exEn": "This is my new phone.",
+        "exVi": "Đây là điện thoại mới của tôi."
+      },
+      {
+        "en": "nice",
+        "ipa": "/naɪs/",
+        "vi": "đẹp / tốt",
+        "exEn": "Nice to meet you!",
+        "exVi": "Rất vui được gặp bạn!"
+      },
+      {
+        "en": "fast",
+        "ipa": "/fɑːst/",
+        "vi": "nhanh",
+        "exEn": "This car is fast.",
+        "exVi": "Chiếc xe này chạy nhanh."
+      },
+      {
+        "en": "slow",
+        "ipa": "/sləʊ/",
+        "vi": "chậm",
+        "exEn": "Please speak slow.",
+        "exVi": "Làm ơn nói chậm thôi."
+      },
+      {
+        "en": "clean",
+        "ipa": "/kliːn/",
+        "vi": "sạch sẽ",
+        "exEn": "Keep your room clean.",
+        "exVi": "Giữ phòng sạch sẽ nhé."
+      },
+      {
+        "en": "free",
+        "ipa": "/friː/",
+        "vi": "rảnh / miễn phí",
+        "exEn": "Are you free today?",
+        "exVi": "Hôm nay bạn có rảnh không?"
+      }
+    ]
+  }
+]
