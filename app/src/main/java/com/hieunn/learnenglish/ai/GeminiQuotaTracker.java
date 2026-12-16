@@ -430,7 +430,7 @@ public class GeminiQuotaTracker {
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
             conn.setConnectTimeout(12000);
-            conn.setReadTimeout(25000);
+            conn.setReadTimeout(35000);
             conn.setDoOutput(true);
             conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
             conn.setRequestProperty("x-goog-api-key", apiKey);

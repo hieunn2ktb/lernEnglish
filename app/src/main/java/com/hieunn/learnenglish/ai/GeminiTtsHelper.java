@@ -43,8 +43,8 @@ public class GeminiTtsHelper {
 
     private static final ExecutorService EXECUTOR = Executors.newCachedThreadPool();
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
-    private static final int CONNECT_TIMEOUT_MS = 6000;
-    private static final int READ_TIMEOUT_MS = 10000;
+    private static final int CONNECT_TIMEOUT_MS = 10000;
+    private static final int READ_TIMEOUT_MS = 32000;
     private static final long RATE_LIMIT_COOLDOWN_MS = 45_000L;
     private static volatile long rateLimitedUntilMs = 0L;
 

@@ -16,17 +16,22 @@ import com.hieunn.learnenglish.VocabItem;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Unified app-wide natural human voice player.
- * 1. Replays cached Gemini 2.5 Flash human WAV audio instantaneously (0ms, works offline).
- * 2. Synthesizes expressive human-like voice with natural stress & intonation via GeminiTtsHelper.
- * 3. Automatically falls back to the highest-quality Neural/WaveNet/Studio local Voice with
- *    natural clause pauses when offline or when no API key is set.
+ * Unified app-wide natural human voice player with 2-tier human audio:
+ * - Single English words & IPA word demos / minimal pairs:
+ *     1. Instant 0ms / ~0.3s real native studio MP3 via HumanDictionaryAudioHelper (free, no 429, saved permanently!)
+ *     2. Fallback to Gemini 2.5 Flash TTS (32s timeout, saved permanently)
+ * - Full English/Japanese sentences:
+ *     1. Instant 0ms permanently saved Gemini 2.5 Flash TTS WAV
+ *     2. Live Gemini 2.5 Flash TTS (32s timeout, saved permanently)
+ * - Offline / unavailable fallback:
+ *     Best local offline voice on device (excludes silent HyperOS network voices).
  */
 public class NaturalVoicePlayer {
 
@@ -42,6 +47,10 @@ public class NaturalVoicePlayer {
 
     private static PendingLocalSpeak pendingLocalSpeak;
 
+    public interface StatusCallback {
+        void onStatus(String statusText, boolean finished);
+    }
+
     private static class PendingLocalSpeak {
         final String text;
         final String lang;
@@ -56,28 +65,21 @@ public class NaturalVoicePlayer {
         }
     }
 
-    /**
-     * Speaks text with auto language detection (Japanese vs English) using natural human voice.
-     */
     public static void speak(Context context, String text) {
         if (context == null || text == null || text.trim().isEmpty()) return;
         String lang = VocabItem.isJapaneseText(text) ? "ja" : "en";
         speak(context, text, lang, 1.0f);
     }
 
-    /**
-     * Speaks text in the specified language ("en" or "ja") at natural conversational speed.
-     */
     public static void speak(Context context, String text, String lang) {
         speak(context, text, lang, 1.0f);
     }
 
-    /**
-     * Speaks text in the specified language ("en" or "ja") with optional speed multiplier.
-     */
     public static void speak(Context context, String text, String lang, float speedRate) {
         if (context == null || text == null || text.trim().isEmpty()) return;
         Context appCtx = context.getApplicationContext();
+        warnIfMediaMuted(appCtx);
+
         String resolvedLang = "ja".equalsIgnoreCase(lang) ? "ja" : "en";
         String clean = "ja".equals(resolvedLang) ? VocabItem.getCleanSpeechText(text) : text.trim();
         if (clean.isEmpty()) return;
@@ -88,20 +90,88 @@ public class NaturalVoicePlayer {
         stop();
         final int token = REQUEST_TOKEN.incrementAndGet();
 
-        // 1. Instant 0ms playback if already cached on disk
+        // FAST PATH A: Single English word -> real native studio MP3 (~0.3s, 0ms when cached, zero 429!)
+        if ("en".equals(resolvedLang)) {
+            String singleWord = HumanDictionaryAudioHelper.normalizeSingleEnglishWord(clean);
+            if (singleWord != null) {
+                File cachedMp3 = HumanDictionaryAudioHelper.getCachedMp3(appCtx, singleWord);
+                if (cachedMp3 != null) {
+                    playAudioFile(cachedMp3, clampedSpeed, token, appCtx, clean, resolvedLang);
+                    return;
+                }
+                HumanDictionaryAudioHelper.fetchWordAudio(appCtx, singleWord, new HumanDictionaryAudioHelper.WordAudioCallback() {
+                    @Override
+                    public void onReady(File mp3File) {
+                        if (token != REQUEST_TOKEN.get()) return;
+                        playAudioFile(mp3File, clampedSpeed, token, appCtx, clean, resolvedLang);
+                    }
+
+                    @Override
+                    public void onNotFound() {
+                        if (token != REQUEST_TOKEN.get()) return;
+                        speakViaGeminiOrLocal(appCtx, clean, resolvedLang, slowStyle, clampedSpeed, token);
+                    }
+                });
+                return;
+            }
+
+            // FAST PATH B: Short 2-word minimal pair like "sit, seat" -> play both real studio MP3s sequentially!
+            List<String> pairWords = parseShortWordList(clean);
+            if (pairWords != null) {
+                HumanDictionaryAudioHelper.fetchWordSequence(appCtx, pairWords, new HumanDictionaryAudioHelper.SequenceAudioCallback() {
+                    @Override
+                    public void onReady(List<File> mp3Files) {
+                        if (token != REQUEST_TOKEN.get()) return;
+                        playAudioSequence(mp3Files, 0, clampedSpeed, 300L, token, appCtx, clean, resolvedLang);
+                    }
+
+                    @Override
+                    public void onIncomplete() {
+                        if (token != REQUEST_TOKEN.get()) return;
+                        speakViaGeminiOrLocal(appCtx, clean, resolvedLang, slowStyle, clampedSpeed, token);
+                    }
+                });
+                return;
+            }
+        }
+
+        // Full sentences & Japanese -> Gemini 2.5 Flash TTS (cached permanently) -> local offline fallback
+        speakViaGeminiOrLocal(appCtx, clean, resolvedLang, slowStyle, clampedSpeed, token);
+    }
+
+    private static List<String> parseShortWordList(String clean) {
+        if (clean == null || !clean.contains(",")) return null;
+        String[] parts = clean.split(",");
+        if (parts.length < 2 || parts.length > 4) return null;
+        List<String> out = new ArrayList<>();
+        for (String p : parts) {
+            String nw = HumanDictionaryAudioHelper.normalizeSingleEnglishWord(p);
+            if (nw == null) return null;
+            out.add(nw);
+        }
+        return out;
+    }
+
+    private static void speakViaGeminiOrLocal(
+            Context appCtx,
+            String clean,
+            String resolvedLang,
+            boolean slowStyle,
+            float clampedSpeed,
+            int token
+    ) {
         File cached = GeminiTtsHelper.getCachedSingle(appCtx, clean, resolvedLang, slowStyle);
         if (cached != null) {
-            playWavFile(cached, slowStyle ? 0.90f : clampedSpeed, token, appCtx, clean, resolvedLang);
+            playAudioFile(cached, slowStyle ? 0.90f : clampedSpeed, token, appCtx, clean, resolvedLang);
             return;
         }
 
-        // 2. Synthesize natural human voice via Gemini 2.5 Flash TTS
         if (GeminiConfig.hasApiKey(appCtx) && !GeminiTtsHelper.isInRateLimitCooldown()) {
             GeminiTtsHelper.synthesizeSingle(appCtx, clean, resolvedLang, slowStyle, new GeminiTtsHelper.AudioCallback() {
                 @Override
                 public void onReady(File wavFile) {
                     if (token != REQUEST_TOKEN.get()) return;
-                    playWavFile(wavFile, slowStyle ? 0.90f : clampedSpeed, token, appCtx, clean, resolvedLang);
+                    playAudioFile(wavFile, slowStyle ? 0.90f : clampedSpeed, token, appCtx, clean, resolvedLang);
                 }
 
                 @Override
@@ -111,23 +181,19 @@ public class NaturalVoicePlayer {
                 }
             });
         } else {
-            // 3. Best local neural voice fallback (offline or no API key)
             speakWithBestLocalNeuralVoice(appCtx, clean, resolvedLang, clampedSpeed, token);
         }
     }
 
-    public interface StatusCallback {
-        void onStatus(String statusText, boolean finished);
-    }
-
-    /**
-     * Speaks a slow, clear real-word phonics demonstration for an IPA phoneme (e.g. /ɪ/ -> "it, sit, big, milk")
-     * using Gemini 2.5 Flash TTS (cached permanently on disk), falling back cleanly to offline local voice.
-     */
     public static void speakIpaPhoneme(Context context, String ipaSymbol, String anchorWord, boolean slowStyle) {
         speakIpaPhoneme(context, ipaSymbol, anchorWord, slowStyle, null);
     }
 
+    /**
+     * Speaks a crystal-clear native studio human demonstration for an IPA phoneme (e.g. /ɪ/ -> "it • sit • big • milk")
+     * using real native studio MP3 recordings (~0.3s, zero Gemini 429, cached permanently),
+     * falling back to Gemini 2.5 Flash TTS -> offline local voice if needed.
+     */
     public static void speakIpaPhoneme(
             Context context,
             String ipaSymbol,
@@ -141,42 +207,69 @@ public class NaturalVoicePlayer {
 
         String sym = ipaSymbol.trim();
         String demoWords = GeminiTtsHelper.getIpaDemoWords(sym, anchorWord);
-        float speed = slowStyle ? 0.82f : 0.95f;
+        List<String> wordList = Arrays.asList(demoWords.split("\\s*,\\s*"));
+        String prettyLabel = demoWords.replace(", ", " • ");
+        float speed = slowStyle ? 0.80f : 0.96f;
+        long gapMs = slowStyle ? 420L : 260L;
 
         stop();
         final int token = REQUEST_TOKEN.incrementAndGet();
 
-        // 1. Instant 0ms playback if already saved permanently on disk
-        File cached = GeminiTtsHelper.getCachedIpaPhoneme(appCtx, sym, slowStyle);
-        if (cached != null) {
-            postStatus(statusCallback, "🔊 Đang phát giọng AI (đã lưu): " + demoWords, true);
-            playWavFile(cached, speed, token, appCtx, demoWords, "en");
+        // Check if all studio MP3s are already cached locally (0ms instant!)
+        List<File> allCachedMp3 = new ArrayList<>();
+        for (String w : wordList) {
+            File f = HumanDictionaryAudioHelper.getCachedMp3(appCtx, w);
+            if (f != null) allCachedMp3.add(f);
+        }
+        if (allCachedMp3.size() == wordList.size() && !allCachedMp3.isEmpty()) {
+            postStatus(statusCallback, "🔊 Giọng người thật phòng thu (đã lưu): " + prettyLabel, true);
+            playAudioSequence(allCachedMp3, 0, speed, gapMs, token, appCtx, demoWords, "en");
             return;
         }
 
-        // 2. Synthesize clear real-word IPA demo via Gemini 2.5 Flash TTS
-        if (GeminiConfig.hasApiKey(appCtx) && !GeminiTtsHelper.isInRateLimitCooldown()) {
-            postStatus(statusCallback, "⏳ Đang tạo giọng AI...", false);
-            GeminiTtsHelper.synthesizeIpaPhoneme(appCtx, sym, anchorWord, slowStyle, new GeminiTtsHelper.AudioCallback() {
-                @Override
-                public void onReady(File wavFile) {
-                    if (token != REQUEST_TOKEN.get()) return;
-                    postStatus(statusCallback, "🔊 Đang phát giọng AI: " + demoWords, true);
-                    playWavFile(wavFile, speed, token, appCtx, demoWords, "en");
-                }
+        // Fetch real native studio MP3s (~0.3-0.6s, free, zero 429!)
+        postStatus(statusCallback, "⏳ Đang tải giọng người thật phòng thu...", false);
+        HumanDictionaryAudioHelper.fetchWordSequence(appCtx, wordList, new HumanDictionaryAudioHelper.SequenceAudioCallback() {
+            @Override
+            public void onReady(List<File> mp3Files) {
+                if (token != REQUEST_TOKEN.get()) return;
+                postStatus(statusCallback, "🔊 Giọng người thật phòng thu: " + prettyLabel, true);
+                playAudioSequence(mp3Files, 0, speed, gapMs, token, appCtx, demoWords, "en");
+            }
 
-                @Override
-                public void onFallbackNeeded(String reason) {
-                    if (token != REQUEST_TOKEN.get()) return;
-                    postStatus(statusCallback, "🔊 Đọc giọng máy (" + reason + "): " + demoWords, true);
+            @Override
+            public void onIncomplete() {
+                if (token != REQUEST_TOKEN.get()) return;
+                // Fallback to Gemini 2.5 Flash TTS (32s timeout) -> offline local voice
+                File cachedGemini = GeminiTtsHelper.getCachedIpaPhoneme(appCtx, sym, slowStyle);
+                if (cachedGemini != null) {
+                    postStatus(statusCallback, "🔊 Giọng AI Gemini (đã lưu): " + prettyLabel, true);
+                    playAudioFile(cachedGemini, speed, token, appCtx, demoWords, "en");
+                    return;
+                }
+                if (GeminiConfig.hasApiKey(appCtx) && !GeminiTtsHelper.isInRateLimitCooldown()) {
+                    postStatus(statusCallback, "⏳ Đang tạo giọng AI Gemini...", false);
+                    GeminiTtsHelper.synthesizeIpaPhoneme(appCtx, sym, anchorWord, slowStyle, new GeminiTtsHelper.AudioCallback() {
+                        @Override
+                        public void onReady(File wavFile) {
+                            if (token != REQUEST_TOKEN.get()) return;
+                            postStatus(statusCallback, "🔊 Giọng AI Gemini: " + prettyLabel, true);
+                            playAudioFile(wavFile, speed, token, appCtx, demoWords, "en");
+                        }
+
+                        @Override
+                        public void onFallbackNeeded(String reason) {
+                            if (token != REQUEST_TOKEN.get()) return;
+                            postStatus(statusCallback, "🔊 Giọng máy (" + reason + "): " + prettyLabel, true);
+                            speakWithBestLocalNeuralVoice(appCtx, demoWords, "en", slowStyle ? 0.72f : 0.85f, token);
+                        }
+                    });
+                } else {
+                    postStatus(statusCallback, "🔊 Giọng máy (offline): " + prettyLabel, true);
                     speakWithBestLocalNeuralVoice(appCtx, demoWords, "en", slowStyle ? 0.72f : 0.85f, token);
                 }
-            });
-        } else {
-            String reason = !GeminiConfig.hasApiKey(appCtx) ? "chưa có API Key" : "AI đang nghỉ 429";
-            postStatus(statusCallback, "🔊 Đọc giọng máy (" + reason + "): " + demoWords, true);
-            speakWithBestLocalNeuralVoice(appCtx, demoWords, "en", slowStyle ? 0.72f : 0.85f, token);
-        }
+            }
+        });
     }
 
     private static void postStatus(StatusCallback cb, String text, boolean finished) {
@@ -196,19 +289,21 @@ public class NaturalVoicePlayer {
         }
     }
 
-    /**
-     * Silently pre-warms natural human AI audio into disk cache so subsequent playback is instant.
-     */
     public static void prefetch(Context context, String text) {
         if (context == null || text == null || text.trim().isEmpty()) return;
+        Context appCtx = context.getApplicationContext();
         String lang = VocabItem.isJapaneseText(text) ? "ja" : "en";
         String clean = "ja".equals(lang) ? VocabItem.getCleanSpeechText(text) : text.trim();
-        GeminiTtsHelper.prefetchSingle(context.getApplicationContext(), clean, lang);
+        if ("en".equals(lang)) {
+            String singleWord = HumanDictionaryAudioHelper.normalizeSingleEnglishWord(clean);
+            if (singleWord != null) {
+                HumanDictionaryAudioHelper.fetchWordAudio(appCtx, singleWord, null);
+                return;
+            }
+        }
+        GeminiTtsHelper.prefetchSingle(appCtx, clean, lang);
     }
 
-    /**
-     * Stops any currently playing voice (both Gemini MediaPlayer and local TTS fallback).
-     */
     public static void stop() {
         REQUEST_TOKEN.incrementAndGet();
         pendingLocalSpeak = null;
@@ -237,14 +332,31 @@ public class NaturalVoicePlayer {
         }
     }
 
-    private static void playWavFile(
-            File wavFile,
+    private static void playAudioFile(
+            File audioFile,
             float speed,
             int token,
             Context appCtx,
             String fallbackText,
             String lang
     ) {
+        List<File> single = new ArrayList<>();
+        single.add(audioFile);
+        playAudioSequence(single, 0, speed, 0L, token, appCtx, fallbackText, lang);
+    }
+
+    private static void playAudioSequence(
+            List<File> files,
+            int index,
+            float speed,
+            long gapMs,
+            int token,
+            Context appCtx,
+            String fallbackText,
+            String lang
+    ) {
+        if (files == null || index >= files.size()) return;
+        File currentFile = files.get(index);
         MAIN_HANDLER.post(() -> {
             if (token != REQUEST_TOKEN.get()) return;
             stopPlaybackInternal();
@@ -254,7 +366,7 @@ public class NaturalVoicePlayer {
                         .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build());
-                mp.setDataSource(wavFile.getAbsolutePath());
+                mp.setDataSource(currentFile.getAbsolutePath());
                 mp.setOnPreparedListener(player -> {
                     if (token != REQUEST_TOKEN.get()) {
                         try { player.release(); } catch (Exception ignored) {}
@@ -276,6 +388,11 @@ public class NaturalVoicePlayer {
                         mediaPlayer = null;
                     }
                     try { player.release(); } catch (Exception ignored) {}
+                    if (token == REQUEST_TOKEN.get() && index + 1 < files.size()) {
+                        MAIN_HANDLER.postDelayed(() ->
+                                playAudioSequence(files, index + 1, speed, gapMs, token, appCtx, fallbackText, lang),
+                                gapMs);
+                    }
                 });
                 mp.setOnErrorListener((player, what, extra) -> {
                     if (mediaPlayer == player) {
@@ -342,12 +459,10 @@ public class NaturalVoicePlayer {
             } else {
                 fallbackTts.setLanguage("ja".equals(lang) ? Locale.JAPANESE : Locale.US);
             }
-            // Slightly relaxed pace & natural warm pitch reduces robotic flatness
             float localRate = Math.max(0.65f, Math.min(1.15f, speed * 0.90f));
             fallbackTts.setSpeechRate(localRate);
             fallbackTts.setPitch(1.02f);
 
-            // Split long sentences on natural clause punctuation for smoother human-like pauses
             String[] clauses = text.split("(?<=[,;:.!?—])\\s+");
             if (clauses.length <= 1) {
                 int speakRes = fallbackTts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "nat_local_" + token);
@@ -382,7 +497,6 @@ public class NaturalVoicePlayer {
                 if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) {
                     continue;
                 }
-                // IMPORTANT: Exclude network-required Google TTS voices — they frequently fail silently on Xiaomi/HyperOS!
                 String name = v.getName() == null ? "" : v.getName().toLowerCase(Locale.US);
                 if (v.isNetworkConnectionRequired() || name.contains("network")) {
                     continue;
