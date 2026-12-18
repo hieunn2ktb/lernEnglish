@@ -6,14 +6,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F3F4F6"
+    android:background="@color/bg_screen"
     tools:context=".LessonSummaryActivity">
 
     <!-- Header -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="2dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp">
@@ -26,14 +26,14 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:text="Lesson Summary"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -45,7 +45,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Bookmark"
             android:src="@drawable/ic_bookmark"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
     </RelativeLayout>
 
     <ScrollView
@@ -76,7 +76,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Ngày 1: Động từ To Be"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
@@ -86,7 +86,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Tiến độ bài học: 100%"
-                android:textColor="#9CA3AF"
+                android:textColor="@color/text_hint"
                 android:textSize="14sp" />
 
             <!-- Your Progress Card -->
@@ -96,7 +96,7 @@
                 android:layout_marginTop="24dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -111,7 +111,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Your Progress"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="18sp"
                             android:textStyle="bold" />
                         <TextView
@@ -146,7 +146,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Độ chính xác"
-                                android:textColor="#9CA3AF"
+                                android:textColor="@color/text_hint"
                                 android:textSize="13sp" />
                         </LinearLayout>
 
@@ -168,7 +168,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Từ vựng đã thuộc"
-                                android:textColor="#9CA3AF"
+                                android:textColor="@color/text_hint"
                                 android:textSize="13sp" />
                         </LinearLayout>
 
@@ -190,7 +190,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Câu ngữ pháp nắm vững"
-                                android:textColor="#9CA3AF"
+                                android:textColor="@color/text_hint"
                                 android:textSize="13sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -214,7 +214,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="Key Vocabulary"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -226,7 +226,7 @@
                 android:layout_marginTop="12dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="1dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -246,7 +246,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:text="I am (I&apos;m)"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -255,14 +255,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="/aɪ æm/ - Tôi là / Tôi thì"
-                        android:textColor="#6B7280"
+                        android:textColor="@color/text_muted"
                         android:textSize="14sp" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="I am a student."
-                        android:textColor="#9CA3AF"
+                        android:textColor="@color/text_hint"
                         android:textSize="14sp"
                         android:textStyle="italic" />
                 </LinearLayout>
@@ -275,7 +275,7 @@
                 android:layout_marginTop="8dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="1dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -295,7 +295,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:text="He is (He&apos;s)"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -304,14 +304,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="/hiː ɪz/ - Anh ấy là"
-                        android:textColor="#6B7280"
+                        android:textColor="@color/text_muted"
                         android:textSize="14sp" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="He is a teacher."
-                        android:textColor="#9CA3AF"
+                        android:textColor="@color/text_hint"
                         android:textSize="14sp"
                         android:textStyle="italic" />
                 </LinearLayout>
@@ -323,7 +323,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="Tiếp tục học"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -371,7 +371,7 @@
                 android:layout_marginBottom="24dp"
                 android:background="@drawable/bg_button_outline"
                 android:text="Về trang chính"
-                android:textColor="#6B7280"
+                android:textColor="@color/text_muted"
                 android:textSize="15sp"
                 android:textAllCaps="false" />
         </LinearLayout>

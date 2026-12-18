@@ -4,14 +4,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F4F6"
+    android:background="@color/bg_screen"
     android:orientation="vertical">
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -25,7 +25,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Quay lại"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:layout_width="0dp"
@@ -33,7 +33,7 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:text="In trực tiếp lên màn hình khóa"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_primary"
             android:textSize="17sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -55,10 +55,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
-                android:background="#FEF3C7"
+                android:background="@color/surface_tint_amber_strong"
                 android:padding="10dp"
                 android:text="⚠️ Bước 1: Hãy bấm 'Chọn ảnh nền' để chọn ảnh màn hình khóa của bạn trước. App sẽ lưu bản gốc và in chữ đè lên ảnh đó để không làm mất ảnh nền của bạn!"
-                android:textColor="#92400E"
+                android:textColor="@color/accent_amber_dark"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -85,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Xem trước trực tiếp • Không cần mở thông báo"
-                android:textColor="#6B7280"
+                android:textColor="@color/text_muted"
                 android:textSize="12sp" />
 
             <!-- Primary Actions -->
@@ -101,10 +101,10 @@
                     android:layout_height="46dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="#FFFFFF"
+                    android:backgroundTint="@color/surface_card"
                     android:text="🖼️ Chọn ảnh nền"
                     android:textAllCaps="false"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -127,7 +127,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@android:color/white"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp">
 
@@ -142,7 +142,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Tự động in mới mỗi ngày &amp; khi gắn sao ⭐"
-                        android:textColor="#111827"
+                        android:textColor="@color/text_primary"
                         android:textSize="14sp" />
 
                     <Switch
@@ -151,7 +151,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:text="Tắt thẻ thông báo (chỉ in thẳng lên hình nền)"
-                        android:textColor="#111827"
+                        android:textColor="@color/text_primary"
                         android:textSize="14sp" />
 
                     <!-- Position slider -->
@@ -167,7 +167,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Vị trí thẻ (kéo để tránh che mặt / đồng hồ)"
-                            android:textColor="#374151"
+                            android:textColor="@color/text_secondary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -176,7 +176,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="24%"
-                            android:textColor="#2563EB"
+                            android:textColor="@color/accent_blue"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -204,7 +204,7 @@
                             android:background="@drawable/bg_card_rounded"
                             android:gravity="center"
                             android:text="Dưới giờ (38%)"
-                            android:textColor="#374151"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
 
@@ -217,7 +217,7 @@
                             android:background="@drawable/bg_card_rounded"
                             android:gravity="center"
                             android:text="Giữa (50%)"
-                            android:textColor="#374151"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
 
@@ -229,7 +229,7 @@
                             android:background="@drawable/bg_card_rounded"
                             android:gravity="center"
                             android:text="Gần đáy (64%)"
-                            android:textColor="#374151"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -240,7 +240,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Kiểu hiển thị"
-                        android:textColor="#374151"
+                        android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -292,7 +292,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Cỡ chữ"
-                        android:textColor="#374151"
+                        android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -344,7 +344,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Số từ gắn sao ⭐ hiện cùng câu hôm nay"
-                        android:textColor="#374151"
+                        android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -405,10 +405,10 @@
                     android:layout_height="44dp"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="#EEF2FF"
+                    android:backgroundTint="@color/surface_tint_indigo"
                     android:text="🔄 Đổi câu hôm nay"
                     android:textAllCaps="false"
-                    android:textColor="#2563EB"
+                    android:textColor="@color/accent_blue"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -418,10 +418,10 @@
                     android:layout_height="44dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="#FEF2F2"
+                    android:backgroundTint="@color/surface_tint_red_soft"
                     android:text="↩️ Khôi phục ảnh gốc"
                     android:textAllCaps="false"
-                    android:textColor="#DC2626"
+                    android:textColor="@color/accent_red"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -432,7 +432,7 @@
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="16dp"
                 android:text="💡 Mẹo trên Xiaomi / HyperOS: Hãy chọn ảnh nền khóa của bạn (ảnh gốc được lưu riêng để khôi phục bất cứ lúc nào). Nếu máy tự đổi lại hình nền khác, hãy tắt 'Băng chuyền hình nền' trong Cài đặt → Màn hình khóa."
-                android:textColor="#6B7280"
+                android:textColor="@color/text_muted"
                 android:textSize="12sp" />
         </LinearLayout>
     </ScrollView>

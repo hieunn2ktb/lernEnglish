@@ -16,7 +16,7 @@
         android:background="@android:color/transparent"
         android:contentDescription="Quay lại"
         android:src="@drawable/ic_close"
-        app:tint="#111827" />
+        app:tint="@color/text_primary" />
 
     <ImageButton
         android:id="@+id/btnOptions"
@@ -28,7 +28,7 @@
         android:background="@android:color/transparent"
         android:contentDescription="Tùy chọn"
         android:src="@drawable/ic_settings"
-        app:tint="#9CA3AF" />
+        app:tint="@color/text_hint" />
 
     <FrameLayout
         android:id="@+id/contentContainer"
@@ -67,7 +67,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Unit 1 Using this book"
-                            android:textColor="#6B7280"
+                            android:textColor="@color/text_muted"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -76,7 +76,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Thiết lập bài kiểm tra"
-                            android:textColor="#111827"
+                            android:textColor="@color/text_primary"
                             android:textSize="24sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -99,7 +99,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Số câu hỏi"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -108,7 +108,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="22sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -117,7 +117,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="(Tối đa 17)"
-                    android:textColor="#9CA3AF"
+                    android:textColor="@color/text_hint"
                     android:textSize="13sp" />
 
                 <SeekBar
@@ -133,7 +133,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginTop="20dp"
-                    android:background="#E5E7EB" />
+                    android:background="@color/border_subtle" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -146,7 +146,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Kiểm tra toàn bộ bộ thẻ"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp" />
 
                     <androidx.appcompat.widget.SwitchCompat
@@ -169,7 +169,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Đúng / Sai"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp" />
 
                     <androidx.appcompat.widget.SwitchCompat
@@ -192,7 +192,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Nhiều lựa chọn"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp" />
 
                     <androidx.appcompat.widget.SwitchCompat
@@ -215,7 +215,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Ghép thẻ"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp" />
 
                     <androidx.appcompat.widget.SwitchCompat
@@ -238,7 +238,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Tự luận"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp" />
 
                     <androidx.appcompat.widget.SwitchCompat
@@ -308,7 +308,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="1/17"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -326,7 +326,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
                     android:text="Định nghĩa"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -336,7 +336,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="to correct"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
@@ -346,7 +346,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="Thuật ngữ"
-                    android:textColor="#6B7280"
+                    android:textColor="@color/text_muted"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -355,7 +355,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Chọn câu trả lời"
-                    android:textColor="#6B7280"
+                    android:textColor="@color/text_muted"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -382,7 +382,7 @@
                             android:layout_height="wrap_content"
                             android:padding="16dp"
                             android:text="Đáp án 1"
-                            android:textColor="#111827"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp" />
                     </com.google.android.material.card.MaterialCardView>
 
@@ -402,7 +402,7 @@
                             android:layout_height="wrap_content"
                             android:padding="16dp"
                             android:text="Đáp án 2"
-                            android:textColor="#111827"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp" />
                     </com.google.android.material.card.MaterialCardView>
 
@@ -422,7 +422,7 @@
                             android:layout_height="wrap_content"
                             android:padding="16dp"
                             android:text="Đáp án 3"
-                            android:textColor="#111827"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp" />
                     </com.google.android.material.card.MaterialCardView>
 
@@ -442,7 +442,7 @@
                             android:layout_height="wrap_content"
                             android:padding="16dp"
                             android:text="Đáp án 4"
-                            android:textColor="#111827"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp" />
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
@@ -463,7 +463,7 @@
                         android:background="@drawable/bg_option_outline"
                         android:text="Đúng"
                         android:textAllCaps="false"
-                        android:textColor="#111827"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp" />
 
                     <Button
@@ -474,7 +474,7 @@
                         android:background="@drawable/bg_option_outline"
                         android:text="Sai"
                         android:textAllCaps="false"
-                        android:textColor="#111827"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp" />
                 </LinearLayout>
 
@@ -491,7 +491,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Đáp án của bạn"
-                        android:textColor="#64748B"
+                        android:textColor="@color/text_muted"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -555,7 +555,7 @@
                             android:hint="Nhập đáp án"
                             android:imeOptions="actionDone"
                             android:padding="0dp"
-                            android:textColor="#111827"
+                            android:textColor="@color/text_primary"
                             android:textColorHint="#94A3B8"
                             android:textSize="18sp" />
 
@@ -567,7 +567,7 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:text="Bạn không biết?"
-                            android:textColor="#4F46E5"
+                            android:textColor="@color/accent_indigo"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -624,7 +624,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="0%"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="32sp"
                     android:textStyle="bold" />
 
@@ -635,7 +635,7 @@
                     android:gravity="center"
                     android:layout_marginTop="4dp"
                     android:text="0 / 0 câu đúng"
-                    android:textColor="#6B7280"
+                    android:textColor="@color/text_muted"
                     android:textSize="15sp" />
 
                 <Button
@@ -660,7 +660,7 @@
                     android:padding="14dp"
                     android:text="Ôn lại câu sai"
                     android:textAllCaps="false"
-                    android:textColor="#2563EB"
+                    android:textColor="@color/accent_blue"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -673,7 +673,7 @@
                     android:padding="14dp"
                     android:text="Quay lại tùy biến"
                     android:textAllCaps="false"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp" />
 
                 <TextView
@@ -681,7 +681,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:text="Phân tích câu trả lời"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 

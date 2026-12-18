@@ -58,6 +58,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            isJapaneseTab = savedInstanceState.getBoolean("is_japanese_tab", false);
+            japaneseSubTab = savedInstanceState.getInt("japanese_sub_tab", SUBTAB_VOCAB);
+        }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -182,6 +186,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean("is_japanese_tab", isJapaneseTab);
+        outState.putInt("japanese_sub_tab", japaneseSubTab);
+    }
+
+    @Override
     protected void onDestroy() {
         NaturalVoicePlayer.stop();
         super.onDestroy();
@@ -206,7 +217,7 @@ public class MainActivity extends AppCompatActivity {
 
         int activeBg = R.drawable.bg_tab_active_red;
         int activeText = 0xFFFFFFFF;
-        int inactiveText = 0xFF4B5563;
+        int inactiveText = ThemeManager.fg(this, 0xFF4B5563);
 
         subTabVocab.setBackgroundColor(0);
         subTabVocab.setTextColor(inactiveText);
@@ -248,7 +259,7 @@ public class MainActivity extends AppCompatActivity {
             tabEnglish.setBackgroundResource(R.drawable.bg_tab_active_blue);
             tabEnglish.setTextColor(0xFFFFFFFF);
             tabJapanese.setBackgroundColor(0x00000000);
-            tabJapanese.setTextColor(0xFF4B5563);
+            tabJapanese.setTextColor(ThemeManager.fg(tabJapanese.getContext(), 0xFF4B5563));
 
             if (layoutJapaneseSubTabs != null) layoutJapaneseSubTabs.setVisibility(View.GONE);
             if (tvHeaderTitle != null) tvHeaderTitle.setText("Lộ Trình Tiếng Anh");
@@ -261,7 +272,7 @@ public class MainActivity extends AppCompatActivity {
             tabJapanese.setBackgroundResource(R.drawable.bg_tab_active_red);
             tabJapanese.setTextColor(0xFFFFFFFF);
             tabEnglish.setBackgroundColor(0x00000000);
-            tabEnglish.setTextColor(0xFF4B5563);
+            tabEnglish.setTextColor(ThemeManager.fg(tabEnglish.getContext(), 0xFF4B5563));
 
             if (layoutJapaneseSubTabs != null) layoutJapaneseSubTabs.setVisibility(View.VISIBLE);
             if (btnCreateLesson != null) btnCreateLesson.setVisibility(View.GONE);
@@ -390,7 +401,7 @@ public class MainActivity extends AppCompatActivity {
         if (btnDailySentenceLockScreen != null) {
             boolean enabled = DailySentenceManager.isLockScreenEnabled(this);
             btnDailySentenceLockScreen.setText(enabled ? "🗣️ Câu hôm nay" : "🗣️ Câu hôm nay (Tắt)");
-            btnDailySentenceLockScreen.setTextColor(enabled ? 0xFF2563EB : 0xFF6B7280);
+            btnDailySentenceLockScreen.setTextColor(ThemeManager.fg(btnDailySentenceLockScreen.getContext(), enabled ? 0xFF2563EB : 0xFF6B7280));
         }
     }
 
@@ -460,7 +471,7 @@ public class MainActivity extends AppCompatActivity {
             card.setLayoutParams(cardParams);
             card.setRadius(dpToPx(16));
             card.setCardElevation(dpToPx(3));
-            card.setCardBackgroundColor(0xFFFFFFFF);
+            card.setCardBackgroundColor(ThemeManager.bg(card.getContext(), 0xFFFFFFFF));
 
             LinearLayout innerLayout = new LinearLayout(this);
             innerLayout.setOrientation(LinearLayout.HORIZONTAL);
@@ -475,11 +486,11 @@ public class MainActivity extends AppCompatActivity {
                 badge.setBackgroundResource(R.drawable.bg_badge_red);
                 int lNum = extractLessonNumber(lesson.title);
                 badge.setText(String.valueOf(lNum > 0 ? lNum : (i + 1)));
-                badge.setTextColor(0xFFDC2626);
+                badge.setTextColor(ThemeManager.fg(badge.getContext(), 0xFFDC2626));
             } else {
                 badge.setBackgroundResource(R.drawable.bg_badge_blue);
                 badge.setText(String.valueOf(i + 1));
-                badge.setTextColor(0xFF3B82F6);
+                badge.setTextColor(ThemeManager.fg(badge.getContext(), 0xFF3B82F6));
             }
             badge.setGravity(Gravity.CENTER);
             badge.setTextSize(17);
@@ -495,7 +506,7 @@ public class MainActivity extends AppCompatActivity {
 
             TextView tvTitle = new TextView(this);
             tvTitle.setText(lesson.title);
-            tvTitle.setTextColor(0xFF1F2937);
+            tvTitle.setTextColor(ThemeManager.fg(tvTitle.getContext(), 0xFF1F2937));
             tvTitle.setTextSize(16);
             tvTitle.setTypeface(null, android.graphics.Typeface.BOLD);
 
@@ -504,7 +515,7 @@ public class MainActivity extends AppCompatActivity {
                     ? lesson.description
                     : "Bài học từ vựng";
             tvDesc.setText(descText);
-            tvDesc.setTextColor(0xFF6B7280);
+            tvDesc.setTextColor(ThemeManager.fg(tvDesc.getContext(), 0xFF6B7280));
             tvDesc.setTextSize(13);
 
             textLayout.addView(tvTitle);
@@ -522,7 +533,8 @@ public class MainActivity extends AppCompatActivity {
             }
             tvProgress.setText(progressStr);
             tvProgress.setTextSize(12);
-            tvProgress.setTextColor(percent >= 100 ? 0xFF059669 : (percent > 0 ? (isJapaneseTab ? 0xFFDC2626 : 0xFF2563EB) : 0xFF9CA3AF));
+            tvProgress.setTextColor(ThemeManager.fg(tvProgress.getContext(),
+                    percent >= 100 ? 0xFF059669 : (percent > 0 ? (isJapaneseTab ? 0xFFDC2626 : 0xFF2563EB) : 0xFF9CA3AF)));
             LinearLayout.LayoutParams progressParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             progressParams.topMargin = dpToPx(4);
@@ -552,20 +564,20 @@ public class MainActivity extends AppCompatActivity {
             if (percent >= 100) {
                 tvRightBadge.setText("100% ✓");
                 tvRightBadge.setBackgroundResource(R.drawable.bg_badge_green);
-                tvRightBadge.setTextColor(0xFF065F46);
+                tvRightBadge.setTextColor(ThemeManager.fg(tvRightBadge.getContext(), 0xFF065F46));
             } else if (percent > 0) {
                 tvRightBadge.setText(percent + "%");
                 if (isJapaneseTab) {
                     tvRightBadge.setBackgroundResource(R.drawable.bg_badge_red);
-                    tvRightBadge.setTextColor(0xFFDC2626);
+                    tvRightBadge.setTextColor(ThemeManager.fg(tvRightBadge.getContext(), 0xFFDC2626));
                 } else {
                     tvRightBadge.setBackgroundResource(R.drawable.bg_badge_blue);
-                    tvRightBadge.setTextColor(0xFF2563EB);
+                    tvRightBadge.setTextColor(ThemeManager.fg(tvRightBadge.getContext(), 0xFF2563EB));
                 }
             } else {
                 tvRightBadge.setText("0%");
                 tvRightBadge.setBackgroundResource(R.drawable.bg_badge_gray);
-                tvRightBadge.setTextColor(0xFF6B7280);
+                tvRightBadge.setTextColor(ThemeManager.fg(tvRightBadge.getContext(), 0xFF6B7280));
             }
 
             innerLayout.addView(badge);
@@ -698,7 +710,7 @@ public class MainActivity extends AppCompatActivity {
                         chip.setTextSize(11);
                         chip.setTypeface(null, android.graphics.Typeface.BOLD);
                         chip.setGravity(Gravity.CENTER);
-                        chip.setTextColor(0xFF1E293B);
+                        chip.setTextColor(ThemeManager.fg(chip.getContext(), 0xFF1E293B));
                         chip.setBackgroundResource(R.drawable.bg_ime_candidate);
                         chip.setPadding(dpToPx(10), dpToPx(5), dpToPx(10), dpToPx(5));
                         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -759,7 +771,7 @@ public class MainActivity extends AppCompatActivity {
         card.setLayoutParams(cardParams);
         card.setRadius(dpToPx(16));
         card.setCardElevation(dpToPx(3));
-        card.setCardBackgroundColor(0xFFEFF6FF);
+        card.setCardBackgroundColor(ThemeManager.bg(card.getContext(), 0xFFEFF6FF));
 
         LinearLayout inner = new LinearLayout(this);
         inner.setOrientation(LinearLayout.VERTICAL);
@@ -773,7 +785,7 @@ public class MainActivity extends AppCompatActivity {
         TextView tvLabel = new TextView(this);
         String sourceTag = daily.fromAi ? " • ✨ AI" : "";
         tvLabel.setText("🗣️ Câu giao tiếp hôm nay (" + DailySentenceManager.getTodayDisplayDate() + ")" + sourceTag);
-        tvLabel.setTextColor(0xFF1D4ED8);
+        tvLabel.setTextColor(ThemeManager.fg(tvLabel.getContext(), 0xFF1D4ED8));
         tvLabel.setTextSize(12);
         tvLabel.setTypeface(null, android.graphics.Typeface.BOLD);
         LinearLayout.LayoutParams lpLabel = new LinearLayout.LayoutParams(
@@ -814,7 +826,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView tvEnglish = new TextView(this);
         tvEnglish.setText("\"" + daily.english + "\"");
-        tvEnglish.setTextColor(0xFF111827);
+        tvEnglish.setTextColor(ThemeManager.fg(tvEnglish.getContext(), 0xFF111827));
         tvEnglish.setTextSize(16);
         tvEnglish.setTypeface(null, android.graphics.Typeface.BOLD);
         LinearLayout.LayoutParams lpEn = new LinearLayout.LayoutParams(
@@ -825,7 +837,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView tvVietnamese = new TextView(this);
         tvVietnamese.setText("↳ " + daily.vietnamese);
-        tvVietnamese.setTextColor(0xFF374151);
+        tvVietnamese.setTextColor(ThemeManager.fg(tvVietnamese.getContext(), 0xFF374151));
         tvVietnamese.setTextSize(13);
         LinearLayout.LayoutParams lpVi = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -846,7 +858,7 @@ public class MainActivity extends AppCompatActivity {
             statusLine = "⏸ Đang tắt hiển thị màn hình khóa • Chạm để bật lại";
         }
         tvFooter.setText(tipPart + statusLine);
-        tvFooter.setTextColor(wallpaperOn ? 0xFF059669 : (lockOn ? 0xFF2563EB : 0xFF6B7280));
+        tvFooter.setTextColor(ThemeManager.fg(tvFooter.getContext(), wallpaperOn ? 0xFF059669 : (lockOn ? 0xFF2563EB : 0xFF6B7280)));
         tvFooter.setTextSize(11);
         LinearLayout.LayoutParams lpFoot = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -891,7 +903,7 @@ public class MainActivity extends AppCompatActivity {
         card.setLayoutParams(cardParams);
         card.setRadius(dpToPx(16));
         card.setCardElevation(dpToPx(3));
-        card.setCardBackgroundColor(0xFFECFDF5);
+        card.setCardBackgroundColor(ThemeManager.bg(card.getContext(), 0xFFECFDF5));
 
         LinearLayout inner = new LinearLayout(this);
         inner.setOrientation(LinearLayout.VERTICAL);
@@ -903,7 +915,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView tvTitle = new TextView(this);
         tvTitle.setText("🌱 Hệ sinh thái Tiếng Anh từ số 0");
-        tvTitle.setTextColor(0xFF065F46);
+        tvTitle.setTextColor(ThemeManager.fg(tvTitle.getContext(), 0xFF065F46));
         tvTitle.setTextSize(15);
         tvTitle.setTypeface(null, android.graphics.Typeface.BOLD);
         tvTitle.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -911,7 +923,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView tvPct = new TextView(this);
         tvPct.setText(overall + "% →");
-        tvPct.setTextColor(0xFF059669);
+        tvPct.setTextColor(ThemeManager.fg(tvPct.getContext(), 0xFF059669));
         tvPct.setTextSize(12);
         tvPct.setTypeface(null, android.graphics.Typeface.BOLD);
         tvPct.setBackgroundResource(R.drawable.bg_badge_green);
@@ -921,7 +933,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView tvSub = new TextView(this);
         tvSub.setText("3 Giai đoạn: 44 âm IPA (ghi âm so sánh) • 360 từ cơ bản • 12 mẫu câu • Shadowing ngắn • Phim phụ đề Anh");
-        tvSub.setTextColor(0xFF047857);
+        tvSub.setTextColor(ThemeManager.fg(tvSub.getContext(), 0xFF047857));
         tvSub.setTextSize(12);
         LinearLayout.LayoutParams lpSub = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -955,8 +967,8 @@ public class MainActivity extends AppCompatActivity {
         tv.setText(text);
         tv.setTextSize(11);
         tv.setTypeface(null, android.graphics.Typeface.BOLD);
-        tv.setTextColor(0xFF065F46);
-        tv.setBackgroundColor(0xFFFFFFFF);
+        tv.setTextColor(ThemeManager.fg(tv.getContext(), 0xFF065F46));
+        tv.setBackgroundColor(ThemeManager.bg(tv.getContext(), 0xFFFFFFFF));
         tv.setGravity(Gravity.CENTER);
         tv.setPadding(dpToPx(6), dpToPx(6), dpToPx(6), dpToPx(6));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);

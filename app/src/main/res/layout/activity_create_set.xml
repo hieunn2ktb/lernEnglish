@@ -3,7 +3,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F4F6">
+    android:background="@color/bg_screen">
 
     <!-- Header -->
     <RelativeLayout
@@ -63,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
                 android:hint="Chủ đề, chương, đơn vị"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -82,7 +82,7 @@
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
                 android:hint="Thêm mô tả..."
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="16sp"
                 android:visibility="gone" />
 
@@ -99,8 +99,8 @@
                 android:id="@+id/btnImport"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#FFFFFF"
-                android:textColor="#4F46E5"
+                android:backgroundTint="@color/surface_card"
+                android:textColor="@color/accent_indigo"
                 android:text="+ Nhập từ Word, Excel, Docs..."
                 android:textSize="12sp"
                 android:textAllCaps="false"
@@ -120,9 +120,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="64dp"
                 android:layout_marginTop="24dp"
-                android:backgroundTint="#FFFFFF"
+                android:backgroundTint="@color/surface_card"
                 android:text="+ HÃY THÊM MỘT THẺ"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 

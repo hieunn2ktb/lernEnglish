@@ -3,7 +3,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F4F6">
+    android:background="@color/bg_screen">
 
     <!-- Header -->
     <RelativeLayout
@@ -60,7 +60,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Tuyệt vời!"
-            android:textColor="#059669"
+            android:textColor="@color/accent_green"
             android:textSize="24sp"
             android:textStyle="bold" />
             
@@ -70,7 +70,7 @@
             android:layout_height="wrap_content"
             android:text="Thành tích: 12.4s"
             android:layout_marginTop="8dp"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_primary"
             android:textSize="18sp" />
             
         <Button

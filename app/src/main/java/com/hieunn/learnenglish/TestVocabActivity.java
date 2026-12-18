@@ -622,7 +622,7 @@ public class TestVocabActivity extends AppCompatActivity {
             if (answer != null && answer.equals(label.getText().toString())) {
                 card.setCardBackgroundColor(Color.parseColor("#DBEAFE"));
             } else {
-                card.setCardBackgroundColor(Color.WHITE);
+                card.setCardBackgroundColor(ThemeManager.bg(card.getContext(), 0xFFFFFFFF));
             }
         }
     }

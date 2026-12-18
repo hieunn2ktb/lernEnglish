@@ -320,7 +320,7 @@ public class LockScreenWallpaperActivity extends AppCompatActivity {
             tv.setTextColor(0xFFFFFFFF);
         } else {
             tv.setBackgroundResource(R.drawable.bg_card_rounded);
-            tv.setTextColor(0xFF4B5563);
+            tv.setTextColor(ThemeManager.fg(tv.getContext(), 0xFF4B5563));
         }
     }
 

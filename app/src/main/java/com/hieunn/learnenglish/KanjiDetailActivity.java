@@ -397,7 +397,7 @@ public class KanjiDetailActivity extends AppCompatActivity {
                 String input = etInput.getText().toString().trim();
                 if (input.isEmpty()) {
                     tvFeedback.setVisibility(View.VISIBLE);
-                    tvFeedback.setTextColor(0xFFEF4444);
+                    tvFeedback.setTextColor(ThemeManager.fg(tvFeedback.getContext(), 0xFFEF4444));
                     tvFeedback.setText("Vui lòng nhập câu trả lời");
                     return;
                 }
@@ -405,10 +405,10 @@ public class KanjiDetailActivity extends AppCompatActivity {
                 boolean isCorrect = checkWritingMatch(input, prompt);
                 tvFeedback.setVisibility(View.VISIBLE);
                 if (isCorrect) {
-                    tvFeedback.setTextColor(0xFF059669);
+                    tvFeedback.setTextColor(ThemeManager.fg(tvFeedback.getContext(), 0xFF059669));
                     tvFeedback.setText("✓ Chính xác! Rất tốt!");
                 } else {
-                    tvFeedback.setTextColor(0xFFEF4444);
+                    tvFeedback.setTextColor(ThemeManager.fg(tvFeedback.getContext(), 0xFFEF4444));
                     tvFeedback.setText("Chưa chính xác. Đáp án gợi ý: " + prompt);
                 }
             });

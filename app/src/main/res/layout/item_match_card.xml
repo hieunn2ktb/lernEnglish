@@ -7,7 +7,7 @@
     android:layout_margin="8dp"
     app:cardCornerRadius="8dp"
     app:cardElevation="2dp"
-    app:cardBackgroundColor="#FFFFFF"
+    app:cardBackgroundColor="@color/surface_card"
     android:foreground="?android:attr/selectableItemBackground">
 
     <TextView
@@ -17,7 +17,7 @@
         android:gravity="center"
         android:padding="8dp"
         android:text="Word"
-        android:textColor="#1F2937"
+        android:textColor="@color/text_primary"
         android:textSize="14sp"
         android:textStyle="bold" />
 

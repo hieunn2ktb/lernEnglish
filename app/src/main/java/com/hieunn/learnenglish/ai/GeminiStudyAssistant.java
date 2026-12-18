@@ -1,5 +1,7 @@
 package com.hieunn.learnenglish.ai;
 
+
+import com.hieunn.learnenglish.ThemeManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -372,11 +374,11 @@ public class GeminiStudyAssistant {
 
             if (isUser) {
                 tv.setBackgroundResource(R.drawable.bg_badge_blue);
-                tv.setTextColor(0xFF1E3A8A);
+                tv.setTextColor(ThemeManager.fg(tv.getContext(), 0xFF1E3A8A));
                 tv.setTypeface(null, Typeface.BOLD);
             } else {
-                tv.setBackgroundColor(0xFFFFFFFF);
-                tv.setTextColor(0xFF1F2937);
+                tv.setBackgroundColor(ThemeManager.bg(tv.getContext(), 0xFFFFFFFF));
+                tv.setTextColor(ThemeManager.fg(tv.getContext(), 0xFF1F2937));
                 tv.setOnLongClickListener(v -> {
                     ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
                     if (cm != null) {

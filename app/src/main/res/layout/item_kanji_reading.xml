@@ -6,7 +6,7 @@
     android:layout_marginBottom="10dp"
     app:cardCornerRadius="14dp"
     app:cardElevation="2dp"
-    app:cardBackgroundColor="@android:color/white">
+    app:cardBackgroundColor="@color/surface_card">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -34,7 +34,7 @@
             android:layout_marginStart="12dp"
             android:layout_marginEnd="8dp"
             android:text="Ａ: いま、何時ですか？ Ｂ: いま、一時三分です。"
-            android:textColor="#1E293B"
+            android:textColor="@color/text_primary"
             android:textSize="15sp"
             android:lineSpacingExtra="3dp" />
 

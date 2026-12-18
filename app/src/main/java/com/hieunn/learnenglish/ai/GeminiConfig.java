@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.text.InputType;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -19,6 +20,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 
 import com.hieunn.learnenglish.BuildConfig;
+import com.hieunn.learnenglish.R;
+import com.hieunn.learnenglish.ThemeManager;
 
 import org.json.JSONArray;
 
@@ -169,16 +172,102 @@ public class GeminiConfig {
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(pad, dpToPx(context, 12), pad, dpToPx(context, 8));
 
+        final AlertDialog[] dialogRef = new AlertDialog[1];
+
+        // ---- 1. Giao diện Sáng / Tối / Theo máy ----
+        TextView tvThemeTitle = new TextView(context);
+        tvThemeTitle.setText("🎨 Giao diện ứng dụng");
+        tvThemeTitle.setTextSize(14);
+        tvThemeTitle.setTypeface(null, android.graphics.Typeface.BOLD);
+        tvThemeTitle.setTextColor(ThemeManager.fg(context, 0xFF1F2937));
+        container.addView(tvThemeTitle);
+
+        TextView tvThemeSub = new TextView(context);
+        tvThemeSub.setText("Chuyển nhanh giữa giao diện Sáng, Tối hoặc tự động theo cài đặt điện thoại:");
+        tvThemeSub.setTextSize(12);
+        tvThemeSub.setTextColor(ThemeManager.fg(context, 0xFF6B7280));
+        LinearLayout.LayoutParams lpThemeSub = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpThemeSub.topMargin = dpToPx(context, 3);
+        tvThemeSub.setLayoutParams(lpThemeSub);
+        container.addView(tvThemeSub);
+
+        LinearLayout themeRow = new LinearLayout(context);
+        themeRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams lpThemeRow = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpThemeRow.topMargin = dpToPx(context, 8);
+        themeRow.setLayoutParams(lpThemeRow);
+
+        int currentThemeMode = ThemeManager.getThemeMode(context);
+        int[] themeModes = {ThemeManager.MODE_LIGHT, ThemeManager.MODE_DARK, ThemeManager.MODE_SYSTEM};
+        String[] themeLabels = {"☀️ Sáng", "🌙 Tối", "📱 Theo máy"};
+
+        for (int i = 0; i < themeModes.length; i++) {
+            final int mode = themeModes[i];
+            boolean selected = (mode == currentThemeMode);
+
+            TextView btnTheme = new TextView(context);
+            btnTheme.setText(themeLabels[i]);
+            btnTheme.setTextSize(13);
+            btnTheme.setTypeface(null, android.graphics.Typeface.BOLD);
+            btnTheme.setGravity(Gravity.CENTER);
+            btnTheme.setPadding(dpToPx(context, 8), dpToPx(context, 10), dpToPx(context, 8), dpToPx(context, 10));
+            btnTheme.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
+            btnTheme.setTextColor(selected ? 0xFFFFFFFF : ThemeManager.fg(context, 0xFF4B5563));
+
+            LinearLayout.LayoutParams lpBtn = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            if (i < themeModes.length - 1) lpBtn.rightMargin = dpToPx(context, 6);
+            btnTheme.setLayoutParams(lpBtn);
+
+            btnTheme.setOnClickListener(v -> {
+                if (ThemeManager.getThemeMode(context) == mode) return;
+                if (dialogRef[0] != null && dialogRef[0].isShowing()) {
+                    dialogRef[0].dismiss();
+                }
+                String msg = mode == ThemeManager.MODE_DARK
+                        ? "Đã chuyển sang giao diện Tối 🌙"
+                        : mode == ThemeManager.MODE_SYSTEM
+                            ? "Giao diện tự động theo điện thoại 📱"
+                            : "Đã chuyển sang giao diện Sáng ☀️";
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
+                ThemeManager.setThemeMode(context, mode);
+            });
+            themeRow.addView(btnTheme);
+        }
+        container.addView(themeRow);
+
+        View divider = new View(context);
+        divider.setBackgroundColor(ThemeManager.color(context, R.color.border_subtle));
+        LinearLayout.LayoutParams lpDiv = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dpToPx(context, 1));
+        lpDiv.topMargin = dpToPx(context, 14);
+        lpDiv.bottomMargin = dpToPx(context, 12);
+        divider.setLayoutParams(lpDiv);
+        container.addView(divider);
+
+        // ---- 2. Cài đặt Gemini AI ----
+        TextView tvAiHeader = new TextView(context);
+        tvAiHeader.setText("✨ Cài đặt Gemini AI & Giọng đọc");
+        tvAiHeader.setTextSize(14);
+        tvAiHeader.setTypeface(null, android.graphics.Typeface.BOLD);
+        tvAiHeader.setTextColor(ThemeManager.fg(context, 0xFF1F2937));
+        container.addView(tvAiHeader);
+
         TextView tvGuide = new TextView(context);
         tvGuide.setText("Nhập Gemini API Key miễn phí từ Google AI Studio (aistudio.google.com). Bấm \"Kiểm tra kết nối\" để app tự động tìm model khả dụng nhất cho key của bạn.");
         tvGuide.setTextSize(13);
-        tvGuide.setTextColor(0xFF4B5563);
+        tvGuide.setTextColor(ThemeManager.fg(tvGuide.getContext(), 0xFF4B5563));
+        LinearLayout.LayoutParams lpGuide = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpGuide.topMargin = dpToPx(context, 4);
+        tvGuide.setLayoutParams(lpGuide);
         container.addView(tvGuide);
 
         TextView tvKeyLabel = new TextView(context);
         tvKeyLabel.setText("Gemini API Key:");
         tvKeyLabel.setTextSize(13);
-        tvKeyLabel.setTextColor(0xFF1F2937);
+        tvKeyLabel.setTextColor(ThemeManager.fg(tvKeyLabel.getContext(), 0xFF1F2937));
         tvKeyLabel.setTypeface(null, android.graphics.Typeface.BOLD);
         LinearLayout.LayoutParams lpTop = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -212,7 +301,7 @@ public class GeminiConfig {
         TextView tvModelLabel = new TextView(context);
         tvModelLabel.setText("Model Gemini:");
         tvModelLabel.setTextSize(13);
-        tvModelLabel.setTextColor(0xFF1F2937);
+        tvModelLabel.setTextColor(ThemeManager.fg(tvModelLabel.getContext(), 0xFF1F2937));
         tvModelLabel.setTypeface(null, android.graphics.Typeface.BOLD);
         LinearLayout.LayoutParams lpModel = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -235,7 +324,7 @@ public class GeminiConfig {
         TextView tvVoiceLabel = new TextView(context);
         tvVoiceLabel.setText("Giọng đọc AI tự nhiên (giống người thật):");
         tvVoiceLabel.setTextSize(13);
-        tvVoiceLabel.setTextColor(0xFF1F2937);
+        tvVoiceLabel.setTextColor(ThemeManager.fg(tvVoiceLabel.getContext(), 0xFF1F2937));
         tvVoiceLabel.setTypeface(null, android.graphics.Typeface.BOLD);
         LinearLayout.LayoutParams lpVoice = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -303,12 +392,12 @@ public class GeminiConfig {
 
             if (keyToTest.isEmpty()) {
                 tvStatus.setVisibility(View.VISIBLE);
-                tvStatus.setTextColor(0xFFDC2626);
+                tvStatus.setTextColor(ThemeManager.fg(tvStatus.getContext(), 0xFFDC2626));
                 tvStatus.setText("Vui lòng nhập API Key trước khi kiểm tra.");
                 return;
             }
             tvStatus.setVisibility(View.VISIBLE);
-            tvStatus.setTextColor(0xFF2563EB);
+            tvStatus.setTextColor(ThemeManager.fg(tvStatus.getContext(), 0xFF2563EB));
             tvStatus.setText("Đang kiểm tra API Key & tìm model khả dụng...");
             btnTest.setEnabled(false);
 
@@ -326,7 +415,7 @@ public class GeminiConfig {
                             spModel.setSelection(newIdx);
                         }
                     }
-                    tvStatus.setTextColor(0xFF059669);
+                    tvStatus.setTextColor(ThemeManager.fg(tvStatus.getContext(), 0xFF059669));
                     tvStatus.setText("✓ Kết nối thành công với model: " + resolvedModel
                             + " (Tìm thấy " + spinnerModels.size() + " model khả dụng). Hãy bấm Lưu!");
                 }
@@ -334,7 +423,7 @@ public class GeminiConfig {
                 @Override
                 public void onError(String errorMessage) {
                     btnTest.setEnabled(true);
-                    tvStatus.setTextColor(0xFFDC2626);
+                    tvStatus.setTextColor(ThemeManager.fg(tvStatus.getContext(), 0xFFDC2626));
                     tvStatus.setText("✗ " + errorMessage);
                 }
             });
@@ -347,7 +436,7 @@ public class GeminiConfig {
         TextView tvQuotaSummary = new TextView(context);
         tvQuotaSummary.setText(GeminiQuotaTracker.getCompactSummary(context));
         tvQuotaSummary.setTextSize(12);
-        tvQuotaSummary.setTextColor(0xFF4B5563);
+        tvQuotaSummary.setTextColor(ThemeManager.fg(tvQuotaSummary.getContext(), 0xFF4B5563));
         LinearLayout.LayoutParams lpQs = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpQs.topMargin = dpToPx(context, 12);
@@ -368,10 +457,10 @@ public class GeminiConfig {
         ScrollView scrollView = new ScrollView(context);
         scrollView.addView(container);
 
-        new AlertDialog.Builder(context)
-                .setTitle("✨ Cài đặt Gemini AI")
+        AlertDialog dialog = new AlertDialog.Builder(context)
+                .setTitle("⚙️ Cài đặt Ứng dụng & AI")
                 .setView(scrollView)
-                .setPositiveButton("Lưu", (dialog, which) -> {
+                .setPositiveButton("Lưu", (d, which) -> {
                     String key = GeminiApiClient.sanitizeApiKey(etApiKey.getText().toString());
                     String selectedModel = spinnerModels.isEmpty()
                             ? DEFAULT_MODEL
@@ -384,7 +473,9 @@ public class GeminiConfig {
                     if (onSaved != null) onSaved.run();
                 })
                 .setNegativeButton("Đóng", null)
-                .show();
+                .create();
+        dialogRef[0] = dialog;
+        dialog.show();
     }
 
     private static int dpToPx(Context context, int dp) {

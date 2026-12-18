@@ -4,14 +4,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F4F6"
+    android:background="@color/bg_screen"
     android:orientation="vertical">
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -25,7 +25,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Quay lại"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:layout_width="0dp"
@@ -33,7 +33,7 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:text="📦 360 Từ Vựng Cơ Bản"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_primary"
             android:textSize="17sp"
             android:textStyle="bold" />
 
@@ -47,7 +47,7 @@
             android:paddingEnd="10dp"
             android:paddingBottom="4dp"
             android:text="0 / 360"
-            android:textColor="#059669"
+            android:textColor="@color/accent_green"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -56,7 +56,7 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:paddingStart="12dp"
         android:paddingTop="8dp"
         android:paddingEnd="12dp"
@@ -74,7 +74,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -103,7 +103,7 @@
             android:background="@drawable/bg_card_rounded"
             android:gravity="center"
             android:text="🧠 Trắc nghiệm chủ đề"
-            android:textColor="#4B5563"
+            android:textColor="@color/text_secondary"
             android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>

@@ -5,13 +5,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F8FAFC">
+    android:background="@color/surface_subtle">
 
     <!-- Top App Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:gravity="center_vertical"
         android:elevation="3dp"
         android:paddingStart="12dp"
@@ -23,7 +23,7 @@
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#1E293B" />
+            app:tint="@color/text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -43,7 +43,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Bài 1 – Ngữ pháp tiếng Nhật"
-                    android:textColor="#0F172A"
+                    android:textColor="@color/text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold" />
 
@@ -58,7 +58,7 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:text="N5"
-                    android:textColor="#2563EB"
+                    android:textColor="@color/accent_blue"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -68,7 +68,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Minna no Nihongo (Bài 1 / 50)"
-                android:textColor="#64748B"
+                android:textColor="@color/text_muted"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -78,7 +78,7 @@
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_speaker"
-            app:tint="#2563EB" />
+            app:tint="@color/accent_blue" />
     </LinearLayout>
 
     <!-- Scrollable Content -->
@@ -101,7 +101,7 @@
                 android:layout_marginBottom="18dp"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="3dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -120,7 +120,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Tiến độ học tập"
-                            android:textColor="#0F172A"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -129,7 +129,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0/7"
-                            android:textColor="#2563EB"
+                            android:textColor="@color/accent_blue"
                             android:textSize="17sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -169,7 +169,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="4dp"
                 android:text="Bài 1: Cấu trúc câu khẳng định, phủ định và nghi vấn"
-                android:textColor="#1E293B"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -179,7 +179,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:text="N5 • 7 mẫu ngữ pháp"
-                android:textColor="#64748B"
+                android:textColor="@color/text_muted"
                 android:textSize="13sp" />
 
             <!-- Points Section Header -->
@@ -188,7 +188,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:text="Danh sách bài học ngữ pháp"
-                android:textColor="#334155"
+                android:textColor="@color/text_secondary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -211,7 +211,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="#FEF2F2">
+                app:cardBackgroundColor="@color/surface_tint_red_soft">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -230,7 +230,7 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_check"
-                            app:tint="#DC2626" />
+                            app:tint="@color/accent_red" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -244,7 +244,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Bài tập Kaite Oboeru (文法)"
-                            android:textColor="#991B1B"
+                            android:textColor="@color/accent_red_dark"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -262,7 +262,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Làm bài →"
-                        android:textColor="#DC2626"
+                        android:textColor="@color/accent_red"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -282,7 +282,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="#F0FDF4">
+                app:cardBackgroundColor="@color/surface_tint_green">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -301,7 +301,7 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_check"
-                            app:tint="#16A34A" />
+                            app:tint="@color/accent_green" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -315,7 +315,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Kiểm tra tổng hợp cả bài"
-                            android:textColor="#166534"
+                            android:textColor="@color/accent_green_dark"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -333,7 +333,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Làm ngay →"
-                        android:textColor="#16A34A"
+                        android:textColor="@color/accent_green"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -353,7 +353,7 @@
                 android:foreground="?attr/selectableItemBackground"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="#EFF6FF">
+                app:cardBackgroundColor="@color/surface_tint_blue">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -372,7 +372,7 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_headphones"
-                            app:tint="#1D4ED8" />
+                            app:tint="@color/accent_blue_dark" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -386,7 +386,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Luyện nghe Choukai (聴解タスク)"
-                            android:textColor="#1E3A8A"
+                            android:textColor="@color/accent_blue_dark"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -396,7 +396,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Nghe hội thoại, làm bài tập &amp; xem script"
-                            android:textColor="#2563EB"
+                            android:textColor="@color/accent_blue"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -404,7 +404,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Luyện nghe →"
-                        android:textColor="#2563EB"
+                        android:textColor="@color/accent_blue"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -420,7 +420,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="8dp"
         android:orientation="horizontal"
         android:paddingStart="16dp"

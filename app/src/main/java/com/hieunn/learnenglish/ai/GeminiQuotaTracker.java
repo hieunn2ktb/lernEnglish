@@ -1,5 +1,7 @@
 package com.hieunn.learnenglish.ai;
 
+
+import com.hieunn.learnenglish.ThemeManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -470,7 +472,7 @@ public class GeminiQuotaTracker {
         TextView tvExplain = new TextView(context);
         tvExplain.setText("Theo dõi số lượt gọi Gemini trong 60 giây qua (RPM), trong ngày (RPD) và kiểm tra trực tiếp xem giọng AI hay Chat có đang bị giới hạn 429 hay không.");
         tvExplain.setTextSize(12);
-        tvExplain.setTextColor(0xFF4B5563);
+        tvExplain.setTextColor(ThemeManager.fg(tvExplain.getContext(), 0xFF4B5563));
         root.addView(tvExplain);
 
         // TTS Card
@@ -491,7 +493,7 @@ public class GeminiQuotaTracker {
         TextView tvRef = new TextView(context);
         tvRef.setText("ℹ️ Gói miễn phí Google AI Studio thường giới hạn: Giọng AI TTS khoảng 3–10 lượt/phút (và giới hạn theo ngày), Gemini Flash Chat khoảng 10–15 lượt/phút. Các từ đã gen giọng được lưu vĩnh viễn trên máy nên phát lại sẽ tốn 0 lượt!");
         tvRef.setTextSize(11);
-        tvRef.setTextColor(0xFF6B7280);
+        tvRef.setTextColor(ThemeManager.fg(tvRef.getContext(), 0xFF6B7280));
         LinearLayout.LayoutParams lpRef = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpRef.topMargin = dpToPx(context, 10);
@@ -531,7 +533,7 @@ public class GeminiQuotaTracker {
         tvLogHeader.setText("🕒 Lịch sử gọi API gần đây");
         tvLogHeader.setTextSize(13);
         tvLogHeader.setTypeface(null, Typeface.BOLD);
-        tvLogHeader.setTextColor(0xFF1F2937);
+        tvLogHeader.setTextColor(ThemeManager.fg(tvLogHeader.getContext(), 0xFF1F2937));
         LinearLayout.LayoutParams lpLh = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpLh.topMargin = dpToPx(context, 14);
@@ -541,7 +543,7 @@ public class GeminiQuotaTracker {
 
         TextView tvLogs = new TextView(context);
         tvLogs.setTextSize(11);
-        tvLogs.setTextColor(0xFF374151);
+        tvLogs.setTextColor(ThemeManager.fg(tvLogs.getContext(), 0xFF374151));
         root.addView(tvLogs);
 
         Runnable refreshUi = () -> {
@@ -594,9 +596,9 @@ public class GeminiQuotaTracker {
             btnProbe.setEnabled(false);
             btnProbe.setText("Đang kiểm tra...");
             tvTtsStatus.setText("Trạng thái: Đang kiểm tra giọng AI trực tiếp...");
-            tvTtsStatus.setTextColor(0xFF2563EB);
+            tvTtsStatus.setTextColor(ThemeManager.fg(tvTtsStatus.getContext(), 0xFF2563EB));
             tvChatStatus.setText("Trạng thái: Đang kiểm tra Gemini Chat...");
-            tvChatStatus.setTextColor(0xFF2563EB);
+            tvChatStatus.setTextColor(ThemeManager.fg(tvChatStatus.getContext(), 0xFF2563EB));
 
             probeLiveQuota(context, result -> {
                 btnProbe.setEnabled(true);
@@ -638,7 +640,7 @@ public class GeminiQuotaTracker {
     private static LinearLayout buildMetricCard(Context context) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundColor(0xFFF3F4F6);
+        card.setBackgroundColor(ThemeManager.bg(card.getContext(), 0xFFF3F4F6));
         int p = dpToPx(context, 12);
         card.setPadding(p, p, p, p);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -661,7 +663,7 @@ public class GeminiQuotaTracker {
     private static TextView addBodyLine(Context context, LinearLayout parent) {
         TextView tv = new TextView(context);
         tv.setTextSize(12);
-        tv.setTextColor(0xFF374151);
+        tv.setTextColor(ThemeManager.fg(tv.getContext(), 0xFF374151));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dpToPx(context, 3);

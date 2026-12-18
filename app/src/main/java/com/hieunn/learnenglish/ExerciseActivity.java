@@ -282,7 +282,8 @@ public class ExerciseActivity extends AppCompatActivity {
 
         String[] items = new String[]{
                 "Luyện lại từ đầu",
-                "Chế độ học (Hiện tại: " + modeDesc + ")"
+                "Chế độ học (Hiện tại: " + modeDesc + ")",
+                "🎨 Giao diện (Hiện tại: " + ThemeManager.getModeLabel(ThemeManager.getThemeMode(this)) + ")"
         };
 
         new AlertDialog.Builder(this)
@@ -292,6 +293,8 @@ public class ExerciseActivity extends AppCompatActivity {
                         restartPractice(true);
                     } else if (which == 1) {
                         showSelectModeDialog();
+                    } else if (which == 2) {
+                        ThemeManager.showThemePickerDialog(this);
                     }
                 })
                 .setNegativeButton("Đóng", null)
@@ -488,9 +491,9 @@ public class ExerciseActivity extends AppCompatActivity {
 
         if (isCorrect) {
             sessionCorrect++;
-            etWriteAnswer.setBackgroundColor(0xFFD1FAE5);
+            etWriteAnswer.setBackgroundColor(ThemeManager.bg(etWriteAnswer.getContext(), 0xFFD1FAE5));
             tvWriteFeedback.setText("Chính xác! 🎉");
-            tvWriteFeedback.setTextColor(0xFF065F46);
+            tvWriteFeedback.setTextColor(ThemeManager.fg(tvWriteFeedback.getContext(), 0xFF065F46));
 
             speakText(fullSentence);
             onCorrectAnswer(true);
@@ -499,9 +502,9 @@ public class ExerciseActivity extends AppCompatActivity {
             btnCheckAnswer.setText("Tiếp tục →");
         } else {
             sessionWrong++;
-            etWriteAnswer.setBackgroundColor(0xFFFEE2E2);
+            etWriteAnswer.setBackgroundColor(ThemeManager.bg(etWriteAnswer.getContext(), 0xFFFEE2E2));
             tvWriteFeedback.setText("Chưa đúng. Đáp án đúng là:\n" + correct);
-            tvWriteFeedback.setTextColor(0xFF991B1B);
+            tvWriteFeedback.setTextColor(ThemeManager.fg(tvWriteFeedback.getContext(), 0xFF991B1B));
 
             speakText(fullSentence);
             onWrongAnswer();

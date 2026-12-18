@@ -235,9 +235,9 @@ public class VocabQuizActivity extends AppCompatActivity {
                         icons[idx].setImageResource(R.drawable.ic_check);
                         icons[idx].setColorFilter(0xFF10B981);
 
-                        feedbackCard.setCardBackgroundColor(0xFFF0FDF4);
+                        feedbackCard.setCardBackgroundColor(ThemeManager.bg(feedbackCard.getContext(), 0xFFF0FDF4));
                         feedbackTitle.setText("Tuyệt vời!");
-                        feedbackTitle.setTextColor(0xFF059669);
+                        feedbackTitle.setTextColor(ThemeManager.fg(feedbackTitle.getContext(), 0xFF059669));
                 } else {
                         wrongCount++;
                         cards[idx].setCardBackgroundColor(0xFFFEE2E2);
@@ -250,9 +250,9 @@ public class VocabQuizActivity extends AppCompatActivity {
                         icons[correctPosition].setImageResource(R.drawable.ic_check);
                         icons[correctPosition].setColorFilter(0xFF10B981);
 
-                        feedbackCard.setCardBackgroundColor(0xFFFEF2F2);
+                        feedbackCard.setCardBackgroundColor(ThemeManager.bg(feedbackCard.getContext(), 0xFFFEF2F2));
                         feedbackTitle.setText("Chưa đúng!");
-                        feedbackTitle.setTextColor(0xFFDC2626);
+                        feedbackTitle.setTextColor(ThemeManager.fg(feedbackTitle.getContext(), 0xFFDC2626));
                 }
 
                 String[] q = quizData[currentQuestion];

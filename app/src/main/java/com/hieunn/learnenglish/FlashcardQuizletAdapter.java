@@ -39,7 +39,7 @@ public class FlashcardQuizletAdapter extends RecyclerView.Adapter<FlashcardQuizl
         final boolean[] showingMeaning = {false};
 
         holder.tvWord.setText(item.getEnglishWord());
-        holder.tvWord.setTextColor(0xFF1F2937);
+        holder.tvWord.setTextColor(ThemeManager.fg(holder.tvWord.getContext(), 0xFF1F2937));
 
         if (item.isJapanese()) {
             holder.layoutExampleBox.setVisibility(View.GONE);
@@ -52,7 +52,7 @@ public class FlashcardQuizletAdapter extends RecyclerView.Adapter<FlashcardQuizl
             showingMeaning[0] = !showingMeaning[0];
             if (showingMeaning[0]) {
                 holder.tvWord.setText(item.getVietnameseMeaning());
-                holder.tvWord.setTextColor(0xFF374151);
+                holder.tvWord.setTextColor(ThemeManager.fg(holder.tvWord.getContext(), 0xFF374151));
                 if (!item.isJapanese()) {
                     EnglishExampleManager.ExampleSentence ex = EnglishExampleManager.getExample(ctx, item.getEnglishWord());
                     if (ex != null && !ex.vietnamese.isEmpty()) {
@@ -61,7 +61,7 @@ public class FlashcardQuizletAdapter extends RecyclerView.Adapter<FlashcardQuizl
                 }
             } else {
                 holder.tvWord.setText(item.getEnglishWord());
-                holder.tvWord.setTextColor(0xFF1F2937);
+                holder.tvWord.setTextColor(ThemeManager.fg(holder.tvWord.getContext(), 0xFF1F2937));
                 if (!item.isJapanese()) {
                     holder.tvExampleVi.setVisibility(View.GONE);
                 }

@@ -6,7 +6,7 @@
     android:layout_marginBottom="12dp"
     app:cardCornerRadius="16dp"
     app:cardElevation="1dp"
-    app:cardBackgroundColor="#F8FAFC">
+    app:cardBackgroundColor="@color/surface_subtle">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -27,7 +27,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Ví dụ 1"
-                android:textColor="#2563EB"
+                android:textColor="@color/accent_blue"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -38,7 +38,7 @@
                 android:background="@drawable/bg_badge_blue"
                 android:src="@drawable/ic_speaker"
                 android:padding="8dp"
-                app:tint="#2563EB" />
+                app:tint="@color/accent_blue" />
         </LinearLayout>
 
         <!-- Japanese Sentence -->
@@ -48,7 +48,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="わたしは たなかです。"
-            android:textColor="#0F172A"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -59,7 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Watashi wa Tanaka desu."
-            android:textColor="#475569"
+            android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
         <!-- Divider -->
@@ -68,7 +68,7 @@
             android:layout_height="1dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:background="#E2E8F0" />
+            android:background="@color/border_subtle" />
 
         <!-- Vietnamese Translation -->
         <TextView
@@ -76,7 +76,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Tôi là Tanaka."
-            android:textColor="#1E293B"
+            android:textColor="@color/text_primary"
             android:textSize="15sp" />
 
     </LinearLayout>

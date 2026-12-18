@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:cardBackgroundColor="#FFFFFF"
+    app:cardBackgroundColor="@color/surface_card"
     app:cardCornerRadius="24dp"
     app:cardElevation="8dp">
 
@@ -26,7 +26,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Hello"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="42sp"
                 android:textStyle="bold" />
 
@@ -36,7 +36,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="/həˈloʊ/"
-                android:textColor="#9CA3AF"
+                android:textColor="@color/text_hint"
                 android:textSize="18sp" />
 
 
@@ -53,7 +53,7 @@
                 android:paddingTop="6dp"
                 android:paddingBottom="6dp"
                 android:text="Verb"
-                android:textColor="#059669"
+                android:textColor="@color/accent_green"
                 android:textSize="14sp" />
 
             <!-- Vietnamese meaning (hidden by default) -->
@@ -74,7 +74,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="#EEF2FF"
+                android:background="@color/surface_tint_indigo"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="12dp"
@@ -85,7 +85,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="#1E3A8A"
+                    android:textColor="@color/accent_blue_dark"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     android:lineSpacingExtra="2dp" />
@@ -96,7 +96,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="center"
-                    android:textColor="#4B5563"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp"
                     android:visibility="gone" />
 
@@ -111,7 +111,7 @@
                     android:paddingEnd="10dp"
                     android:paddingBottom="4dp"
                     android:text="🔊 Nghe cả câu"
-                    android:textColor="#2563EB"
+                    android:textColor="@color/accent_blue"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -125,7 +125,7 @@
             android:layout_alignParentBottom="true"
             android:layout_centerHorizontal="true"
             android:text="Tap to see definition"
-            android:textColor="#9CA3AF"
+            android:textColor="@color/text_hint"
             android:textSize="14sp" />
     </RelativeLayout>
 

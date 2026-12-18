@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Surfaces (Dark Mode - Deep Slate) -->
+    <color name="bg_screen">#0F172A</color>
+    <color name="surface_card">#1E293B</color>
+    <color name="surface_subtle">#162032</color>
+    <color name="surface_elevated">#263349</color>
+    <color name="surface_tab_container">#0B1220</color>
+    <color name="border_subtle">#334155</color>
+    <color name="border_strong">#475569</color>
+
+    <!-- Text & Icons (Dark Mode - High Contrast) -->
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="text_hint">#64748B</color>
+    <color name="icon_primary">#F1F5F9</color>
+    <color name="icon_secondary">#CBD5E1</color>
+    <color name="icon_muted">#94A3B8</color>
+
+    <!-- Tinted Surfaces & Badges (Dark Mode - Rich Tints) -->
+    <color name="surface_badge_gray">#334155</color>
+    <color name="surface_badge_blue">#1E3A5F</color>
+    <color name="surface_tint_blue">#172554</color>
+    <color name="surface_tint_indigo">#1E1B4B</color>
+    <color name="border_indigo_soft">#4338CA</color>
+    <color name="surface_tint_green">#063529</color>
+    <color name="surface_tint_mint">#065F46</color>
+    <color name="surface_tint_amber">#3B2306</color>
+    <color name="surface_tint_amber_strong">#451A03</color>
+    <color name="border_amber_soft">#92400E</color>
+    <color name="surface_tint_red">#4C1115</color>
+    <color name="surface_tint_red_soft">#3B1216</color>
+    <color name="surface_tint_purple">#2E1065</color>
+
+    <!-- Semantic Accents (Dark Mode - Bright & Legible) -->
+    <color name="accent_blue">#60A5FA</color>
+    <color name="accent_blue_dark">#93C5FD</color>
+    <color name="accent_indigo">#818CF8</color>
+    <color name="accent_green">#34D399</color>
+    <color name="accent_green_dark">#6EE7B7</color>
+    <color name="accent_amber">#FBBF24</color>
+    <color name="accent_amber_dark">#FDE68A</color>
+    <color name="accent_red">#F87171</color>
+    <color name="accent_red_dark">#FCA5A5</color>
+    <color name="accent_purple">#A78BFA</color>
+</resources>

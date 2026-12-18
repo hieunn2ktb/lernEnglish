@@ -304,7 +304,7 @@ public class AiSpeakingActivity extends AppCompatActivity {
         boolean enabled = GeminiConfig.isAutoSpeakEnabled(this);
         btnAutoSpeak.setText(enabled ? "🔊 Tự đọc: Bật" : "🔇 Tự đọc: Tắt");
         btnAutoSpeak.setBackgroundResource(enabled ? R.drawable.bg_badge_blue : R.drawable.bg_badge_gray);
-        btnAutoSpeak.setTextColor(enabled ? 0xFF2563EB : 0xFF6B7280);
+        btnAutoSpeak.setTextColor(ThemeManager.fg(btnAutoSpeak.getContext(), enabled ? 0xFF2563EB : 0xFF6B7280));
     }
 
     private void setupTopics() {
@@ -335,7 +335,7 @@ public class AiSpeakingActivity extends AppCompatActivity {
             chip.setTypeface(null, android.graphics.Typeface.BOLD);
             boolean selected = topic.equals(currentTopic);
             chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-            chip.setTextColor(selected ? 0xFFFFFFFF : 0xFF4B5563);
+            chip.setTextColor(ThemeManager.fg(chip.getContext(), selected ? 0xFFFFFFFF : 0xFF4B5563));
             int pH = (int) (12 * density);
             int pV = (int) (6 * density);
             chip.setPadding(pH, pV, pH, pV);
@@ -401,9 +401,9 @@ public class AiSpeakingActivity extends AppCompatActivity {
     private void updateLanguageUI() {
         boolean isEn = "en".equals(currentLang);
         btnLangEn.setBackgroundResource(isEn ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-        btnLangEn.setTextColor(isEn ? 0xFFFFFFFF : 0xFF4B5563);
+        btnLangEn.setTextColor(ThemeManager.fg(btnLangEn.getContext(), isEn ? 0xFFFFFFFF : 0xFF4B5563));
         btnLangJa.setBackgroundResource(!isEn ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-        btnLangJa.setTextColor(!isEn ? 0xFFFFFFFF : 0xFF4B5563);
+        btnLangJa.setTextColor(ThemeManager.fg(btnLangJa.getContext(), !isEn ? 0xFFFFFFFF : 0xFF4B5563));
     }
 
     private void initTts() {
@@ -879,7 +879,7 @@ public class AiSpeakingActivity extends AppCompatActivity {
             chip.setTextSize(12);
             chip.setTypeface(null, android.graphics.Typeface.BOLD);
             chip.setBackgroundResource(used ? R.drawable.bg_badge_green : R.drawable.bg_badge_blue);
-            chip.setTextColor(used ? 0xFF065F46 : 0xFF3730A3);
+            chip.setTextColor(ThemeManager.fg(chip.getContext(), used ? 0xFF065F46 : 0xFF3730A3));
             chip.setPadding(pH, pV, pH, pV);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);

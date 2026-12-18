@@ -206,13 +206,15 @@ public class LearnVocabActivity extends AppCompatActivity {
     // ======================== SETTINGS DIALOG ========================
 
     private void showSettingsDialog() {
+        String themeLabel = "🎨 Giao diện (Hiện tại: " + ThemeManager.getModeLabel(ThemeManager.getThemeMode(this)) + ")";
         String[] items;
         if (starredWords.isEmpty()) {
-            items = new String[]{"Học lại từ đầu"};
+            items = new String[]{"Học lại từ đầu", themeLabel};
         } else {
             items = new String[]{
                     "Học lại từ đầu",
-                    starOnlyMode ? "Học tất cả từ" : "Chỉ học từ gắn ⭐"
+                    starOnlyMode ? "Học tất cả từ" : "Chỉ học từ gắn ⭐",
+                    themeLabel
             };
         }
 
@@ -221,9 +223,11 @@ public class LearnVocabActivity extends AppCompatActivity {
                 .setItems(items, (dialog, which) -> {
                     if (which == 0) {
                         restartLearn();
-                    } else if (which == 1) {
+                    } else if (!starredWords.isEmpty() && which == 1) {
                         starOnlyMode = !starOnlyMode;
                         restartLearn();
+                    } else {
+                        ThemeManager.showThemePickerDialog(this);
                     }
                 })
                 .setNegativeButton("Đóng", null)
@@ -650,7 +654,7 @@ public class LearnVocabActivity extends AppCompatActivity {
         if (VocabItem.isAnswerMatching(answer, currentWord.getEnglishWord(), currentWord.getPhonetic())) {
             sessionCorrect++;
             tvWriteFeedback.setText("Chính xác!");
-            tvWriteFeedback.setTextColor(0xFF065F46);
+            tvWriteFeedback.setTextColor(ThemeManager.fg(tvWriteFeedback.getContext(), 0xFF065F46));
             boolean hasExample = showExampleSentence(true);
             speakCurrentWord();
 
@@ -670,7 +674,7 @@ public class LearnVocabActivity extends AppCompatActivity {
                 feedback += " [" + currentWord.getPhonetic() + "]";
             }
             tvWriteFeedback.setText(feedback);
-            tvWriteFeedback.setTextColor(0xFF991B1B);
+            tvWriteFeedback.setTextColor(ThemeManager.fg(tvWriteFeedback.getContext(), 0xFF991B1B));
             showExampleSentence(true);
             speakCurrentWord();
 

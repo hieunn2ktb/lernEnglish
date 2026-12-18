@@ -323,9 +323,9 @@ public class AiWritingActivity extends AppCompatActivity {
     private void updateLanguageUI() {
         boolean isEn = "en".equals(currentLang);
         btnLangEn.setBackgroundResource(isEn ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-        btnLangEn.setTextColor(isEn ? 0xFFFFFFFF : 0xFF4B5563);
+        btnLangEn.setTextColor(ThemeManager.fg(btnLangEn.getContext(), isEn ? 0xFFFFFFFF : 0xFF4B5563));
         btnLangJa.setBackgroundResource(!isEn ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-        btnLangJa.setTextColor(!isEn ? 0xFFFFFFFF : 0xFF4B5563);
+        btnLangJa.setTextColor(ThemeManager.fg(btnLangJa.getContext(), !isEn ? 0xFFFFFFFF : 0xFF4B5563));
 
         etWriting.setHint(isEn
                 ? "Nhập bài viết tiếng Anh của bạn tại đây..."
@@ -357,7 +357,7 @@ public class AiWritingActivity extends AppCompatActivity {
 
     private void styleModeChip(TextView chip, boolean selected) {
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-        chip.setTextColor(selected ? 0xFFFFFFFF : 0xFF4B5563);
+        chip.setTextColor(ThemeManager.fg(chip.getContext(), selected ? 0xFFFFFFFF : 0xFF4B5563));
     }
 
     private void loadDefaultPrompt() {
@@ -612,13 +612,13 @@ public class AiWritingActivity extends AppCompatActivity {
         tvOverallScore.setText(scoreText);
         if (overall >= 8.0) {
             tvOverallScore.setBackgroundResource(R.drawable.bg_badge_green);
-            tvOverallScore.setTextColor(0xFF065F46);
+            tvOverallScore.setTextColor(ThemeManager.fg(tvOverallScore.getContext(), 0xFF065F46));
         } else if (overall >= 6.0) {
             tvOverallScore.setBackgroundResource(R.drawable.bg_badge_blue);
-            tvOverallScore.setTextColor(0xFF1D4ED8);
+            tvOverallScore.setTextColor(ThemeManager.fg(tvOverallScore.getContext(), 0xFF1D4ED8));
         } else {
             tvOverallScore.setBackgroundResource(R.drawable.bg_badge_red);
-            tvOverallScore.setTextColor(0xFFDC2626);
+            tvOverallScore.setTextColor(ThemeManager.fg(tvOverallScore.getContext(), 0xFFDC2626));
         }
 
         tvScoreGrammar.setText("Ngữ pháp\n" + grammar + "/10");
@@ -633,7 +633,7 @@ public class AiWritingActivity extends AppCompatActivity {
         if (corrections == null || corrections.length() == 0) {
             TextView tvPerfect = new TextView(this);
             tvPerfect.setText("✅ Tuyệt vời! Không phát hiện lỗi ngữ pháp nghiêm trọng nào.");
-            tvPerfect.setTextColor(0xFF065F46);
+            tvPerfect.setTextColor(ThemeManager.fg(tvPerfect.getContext(), 0xFF065F46));
             tvPerfect.setTextSize(13);
             tvPerfect.setBackgroundResource(R.drawable.bg_badge_mint);
             int pad = (int) (10 * density);
@@ -660,14 +660,14 @@ public class AiWritingActivity extends AppCompatActivity {
                 if (!orig.isEmpty()) {
                     TextView tvOrig = new TextView(this);
                     tvOrig.setText("❌ " + orig);
-                    tvOrig.setTextColor(0xFFB91C1C);
+                    tvOrig.setTextColor(ThemeManager.fg(tvOrig.getContext(), 0xFFB91C1C));
                     tvOrig.setTextSize(13);
                     box.addView(tvOrig);
                 }
                 if (!corr.isEmpty()) {
                     TextView tvCorr = new TextView(this);
                     tvCorr.setText("✅ " + corr);
-                    tvCorr.setTextColor(0xFF047857);
+                    tvCorr.setTextColor(ThemeManager.fg(tvCorr.getContext(), 0xFF047857));
                     tvCorr.setTextSize(13);
                     tvCorr.setTypeface(null, android.graphics.Typeface.BOLD);
                     box.addView(tvCorr);
@@ -829,7 +829,7 @@ public class AiWritingActivity extends AppCompatActivity {
             chip.setTextSize(12);
             chip.setTypeface(null, android.graphics.Typeface.BOLD);
             chip.setBackgroundResource(used ? R.drawable.bg_badge_green : R.drawable.bg_badge_blue);
-            chip.setTextColor(used ? 0xFF065F46 : 0xFF1D4ED8);
+            chip.setTextColor(ThemeManager.fg(chip.getContext(), used ? 0xFF065F46 : 0xFF1D4ED8));
             chip.setPadding(pH, pV, pH, pV);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);

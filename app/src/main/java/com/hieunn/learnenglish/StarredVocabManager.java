@@ -269,7 +269,7 @@ public class StarredVocabManager {
                 ? "Chưa có từ nào được gắn sao ⭐.\nHãy bấm biểu tượng ngôi sao ở từ bạn chưa biết để từ đó hiện cùng câu giao tiếp hằng ngày trên màn hình khóa!"
                 : "Hiện có " + list.size() + " từ đã gắn sao (hiển thị chung với câu giao tiếp hằng ngày trên màn hình khóa). Tự động đổi từ mỗi 30 phút hoặc bấm trực tiếp trên màn hình khóa.");
         tvHint.setTextSize(12);
-        tvHint.setTextColor(0xFF4B5563);
+        tvHint.setTextColor(ThemeManager.fg(tvHint.getContext(), 0xFF4B5563));
         LinearLayout.LayoutParams lpHint = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpHint.topMargin = pad / 2;

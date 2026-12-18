@@ -1,5 +1,7 @@
 package com.hieunn.learnenglish.beginner;
 
+
+import com.hieunn.learnenglish.ThemeManager;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.net.Uri;
@@ -219,7 +221,7 @@ public class BeginnerRoadmapActivity extends AppCompatActivity {
 
         TextView tvDesc = new TextView(this);
         tvDesc.setText(desc);
-        tvDesc.setTextColor(0xFF4B5563);
+        tvDesc.setTextColor(ThemeManager.fg(tvDesc.getContext(), 0xFF4B5563));
         tvDesc.setTextSize(12);
         LinearLayout.LayoutParams lpD = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -257,14 +259,14 @@ public class BeginnerRoadmapActivity extends AppCompatActivity {
 
         TextView tvTitle = new TextView(this);
         tvTitle.setText(title);
-        tvTitle.setTextColor(0xFF111827);
+        tvTitle.setTextColor(ThemeManager.fg(tvTitle.getContext(), 0xFF111827));
         tvTitle.setTextSize(15);
         tvTitle.setTypeface(null, Typeface.BOLD);
         info.addView(tvTitle);
 
         TextView tvSub = new TextView(this);
         tvSub.setText(subtitle);
-        tvSub.setTextColor(0xFF6B7280);
+        tvSub.setTextColor(ThemeManager.fg(tvSub.getContext(), 0xFF6B7280));
         tvSub.setTextSize(12);
         LinearLayout.LayoutParams lpSub = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -282,7 +284,7 @@ public class BeginnerRoadmapActivity extends AppCompatActivity {
 
         TextView tvCount = new TextView(this);
         tvCount.setText(countText + " (" + percent + "%)");
-        tvCount.setTextColor(percent >= 100 ? 0xFF059669 : accentColor);
+        tvCount.setTextColor(ThemeManager.fg(tvCount.getContext(), percent >= 100 ? 0xFF059669 : accentColor));
         tvCount.setTextSize(12);
         tvCount.setTypeface(null, Typeface.BOLD);
         LinearLayout.LayoutParams lpC = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -335,7 +337,7 @@ public class BeginnerRoadmapActivity extends AppCompatActivity {
 
         TextView tvH = new TextView(this);
         tvH.setText(header);
-        tvH.setTextColor(0xFF1F2937);
+        tvH.setTextColor(ThemeManager.fg(tvH.getContext(), 0xFF1F2937));
         tvH.setTextSize(14);
         tvH.setTypeface(null, Typeface.BOLD);
         box.addView(tvH);
@@ -360,14 +362,14 @@ public class BeginnerRoadmapActivity extends AppCompatActivity {
 
             TextView tvTitle = new TextView(this);
             tvTitle.setText(item.title);
-            tvTitle.setTextColor(0xFF111827);
+            tvTitle.setTextColor(ThemeManager.fg(tvTitle.getContext(), 0xFF111827));
             tvTitle.setTextSize(14);
             tvTitle.setTypeface(null, Typeface.BOLD);
             txt.addView(tvTitle);
 
             TextView tvDesc = new TextView(this);
             tvDesc.setText(item.desc);
-            tvDesc.setTextColor(0xFF6B7280);
+            tvDesc.setTextColor(ThemeManager.fg(tvDesc.getContext(), 0xFF6B7280));
             tvDesc.setTextSize(12);
             txt.addView(tvDesc);
             row.addView(txt);
@@ -378,7 +380,7 @@ public class BeginnerRoadmapActivity extends AppCompatActivity {
                 btnCheck.setText(done ? "✓ Đã xem" : "Đánh dấu");
                 btnCheck.setTextSize(11);
                 btnCheck.setTypeface(null, Typeface.BOLD);
-                btnCheck.setTextColor(done ? 0xFF059669 : 0xFF6B7280);
+                btnCheck.setTextColor(ThemeManager.fg(btnCheck.getContext(), done ? 0xFF059669 : 0xFF6B7280));
                 btnCheck.setBackgroundResource(done ? R.drawable.bg_badge_green : R.drawable.bg_badge_gray);
                 btnCheck.setPadding(dp(8), dp(5), dp(8), dp(5));
                 btnCheck.setOnClickListener(v -> {
@@ -391,7 +393,7 @@ public class BeginnerRoadmapActivity extends AppCompatActivity {
                 tvOpen.setText("Mở ↗");
                 tvOpen.setTextSize(12);
                 tvOpen.setTypeface(null, Typeface.BOLD);
-                tvOpen.setTextColor(0xFF2563EB);
+                tvOpen.setTextColor(ThemeManager.fg(tvOpen.getContext(), 0xFF2563EB));
                 row.addView(tvOpen);
             }
 
@@ -420,7 +422,7 @@ public class BeginnerRoadmapActivity extends AppCompatActivity {
         card.setLayoutParams(lp);
         card.setRadius(dp(16));
         card.setCardElevation(dp(2));
-        card.setCardBackgroundColor(bgColor);
+        card.setCardBackgroundColor(ThemeManager.bg(this, bgColor));
         return card;
     }
 

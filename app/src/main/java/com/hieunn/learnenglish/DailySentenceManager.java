@@ -503,13 +503,13 @@ public class DailySentenceManager {
 
         TextView tvMeta = new TextView(activity);
         tvMeta.setTextSize(11);
-        tvMeta.setTextColor(0xFF2563EB);
+        tvMeta.setTextColor(ThemeManager.fg(tvMeta.getContext(), 0xFF2563EB));
         tvMeta.setTypeface(null, Typeface.BOLD);
         card.addView(tvMeta);
 
         TextView tvEnglish = new TextView(activity);
         tvEnglish.setTextSize(19);
-        tvEnglish.setTextColor(0xFF111827);
+        tvEnglish.setTextColor(ThemeManager.fg(tvEnglish.getContext(), 0xFF111827));
         tvEnglish.setTypeface(null, Typeface.BOLD);
         LinearLayout.LayoutParams lpEn = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -519,7 +519,7 @@ public class DailySentenceManager {
 
         TextView tvVietnamese = new TextView(activity);
         tvVietnamese.setTextSize(15);
-        tvVietnamese.setTextColor(0xFF374151);
+        tvVietnamese.setTextColor(ThemeManager.fg(tvVietnamese.getContext(), 0xFF374151));
         LinearLayout.LayoutParams lpVi = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpVi.topMargin = dpToPx(activity, 4);
@@ -528,7 +528,7 @@ public class DailySentenceManager {
 
         TextView tvTip = new TextView(activity);
         tvTip.setTextSize(12);
-        tvTip.setTextColor(0xFF4B5563);
+        tvTip.setTextColor(ThemeManager.fg(tvTip.getContext(), 0xFF4B5563));
         LinearLayout.LayoutParams lpTip = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpTip.topMargin = dpToPx(activity, 8);
@@ -601,7 +601,7 @@ public class DailySentenceManager {
         TextView tvHint = new TextView(activity);
         tvHint.setText("Mỗi ngày hệ thống tự động tạo 1 câu giao tiếp mới và hiển thị chung với từ vựng gắn sao ⭐ ngay trên màn hình khóa để bạn mở máy là học luôn cả 2.");
         tvHint.setTextSize(12);
-        tvHint.setTextColor(0xFF6B7280);
+        tvHint.setTextColor(ThemeManager.fg(tvHint.getContext(), 0xFF6B7280));
         LinearLayout.LayoutParams lpHint = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpHint.topMargin = dpToPx(activity, 6);
@@ -613,7 +613,7 @@ public class DailySentenceManager {
         tvHistoryHeader.setText("🕒 Các câu gần đây");
         tvHistoryHeader.setTextSize(13);
         tvHistoryHeader.setTypeface(null, Typeface.BOLD);
-        tvHistoryHeader.setTextColor(0xFF1F2937);
+        tvHistoryHeader.setTextColor(ThemeManager.fg(tvHistoryHeader.getContext(), 0xFF1F2937));
         LinearLayout.LayoutParams lpHistHeader = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpHistHeader.topMargin = dpToPx(activity, 14);
@@ -653,7 +653,7 @@ public class DailySentenceManager {
                         : "";
                 row.setText("• " + datePrefix + h.english + "\n   " + h.vietnamese);
                 row.setTextSize(12);
-                row.setTextColor(0xFF4B5563);
+                row.setTextColor(ThemeManager.fg(row.getContext(), 0xFF4B5563));
                 row.setPadding(0, dpToPx(activity, 4), 0, dpToPx(activity, 4));
                 historyContainer.addView(row);
                 shown++;

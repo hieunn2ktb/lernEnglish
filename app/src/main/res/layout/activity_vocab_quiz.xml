@@ -6,14 +6,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F3F4F6"
+    android:background="@color/bg_screen"
     tools:context=".VocabQuizActivity">
 
     <!-- Header -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="2dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp">
@@ -26,7 +26,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:id="@+id/tvQuestionCount"
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:text="Question 1 of 9"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -48,7 +48,7 @@
             android:contentDescription="Close"
             android:src="@drawable/ic_close"
             android:scaleType="centerInside"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
     </RelativeLayout>
 
     <!-- Progress Bar -->
@@ -81,7 +81,7 @@
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
                 android:text="I am"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
@@ -93,7 +93,7 @@
                 android:layout_marginTop="8dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="1dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -108,7 +108,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Option A"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                         <TextView
@@ -117,7 +117,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Description"
-                            android:textColor="#9CA3AF"
+                            android:textColor="@color/text_hint"
                             android:textSize="13sp" />
                     </LinearLayout>
                     <ImageView
@@ -138,7 +138,7 @@
                 android:layout_marginTop="8dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="1dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -153,7 +153,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Option B"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                         <TextView
@@ -162,7 +162,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Description"
-                            android:textColor="#9CA3AF"
+                            android:textColor="@color/text_hint"
                             android:textSize="13sp" />
                     </LinearLayout>
                     <ImageView
@@ -183,7 +183,7 @@
                 android:layout_marginTop="8dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="1dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -198,7 +198,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Option C"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                         <TextView
@@ -207,7 +207,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Description"
-                            android:textColor="#9CA3AF"
+                            android:textColor="@color/text_hint"
                             android:textSize="13sp" />
                     </LinearLayout>
                     <ImageView
@@ -228,7 +228,7 @@
                 android:layout_marginTop="8dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="1dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -243,7 +243,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Option D"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                         <TextView
@@ -252,7 +252,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Description"
-                            android:textColor="#9CA3AF"
+                            android:textColor="@color/text_hint"
                             android:textSize="13sp" />
                     </LinearLayout>
                     <ImageView
@@ -274,7 +274,7 @@
                 android:visibility="gone"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="#F0FDF4">
+                app:cardBackgroundColor="@color/surface_tint_green">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -305,7 +305,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Excellent!"
-                            android:textColor="#059669"
+                            android:textColor="@color/accent_green"
                             android:textSize="18sp"
                             android:textStyle="bold" />
 
@@ -315,7 +315,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text=""
-                            android:textColor="#6B7280"
+                            android:textColor="@color/text_muted"
                             android:textSize="14sp" />
                     </LinearLayout>
                 </LinearLayout>

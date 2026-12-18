@@ -262,11 +262,11 @@ public class DayActivity extends AppCompatActivity {
             if (watched) {
                 tvBadgeVideo.setText("Đã xem ✓");
                 tvBadgeVideo.setBackgroundResource(R.drawable.bg_badge_green);
-                tvBadgeVideo.setTextColor(0xFF065F46);
+                tvBadgeVideo.setTextColor(ThemeManager.fg(tvBadgeVideo.getContext(), 0xFF065F46));
             } else {
                 tvBadgeVideo.setText("Chưa xem");
                 tvBadgeVideo.setBackgroundResource(R.drawable.bg_badge_gray);
-                tvBadgeVideo.setTextColor(0xFF6B7280);
+                tvBadgeVideo.setTextColor(ThemeManager.fg(tvBadgeVideo.getContext(), 0xFF6B7280));
             }
         }
     }
@@ -313,15 +313,15 @@ public class DayActivity extends AppCompatActivity {
                     if (vocabPercent >= 100) {
                         tvBadgeVocab.setText("Đã xong ✓");
                         tvBadgeVocab.setBackgroundResource(R.drawable.bg_badge_green);
-                        tvBadgeVocab.setTextColor(0xFF065F46);
+                        tvBadgeVocab.setTextColor(ThemeManager.fg(tvBadgeVocab.getContext(), 0xFF065F46));
                     } else if (vocabPercent > 0 || vocabMastered > 0 || vocabLearning > 0) {
                         tvBadgeVocab.setText("Đang học (" + vocabPercent + "%)");
                         tvBadgeVocab.setBackgroundResource(R.drawable.bg_badge_blue);
-                        tvBadgeVocab.setTextColor(0xFF2563EB);
+                        tvBadgeVocab.setTextColor(ThemeManager.fg(tvBadgeVocab.getContext(), 0xFF2563EB));
                     } else {
                         tvBadgeVocab.setText("Chưa học");
                         tvBadgeVocab.setBackgroundResource(R.drawable.bg_badge_gray);
-                        tvBadgeVocab.setTextColor(0xFF6B7280);
+                        tvBadgeVocab.setTextColor(ThemeManager.fg(tvBadgeVocab.getContext(), 0xFF6B7280));
                     }
                 }
 
@@ -376,15 +376,15 @@ public class DayActivity extends AppCompatActivity {
                     if (grammarPercent >= 100) {
                         tvBadgeGrammar.setText("Đã xong ✓");
                         tvBadgeGrammar.setBackgroundResource(R.drawable.bg_badge_green);
-                        tvBadgeGrammar.setTextColor(0xFF065F46);
+                        tvBadgeGrammar.setTextColor(ThemeManager.fg(tvBadgeGrammar.getContext(), 0xFF065F46));
                     } else if (grammarPercent > 0 || grammarMastered > 0) {
                         tvBadgeGrammar.setText("Đang học (" + grammarPercent + "%)");
                         tvBadgeGrammar.setBackgroundResource(R.drawable.bg_badge_blue);
-                        tvBadgeGrammar.setTextColor(0xFF2563EB);
+                        tvBadgeGrammar.setTextColor(ThemeManager.fg(tvBadgeGrammar.getContext(), 0xFF2563EB));
                     } else {
                         tvBadgeGrammar.setText("Chưa học");
                         tvBadgeGrammar.setBackgroundResource(R.drawable.bg_badge_gray);
-                        tvBadgeGrammar.setTextColor(0xFF6B7280);
+                        tvBadgeGrammar.setTextColor(ThemeManager.fg(tvBadgeGrammar.getContext(), 0xFF6B7280));
                     }
                 }
 
@@ -422,11 +422,11 @@ public class DayActivity extends AppCompatActivity {
             if (dayPercent >= 100) {
                 tvBadgeSummary.setText("Hoàn thành xuất sắc ✓");
                 tvBadgeSummary.setBackgroundResource(R.drawable.bg_badge_green);
-                tvBadgeSummary.setTextColor(0xFF065F46);
+                tvBadgeSummary.setTextColor(ThemeManager.fg(tvBadgeSummary.getContext(), 0xFF065F46));
             } else {
                 tvBadgeSummary.setText("Chưa đạt (Cần 100%)");
                 tvBadgeSummary.setBackgroundResource(R.drawable.bg_badge_gray);
-                tvBadgeSummary.setTextColor(0xFF6B7280);
+                tvBadgeSummary.setTextColor(ThemeManager.fg(tvBadgeSummary.getContext(), 0xFF6B7280));
             }
         }
         if (tvSummaryDesc != null) {

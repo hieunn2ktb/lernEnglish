@@ -244,11 +244,11 @@ public class MatchVocabActivity extends AppCompatActivity {
             } else {
                 holder.cardView.setVisibility(View.VISIBLE);
                 if (card.isWrong) {
-                    holder.cardView.setCardBackgroundColor(0xFFFEE2E2); // Red
+                    holder.cardView.setCardBackgroundColor(ThemeManager.bg(holder.cardView.getContext(), 0xFFFEE2E2)); // Red
                 } else if (card.isSelected) {
-                    holder.cardView.setCardBackgroundColor(0xFFDBEAFE); // Blue
+                    holder.cardView.setCardBackgroundColor(ThemeManager.bg(holder.cardView.getContext(), 0xFFDBEAFE)); // Blue
                 } else {
-                    holder.cardView.setCardBackgroundColor(0xFFFFFFFF); // White
+                    holder.cardView.setCardBackgroundColor(ThemeManager.bg(holder.cardView.getContext(), 0xFFFFFFFF)); // White
                 }
             }
 

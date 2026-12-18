@@ -303,12 +303,12 @@ public class KanjiTestActivity extends AppCompatActivity {
     }
 
     private void resetOptionCard(CardView card, TextView badge, TextView text, int num) {
-        card.setCardBackgroundColor(0xFFFFFFFF);
+        card.setCardBackgroundColor(ThemeManager.bg(card.getContext(), 0xFFFFFFFF));
         card.setClickable(true);
         badge.setBackgroundResource(R.drawable.bg_badge_gray);
-        badge.setTextColor(0xFF475569);
+        badge.setTextColor(ThemeManager.fg(badge.getContext(), 0xFF475569));
         badge.setText(String.valueOf(num));
-        text.setTextColor(0xFF1E293B);
+        text.setTextColor(ThemeManager.fg(text.getContext(), 0xFF1E293B));
     }
 
     private void onOptionSelected(int selectedIndexZeroBased) {
@@ -352,11 +352,11 @@ public class KanjiTestActivity extends AppCompatActivity {
         layoutBottomFeedback.setVisibility(View.VISIBLE);
         if (isCorrect) {
             tvFeedbackMessage.setText("Chính xác! 🎉");
-            tvFeedbackMessage.setTextColor(0xFF059669);
+            tvFeedbackMessage.setTextColor(ThemeManager.fg(tvFeedbackMessage.getContext(), 0xFF059669));
         } else {
             String correctText = q.getCorrectOptionText();
             tvFeedbackMessage.setText("Chưa chính xác! Đáp án đúng: " + correctText);
-            tvFeedbackMessage.setTextColor(0xFFEF4444);
+            tvFeedbackMessage.setTextColor(ThemeManager.fg(tvFeedbackMessage.getContext(), 0xFFEF4444));
         }
 
         if (currentQuestionIndex == questions.size() - 1) {

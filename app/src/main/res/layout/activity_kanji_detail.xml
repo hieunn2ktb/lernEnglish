@@ -5,13 +5,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F8FAFC">
+    android:background="@color/surface_subtle">
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:gravity="center_vertical"
         android:elevation="2dp"
         android:paddingStart="12dp"
@@ -23,7 +23,7 @@
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_arrow_back"
-            android:tint="#1F2937" />
+            android:tint="@color/text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -37,7 +37,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Bài 1: Chữ số (1 - 7)"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold"
                 android:singleLine="true"
@@ -48,7 +48,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="7 chữ Kanji"
-                android:textColor="#64748B"
+                android:textColor="@color/text_muted"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -85,7 +85,7 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:paddingTop="8dp"
@@ -118,7 +118,7 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:text="📋 Danh sách Kanji"
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:paddingStart="14dp"
@@ -131,7 +131,7 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:text="📖 Đọc câu"
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:paddingStart="14dp"
@@ -144,7 +144,7 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:text="✍️ Luyện viết"
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:paddingStart="14dp"
@@ -180,7 +180,7 @@
                 android:layout_height="340dp"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="6dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
 
                 <!-- Front Side: Kanji Character -->
                 <LinearLayout
@@ -207,7 +207,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="一"
-                        android:textColor="#1E293B"
+                        android:textColor="@color/text_primary"
                         android:textSize="100sp"
                         android:textStyle="bold" />
 
@@ -254,7 +254,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="一"
-                                android:textColor="#1E293B"
+                                android:textColor="@color/text_primary"
                                 android:textSize="36sp"
                                 android:textStyle="bold" />
 
@@ -285,7 +285,7 @@
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
-                            android:background="#E2E8F0"
+                            android:background="@color/border_subtle"
                             android:layout_marginTop="8dp"
                             android:layout_marginBottom="12dp" />
 
@@ -293,7 +293,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Âm Kun (Kunyomi):"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_muted"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -302,7 +302,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="ひと"
-                            android:textColor="#0F172A"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             android:layout_marginBottom="8dp" />
@@ -311,7 +311,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Âm On (Onyomi):"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_muted"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -320,7 +320,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="イチ"
-                            android:textColor="#0F172A"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             android:layout_marginBottom="12dp" />
@@ -329,7 +329,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Từ ghép minh họa:"
-                            android:textColor="#64748B"
+                            android:textColor="@color/text_muted"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -338,7 +338,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="一人で, 一つ, 一日, 一生懸命"
-                            android:textColor="#334155"
+                            android:textColor="@color/text_secondary"
                             android:textSize="15sp"
                             android:lineSpacingExtra="4dp" />
                     </LinearLayout>
@@ -358,10 +358,10 @@
                     android:layout_width="120dp"
                     android:layout_height="48dp"
                     android:text="← Trước"
-                    android:textColor="#475569"
+                    android:textColor="@color/text_secondary"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:backgroundTint="#E2E8F0"
+                    android:backgroundTint="@color/border_subtle"
                     android:layout_marginEnd="16dp" />
 
                 <Button

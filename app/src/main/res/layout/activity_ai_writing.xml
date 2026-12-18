@@ -6,14 +6,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F3F4F6"
+    android:background="@color/bg_screen"
     tools:context=".AiWritingActivity">
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -27,7 +27,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Quay lại"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -40,7 +40,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="✍️ Luyện Viết AI Gemini"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -49,7 +49,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Chấm điểm, sửa lỗi ngữ pháp &amp; nâng cấp câu"
-                android:textColor="#6B7280"
+                android:textColor="@color/text_muted"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -62,7 +62,7 @@
             android:paddingStart="9dp"
             android:paddingEnd="9dp"
             android:text="+ Mới"
-            android:textColor="#047857"
+            android:textColor="@color/accent_green_dark"
             android:textSize="12sp"
             android:textStyle="bold"
             android:layout_marginEnd="4dp" />
@@ -76,7 +76,7 @@
             android:paddingStart="9dp"
             android:paddingEnd="9dp"
             android:text="Lịch sử"
-            android:textColor="#374151"
+            android:textColor="@color/text_secondary"
             android:textSize="12sp"
             android:textStyle="bold"
             android:layout_marginEnd="2dp" />
@@ -88,14 +88,14 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Cài đặt Gemini"
             android:src="@drawable/ic_settings"
-            app:tint="#4B5563" />
+            app:tint="@color/text_secondary" />
     </LinearLayout>
 
     <!-- Language & Level Controls -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
@@ -126,7 +126,7 @@
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
             android:text="🇯🇵 Nhật"
-            android:textColor="#4B5563"
+            android:textColor="@color/text_secondary"
             android:textSize="12sp"
             android:textStyle="bold"
             android:layout_marginEnd="8dp" />
@@ -142,7 +142,7 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:scrollbars="none"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
@@ -178,7 +178,7 @@
                 android:paddingEnd="12dp"
                 android:paddingBottom="6dp"
                 android:text="🔄 Luyện dịch câu"
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:layout_marginEnd="8dp" />
@@ -193,7 +193,7 @@
                 android:paddingEnd="12dp"
                 android:paddingBottom="6dp"
                 android:text="📄 Viết tự do &amp; Sửa lỗi"
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -204,7 +204,7 @@
         android:id="@+id/layoutWritingVocabBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#ECFDF5"
+        android:background="@color/surface_tint_green"
         android:orientation="vertical"
         android:paddingStart="12dp"
         android:paddingTop="6dp"
@@ -217,7 +217,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="📚 Từ mới bài học đã dùng: 0/0 (chạm để chèn vào bài)"
-            android:textColor="#065F46"
+            android:textColor="@color/accent_green_dark"
             android:textSize="11sp"
             android:textStyle="bold"
             android:layout_marginBottom="5dp" />
@@ -240,7 +240,7 @@
         android:id="@+id/bannerApiKey"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FEF3C7"
+        android:background="@color/surface_tint_amber_strong"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="10dp"
@@ -251,7 +251,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="⚠️ Chưa cài đặt Gemini API Key. Chạm để nhập key miễn phí từ Google AI Studio."
-            android:textColor="#92400E"
+            android:textColor="@color/accent_amber_dark"
             android:textSize="12sp" />
 
         <TextView
@@ -288,7 +288,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp">
 
@@ -310,7 +310,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="🎯 ĐỀ BÀI LUYỆN VIẾT"
-                            android:textColor="#059669"
+                            android:textColor="@color/accent_green"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -324,7 +324,7 @@
                             android:paddingEnd="10dp"
                             android:paddingBottom="5dp"
                             android:text="✨ Tạo đề mới"
-                            android:textColor="#047857"
+                            android:textColor="@color/accent_green_dark"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -334,7 +334,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold"
                         android:lineSpacingExtra="3dp" />
@@ -344,9 +344,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:background="#F0FDF4"
+                        android:background="@color/surface_tint_green"
                         android:padding="8dp"
-                        android:textColor="#065F46"
+                        android:textColor="@color/accent_green_dark"
                         android:textSize="12sp"
                         android:lineSpacingExtra="2dp"
                         android:visibility="gone" />
@@ -358,7 +358,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp">
 
@@ -380,7 +380,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Bài viết của bạn"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -389,7 +389,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0 từ"
-                            android:textColor="#6B7280"
+                            android:textColor="@color/text_muted"
                             android:textSize="12sp"
                             android:layout_marginEnd="10dp" />
 
@@ -398,7 +398,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Xóa"
-                            android:textColor="#DC2626"
+                            android:textColor="@color/accent_red"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -414,8 +414,8 @@
                         android:minLines="5"
                         android:maxLines="12"
                         android:padding="12dp"
-                        android:textColor="#1F2937"
-                        android:textColorHint="#9CA3AF"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_hint"
                         android:textSize="15sp"
                         android:lineSpacingExtra="3dp" />
 
@@ -452,7 +452,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Gemini đang chấm bài chi tiết..."
-                            android:textColor="#059669"
+                            android:textColor="@color/accent_green"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -466,7 +466,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="#FFFFFF"
+                app:cardBackgroundColor="@color/surface_card"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="3dp">
 
@@ -488,7 +488,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="📊 Kết quả chấm bài AI"
-                            android:textColor="#1F2937"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -502,7 +502,7 @@
                             android:paddingEnd="12dp"
                             android:paddingBottom="5dp"
                             android:text="8.5 / 10"
-                            android:textColor="#065F46"
+                            android:textColor="@color/accent_green_dark"
                             android:textSize="15sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -520,11 +520,11 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
-                            android:background="#F3F4F6"
+                            android:background="@color/bg_screen"
                             android:gravity="center"
                             android:padding="8dp"
                             android:text="Ngữ pháp\n8/10"
-                            android:textColor="#374151"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -534,11 +534,11 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
-                            android:background="#F3F4F6"
+                            android:background="@color/bg_screen"
                             android:gravity="center"
                             android:padding="8dp"
                             android:text="Từ vựng\n8/10"
-                            android:textColor="#374151"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -547,11 +547,11 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:background="#F3F4F6"
+                            android:background="@color/bg_screen"
                             android:gravity="center"
                             android:padding="8dp"
                             android:text="Tự nhiên\n8/10"
-                            android:textColor="#374151"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -562,7 +562,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="💬 Nhận xét tổng quan"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -571,7 +571,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="#374151"
+                        android:textColor="@color/text_secondary"
                         android:textSize="14sp"
                         android:lineSpacingExtra="3dp" />
 
@@ -581,7 +581,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="🔍 Các lỗi &amp; Cách sửa chi tiết"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -605,7 +605,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="✨ Bản viết lại tự nhiên hơn"
-                            android:textColor="#059669"
+                            android:textColor="@color/accent_green"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -619,7 +619,7 @@
                             android:paddingEnd="8dp"
                             android:paddingBottom="3dp"
                             android:text="🔊 Nghe"
-                            android:textColor="#2563EB"
+                            android:textColor="@color/accent_blue"
                             android:textSize="11sp"
                             android:textStyle="bold"
                             android:layout_marginEnd="6dp" />
@@ -634,7 +634,7 @@
                             android:paddingEnd="8dp"
                             android:paddingBottom="3dp"
                             android:text="📋 Copy"
-                            android:textColor="#374151"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -644,9 +644,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:background="#ECFDF5"
+                        android:background="@color/surface_tint_green"
                         android:padding="12dp"
-                        android:textColor="#065F46"
+                        android:textColor="@color/accent_green_dark"
                         android:textSize="14sp"
                         android:lineSpacingExtra="3dp" />
 
@@ -657,7 +657,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="📚 Từ vựng &amp; Cấu trúc hay nên ghi nhớ"
-                        android:textColor="#1F2937"
+                        android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:visibility="gone" />
@@ -667,7 +667,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="#4B5563"
+                        android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:lineSpacingExtra="3dp"
                         android:visibility="gone" />

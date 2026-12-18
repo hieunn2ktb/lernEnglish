@@ -53,7 +53,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="✨ Gemini Tutor"
-                android:textColor="#4F46E5"
+                android:textColor="@color/accent_indigo"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
@@ -76,7 +76,7 @@
                     android:paddingEnd="8dp"
                     android:paddingBottom="3dp"
                     android:text="🔊 Nghe"
-                    android:textColor="#2563EB"
+                    android:textColor="@color/accent_blue"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:layout_marginEnd="6dp" />
@@ -91,7 +91,7 @@
                     android:paddingEnd="8dp"
                     android:paddingBottom="3dp"
                     android:text="🐢 Chậm"
-                    android:textColor="#4B5563"
+                    android:textColor="@color/text_secondary"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:layout_marginEnd="6dp" />
@@ -106,7 +106,7 @@
                     android:paddingEnd="8dp"
                     android:paddingBottom="3dp"
                     android:text="Dịch"
-                    android:textColor="#047857"
+                    android:textColor="@color/accent_green_dark"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:layout_marginEnd="6dp" />
@@ -121,7 +121,7 @@
                     android:paddingEnd="8dp"
                     android:paddingBottom="3dp"
                     android:text="💡 Gợi ý"
-                    android:textColor="#B45309"
+                    android:textColor="@color/accent_amber_dark"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -132,7 +132,7 @@
                 android:id="@+id/tvAiText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:lineSpacingExtra="3dp" />
 
@@ -142,9 +142,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#F3F4F6"
+                android:background="@color/bg_screen"
                 android:padding="8dp"
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:visibility="gone" />
 
@@ -163,7 +163,7 @@
                     android:id="@+id/tvFeedback"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#92400E"
+                    android:textColor="@color/accent_amber_dark"
                     android:textSize="13sp"
                     android:lineSpacingExtra="2dp" />
 
@@ -172,7 +172,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
-                    android:textColor="#065F46"
+                    android:textColor="@color/accent_green_dark"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -191,7 +191,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="💡 Gợi ý câu trả lời (chạm để điền / đọc theo):"
-                    android:textColor="#6B7280"
+                    android:textColor="@color/text_muted"
                     android:textSize="11sp"
                     android:layout_marginBottom="4dp" />
 

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F4F6"
+    android:background="@color/bg_screen"
     tools:context=".UnitDetailActivity">
 
     <!-- Header -->
@@ -13,7 +13,7 @@
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="2dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp">
@@ -25,7 +25,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:id="@+id/btnAiExplainCard"
@@ -51,7 +51,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_star_outline"
-            app:tint="#1F2937" />
+            app:tint="@color/text_primary" />
     </RelativeLayout>
 
     <!-- Bottom Button -->
@@ -98,7 +98,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="8dp"
                 android:text="1 / 1"
-                android:textColor="#9CA3AF"
+                android:textColor="@color/text_hint"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -110,7 +110,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="16dp"
                 android:text="Unit"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
@@ -121,7 +121,7 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="8dp"
                 android:text="0 thuật ngữ"
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="16sp" />
 
             <!-- Options Grid (thẻ ghi nhớ, học, kiểm tra) -->
@@ -141,7 +141,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:text="Thẻ ghi nhớ"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -154,7 +154,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:text="Học"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -167,7 +167,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:text="Viết"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -180,7 +180,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:text="Ghép thẻ"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
                 <TextView
@@ -192,7 +192,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:text="Kiểm tra"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -219,7 +219,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:text="✍️ Bài tập Kaite Oboeru"
-                    android:textColor="#DC2626"
+                    android:textColor="@color/accent_red"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -233,7 +233,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:text="🎧 Luyện nghe Choukai"
-                    android:textColor="#2563EB"
+                    android:textColor="@color/accent_blue"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -248,7 +248,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:text="✨ AI Tạo truyện ngắn ôn từ vựng"
-                    android:textColor="#4F46E5"
+                    android:textColor="@color/accent_indigo"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -313,7 +313,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Thẻ"
-                    android:textColor="#1F2937"
+                    android:textColor="@color/text_primary"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -321,7 +321,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Thứ tự gốc"
-                    android:textColor="#4B5563"
+                    android:textColor="@color/text_secondary"
                     android:textSize="16sp" />
             </LinearLayout>
 

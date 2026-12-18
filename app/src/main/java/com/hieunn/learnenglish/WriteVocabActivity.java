@@ -189,7 +189,7 @@ public class WriteVocabActivity extends AppCompatActivity {
         }
         if (tvCorrectionHint != null) {
             tvCorrectionHint.setText("Hãy gõ lại để tiếp tục!");
-            tvCorrectionHint.setTextColor(0xFF4B5563);
+            tvCorrectionHint.setTextColor(ThemeManager.fg(tvCorrectionHint.getContext(), 0xFF4B5563));
         }
         btnSubmit.setText("Kiểm tra");
 
@@ -223,7 +223,7 @@ public class WriteVocabActivity extends AppCompatActivity {
             if (VocabItem.isAnswerMatching(answer, expected, currentWord.getPhonetic())) {
                 learningList.remove(0);
                 learningList.add(currentWord);
-                etAnswer.setBackgroundColor(0xFFD1FAE5);
+                etAnswer.setBackgroundColor(ThemeManager.bg(etAnswer.getContext(), 0xFFD1FAE5));
                 etAnswer.postDelayed(this::nextQuestion, 300);
             } else {
                 correctionAttempts++;
@@ -238,7 +238,7 @@ public class WriteVocabActivity extends AppCompatActivity {
                     }
                     if (tvCorrectionHint != null) {
                         tvCorrectionHint.setText(hint + "\n(Hoặc bấm \"Bỏ qua\" bên dưới để tiếp tục)");
-                        tvCorrectionHint.setTextColor(0xFFDC2626);
+                        tvCorrectionHint.setTextColor(ThemeManager.fg(tvCorrectionHint.getContext(), 0xFFDC2626));
                     }
                     if (btnSkipQuestion != null) {
                         btnSkipQuestion.setVisibility(View.VISIBLE);
@@ -253,7 +253,7 @@ public class WriteVocabActivity extends AppCompatActivity {
             learningList.remove(0);
             totalMastered++;
             LessonProgressManager.recordVocabAnswer(this, lessonId, true, totalMastered);
-            etAnswer.setBackgroundColor(0xFFD1FAE5);
+            etAnswer.setBackgroundColor(ThemeManager.bg(etAnswer.getContext(), 0xFFD1FAE5));
 
             EnglishExampleManager.ExampleSentence ex = (!isJapaneseSession && !currentWord.isJapanese())
                     ? EnglishExampleManager.getExample(this, expected)
@@ -265,7 +265,7 @@ public class WriteVocabActivity extends AppCompatActivity {
                 llFeedback.setVisibility(View.VISIBLE);
                 if (tvFeedbackHeader != null) {
                     tvFeedbackHeader.setText("✓ Chính xác!");
-                    tvFeedbackHeader.setTextColor(0xFF059669);
+                    tvFeedbackHeader.setTextColor(ThemeManager.fg(tvFeedbackHeader.getContext(), 0xFF059669));
                 }
                 tvCorrectAnswer.setText(expected);
                 tvWriteExample.setVisibility(View.VISIBLE);
@@ -287,7 +287,7 @@ public class WriteVocabActivity extends AppCompatActivity {
             llFeedback.setVisibility(View.VISIBLE);
             if (tvFeedbackHeader != null) {
                 tvFeedbackHeader.setText("Sai rồi. Đáp án đúng là:");
-                tvFeedbackHeader.setTextColor(0xFFDC2626);
+                tvFeedbackHeader.setTextColor(ThemeManager.fg(tvFeedbackHeader.getContext(), 0xFFDC2626));
             }
 
             String displayExpected = expected;
@@ -314,7 +314,7 @@ public class WriteVocabActivity extends AppCompatActivity {
             if (tvCorrectionHint != null) {
                 tvCorrectionHint.setVisibility(View.VISIBLE);
                 tvCorrectionHint.setText("Hãy gõ lại từ trên để tiếp tục!");
-                tvCorrectionHint.setTextColor(0xFF4B5563);
+                tvCorrectionHint.setTextColor(ThemeManager.fg(tvCorrectionHint.getContext(), 0xFF4B5563));
             }
             if (btnSkipQuestion != null) {
                 btnSkipQuestion.setVisibility(View.VISIBLE);
@@ -323,7 +323,7 @@ public class WriteVocabActivity extends AppCompatActivity {
             btnSubmit.setText("Tiếp tục (Chép lại từ)");
             etAnswer.setText("");
             etAnswer.setHint("Hãy chép lại từ trên");
-            etAnswer.setBackgroundColor(0xFFFEE2E2);
+            etAnswer.setBackgroundColor(ThemeManager.bg(etAnswer.getContext(), 0xFFFEE2E2));
         }
     }
 

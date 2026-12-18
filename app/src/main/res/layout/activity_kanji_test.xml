@@ -5,13 +5,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F8FAFC">
+    android:background="@color/surface_subtle">
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:paddingStart="12dp"
@@ -23,7 +23,7 @@
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_arrow_back"
-            android:tint="#1F2937" />
+            android:tint="@color/text_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -37,7 +37,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Kiểm tra Kanji"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold"
                 android:singleLine="true"
@@ -48,7 +48,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Câu 1 / 30"
-                android:textColor="#64748B"
+                android:textColor="@color/text_muted"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -96,7 +96,7 @@
                 android:layout_marginBottom="20dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="3dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/surface_card">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -139,7 +139,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="たんじょうびは 三月 五日 です。"
-                        android:textColor="#1E293B"
+                        android:textColor="@color/text_primary"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         android:lineSpacingExtra="4dp" />
@@ -150,7 +150,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Chọn cách đọc Hiragana đúng nhất cho phần Kanji gạch chân/in đậm:"
-                        android:textColor="#64748B"
+                        android:textColor="@color/text_muted"
                         android:textSize="13sp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -169,7 +169,7 @@
                     android:layout_marginBottom="12dp"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
-                    app:cardBackgroundColor="@android:color/white">
+                    app:cardBackgroundColor="@color/surface_card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -184,7 +184,7 @@
                             android:background="@drawable/bg_badge_gray"
                             android:gravity="center"
                             android:text="1"
-                            android:textColor="#475569"
+                            android:textColor="@color/text_secondary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -195,7 +195,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="14dp"
                             android:text="さんがつ／いつか"
-                            android:textColor="#1E293B"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
@@ -207,7 +207,7 @@
                     android:layout_marginBottom="12dp"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
-                    app:cardBackgroundColor="@android:color/white">
+                    app:cardBackgroundColor="@color/surface_card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -222,7 +222,7 @@
                             android:background="@drawable/bg_badge_gray"
                             android:gravity="center"
                             android:text="2"
-                            android:textColor="#475569"
+                            android:textColor="@color/text_secondary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -233,7 +233,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="14dp"
                             android:text="さんげつ／ごにち"
-                            android:textColor="#1E293B"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
@@ -245,7 +245,7 @@
                     android:layout_marginBottom="12dp"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
-                    app:cardBackgroundColor="@android:color/white">
+                    app:cardBackgroundColor="@color/surface_card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -260,7 +260,7 @@
                             android:background="@drawable/bg_badge_gray"
                             android:gravity="center"
                             android:text="3"
-                            android:textColor="#475569"
+                            android:textColor="@color/text_secondary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -271,7 +271,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="14dp"
                             android:text="さんがつ／ごじつ"
-                            android:textColor="#1E293B"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
@@ -283,7 +283,7 @@
                     android:layout_marginBottom="12dp"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="2dp"
-                    app:cardBackgroundColor="@android:color/white">
+                    app:cardBackgroundColor="@color/surface_card">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -298,7 +298,7 @@
                             android:background="@drawable/bg_badge_gray"
                             android:gravity="center"
                             android:text="4"
-                            android:textColor="#475569"
+                            android:textColor="@color/text_secondary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -309,7 +309,7 @@
                             android:layout_weight="1"
                             android:layout_marginStart="14dp"
                             android:text="さんげつ／いつつ"
-                            android:textColor="#1E293B"
+                            android:textColor="@color/text_primary"
                             android:textSize="16sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
@@ -322,7 +322,7 @@
         android:id="@+id/layoutBottomFeedback"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="8dp"
         android:orientation="vertical"
         android:padding="16dp"
@@ -333,7 +333,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Chính xác! 🎉"
-            android:textColor="#059669"
+            android:textColor="@color/accent_green"
             android:textSize="15sp"
             android:textStyle="bold"
             android:layout_marginBottom="12dp" />
@@ -371,7 +371,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="Hoàn thành bài kiểm tra!"
-            android:textColor="#1E293B"
+            android:textColor="@color/text_primary"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -391,7 +391,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Xuất sắc! Bạn đã nắm rất vững kiến thức Kanji!"
-            android:textColor="#64748B"
+            android:textColor="@color/text_muted"
             android:textSize="14sp"
             android:gravity="center" />
 
@@ -412,10 +412,10 @@
             android:layout_height="48dp"
             android:layout_marginTop="12dp"
             android:text="Quay về bài học"
-            android:textColor="#475569"
+            android:textColor="@color/text_secondary"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:backgroundTint="#E2E8F0" />
+            android:backgroundTint="@color/border_subtle" />
     </LinearLayout>
 
 </LinearLayout>

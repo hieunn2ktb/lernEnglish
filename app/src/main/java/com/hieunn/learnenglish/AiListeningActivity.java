@@ -916,7 +916,7 @@ public class AiListeningActivity extends AppCompatActivity {
     private void styleSmallChip(TextView chip, boolean selected) {
         if (chip == null) return;
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-        chip.setTextColor(selected ? 0xFFFFFFFF : 0xFF4B5563);
+        chip.setTextColor(ThemeManager.fg(chip.getContext(), selected ? 0xFFFFFFFF : 0xFF4B5563));
     }
 
     // ==================== CONTROLS & MODE SWITCHING ====================
@@ -948,9 +948,9 @@ public class AiListeningActivity extends AppCompatActivity {
     private void updateLanguageUI() {
         boolean isEn = "en".equals(currentLang);
         btnLangEn.setBackgroundResource(isEn ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-        btnLangEn.setTextColor(isEn ? 0xFFFFFFFF : 0xFF4B5563);
+        btnLangEn.setTextColor(ThemeManager.fg(btnLangEn.getContext(), isEn ? 0xFFFFFFFF : 0xFF4B5563));
         btnLangJa.setBackgroundResource(!isEn ? R.drawable.bg_chip_selected : R.drawable.bg_chip_unselected);
-        btnLangJa.setTextColor(!isEn ? 0xFFFFFFFF : 0xFF4B5563);
+        btnLangJa.setTextColor(ThemeManager.fg(btnLangJa.getContext(), !isEn ? 0xFFFFFFFF : 0xFF4B5563));
 
         etDictInput.setHint(isEn
                 ? "Nhập câu tiếng Anh bạn nghe được..."
@@ -1384,7 +1384,7 @@ public class AiListeningActivity extends AppCompatActivity {
         TextView tip = new TextView(this);
         tip.setText("💡 Chạm vào từng câu bên dưới để nghe lại riêng câu đó:");
         tip.setTextSize(11);
-        tip.setTextColor(0xFF6B7280);
+        tip.setTextColor(ThemeManager.fg(tip.getContext(), 0xFF6B7280));
         tip.setPadding(0, 0, 0, (int) (6 * density));
         layoutTranscriptContainer.addView(tip);
 
@@ -1396,7 +1396,7 @@ public class AiListeningActivity extends AppCompatActivity {
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(pad, pad, pad, pad);
             boolean isActive = (isPlayingSequence && playingLineIndex == i);
-            row.setBackgroundColor(isActive ? 0xFFE0F2FE : 0xFFFFFFFF);
+            row.setBackgroundColor(ThemeManager.bg(row.getContext(), isActive ? 0xFFE0F2FE : 0xFFFFFFFF));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             lp.bottomMargin = (int) (6 * density);
@@ -1406,7 +1406,7 @@ public class AiListeningActivity extends AppCompatActivity {
             String label = line.speaker.isEmpty() ? ("🔊 " + line.text) : ("🔊 " + line.speaker + ": " + line.text);
             tvLine.setText(label);
             tvLine.setTextSize(14);
-            tvLine.setTextColor(isActive ? 0xFF0369A1 : 0xFF1F2937);
+            tvLine.setTextColor(ThemeManager.fg(tvLine.getContext(), isActive ? 0xFF0369A1 : 0xFF1F2937));
             if (isActive) tvLine.setTypeface(null, Typeface.BOLD);
             row.addView(tvLine);
 
@@ -1414,7 +1414,7 @@ public class AiListeningActivity extends AppCompatActivity {
                 TextView tvTr = new TextView(this);
                 tvTr.setText("🇻🇳 " + line.translation);
                 tvTr.setTextSize(12);
-                tvTr.setTextColor(0xFF4B5563);
+                tvTr.setTextColor(ThemeManager.fg(tvTr.getContext(), 0xFF4B5563));
                 tvTr.setPadding(0, (int) (3 * density), 0, 0);
                 row.addView(tvTr);
             }
@@ -1447,7 +1447,7 @@ public class AiListeningActivity extends AppCompatActivity {
 
             TextView tvQ = new TextView(this);
             tvQ.setText("Câu " + (qIdx + 1) + ": " + q.question);
-            tvQ.setTextColor(0xFF1F2937);
+            tvQ.setTextColor(ThemeManager.fg(tvQ.getContext(), 0xFF1F2937));
             tvQ.setTextSize(14);
             tvQ.setTypeface(null, Typeface.BOLD);
             tvQ.setPadding(0, 0, 0, (int) (8 * density));
@@ -1470,23 +1470,23 @@ public class AiListeningActivity extends AppCompatActivity {
                 if (compGraded) {
                     if (oIdx == q.correctIndex) {
                         tvOpt.setBackgroundResource(R.drawable.bg_badge_green);
-                        tvOpt.setTextColor(0xFF065F46);
+                        tvOpt.setTextColor(ThemeManager.fg(tvOpt.getContext(), 0xFF065F46));
                         tvOpt.setTypeface(null, Typeface.BOLD);
                     } else if (oIdx == q.selectedIndex) {
                         tvOpt.setBackgroundResource(R.drawable.bg_badge_red);
-                        tvOpt.setTextColor(0xFF991B1B);
+                        tvOpt.setTextColor(ThemeManager.fg(tvOpt.getContext(), 0xFF991B1B));
                     } else {
                         tvOpt.setBackgroundResource(R.drawable.bg_option_outline);
-                        tvOpt.setTextColor(0xFF6B7280);
+                        tvOpt.setTextColor(ThemeManager.fg(tvOpt.getContext(), 0xFF6B7280));
                     }
                 } else {
                     if (oIdx == q.selectedIndex) {
                         tvOpt.setBackgroundResource(R.drawable.bg_badge_blue);
-                        tvOpt.setTextColor(0xFF1D4ED8);
+                        tvOpt.setTextColor(ThemeManager.fg(tvOpt.getContext(), 0xFF1D4ED8));
                         tvOpt.setTypeface(null, Typeface.BOLD);
                     } else {
                         tvOpt.setBackgroundResource(R.drawable.bg_option_outline);
-                        tvOpt.setTextColor(0xFF374151);
+                        tvOpt.setTextColor(ThemeManager.fg(tvOpt.getContext(), 0xFF374151));
                     }
                     tvOpt.setOnClickListener(v -> {
                         q.selectedIndex = optIdx;
@@ -1500,7 +1500,7 @@ public class AiListeningActivity extends AppCompatActivity {
                 TextView tvExp = new TextView(this);
                 tvExp.setText("💡 Giải thích: " + q.explanation);
                 tvExp.setTextSize(12);
-                tvExp.setTextColor(0xFF92400E);
+                tvExp.setTextColor(ThemeManager.fg(tvExp.getContext(), 0xFF92400E));
                 tvExp.setBackgroundResource(R.drawable.bg_feedback_box);
                 tvExp.setPadding((int) (10 * density), (int) (8 * density), (int) (10 * density), (int) (8 * density));
                 LinearLayout.LayoutParams expLp = new LinearLayout.LayoutParams(
@@ -1534,7 +1534,7 @@ public class AiListeningActivity extends AppCompatActivity {
         tvCompScoreBanner.setVisibility(View.VISIBLE);
         tvCompScoreBanner.setText("🎉 Kết quả nghe hiểu: " + scoreLabel);
         tvCompScoreBanner.setBackgroundResource(percent >= 70 ? R.drawable.bg_badge_green : R.drawable.bg_feedback_box);
-        tvCompScoreBanner.setTextColor(percent >= 70 ? 0xFF065F46 : 0xFF92400E);
+        tvCompScoreBanner.setTextColor(ThemeManager.fg(tvCompScoreBanner.getContext(), percent >= 70 ? 0xFF065F46 : 0xFF92400E));
 
         btnCheckCompAnswers.setEnabled(false);
         btnCheckCompAnswers.setText("Đã chấm • " + scoreLabel);
@@ -1669,7 +1669,7 @@ public class AiListeningActivity extends AppCompatActivity {
 
         item.passed = accuracy >= 85;
         tvDictAccuracy.setText((item.passed ? "🎉 Chính xác: " : "📝 Độ khớp: ") + accuracy + "%");
-        tvDictAccuracy.setTextColor(item.passed ? 0xFF047857 : 0xFFB45309);
+        tvDictAccuracy.setTextColor(ThemeManager.fg(tvDictAccuracy.getContext(), item.passed ? 0xFF047857 : 0xFFB45309));
         tvDictDiff.setText(diffBuilder);
         tvDictTranslation.setText(item.translation.isEmpty() ? "" : ("🇻🇳 " + item.translation));
         btnDictNextAfterCheck.setText(dictIndex < dictationItems.size() - 1 ? "Câu tiếp theo →" : "✅ Hoàn thành bài chép");
@@ -1797,10 +1797,10 @@ public class AiListeningActivity extends AppCompatActivity {
 
         if (item.passed) {
             tvFillStatus.setText("✅ Chính xác! Từ cần điền: " + item.missingWord);
-            tvFillStatus.setTextColor(0xFF047857);
+            tvFillStatus.setTextColor(ThemeManager.fg(tvFillStatus.getContext(), 0xFF047857));
         } else {
             tvFillStatus.setText("❌ Chưa khớp • Đáp án đúng: " + item.missingWord);
-            tvFillStatus.setTextColor(0xFFDC2626);
+            tvFillStatus.setTextColor(ThemeManager.fg(tvFillStatus.getContext(), 0xFFDC2626));
         }
         tvFillFullSentence.setText("🔊 " + item.fullText);
         tvFillTranslation.setText(item.translation.isEmpty() ? "" : ("🇻🇳 " + item.translation));
@@ -1908,7 +1908,7 @@ public class AiListeningActivity extends AppCompatActivity {
             chip.setTextSize(12);
             chip.setTypeface(null, Typeface.BOLD);
             chip.setBackgroundResource(inExercise ? R.drawable.bg_badge_green : R.drawable.bg_badge_blue);
-            chip.setTextColor(inExercise ? 0xFF065F46 : 0xFF0369A1);
+            chip.setTextColor(ThemeManager.fg(chip.getContext(), inExercise ? 0xFF065F46 : 0xFF0369A1));
             chip.setPadding(pH, pV, pH, pV);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);

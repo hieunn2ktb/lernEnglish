@@ -1,5 +1,7 @@
 package com.hieunn.learnenglish.beginner;
 
+
+import com.hieunn.learnenglish.ThemeManager;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -111,7 +113,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
                 chip.setTextColor(0xFFFFFFFF);
             } else {
                 chip.setBackgroundResource(R.drawable.bg_card_rounded);
-                chip.setTextColor(0xFF4B5563);
+                chip.setTextColor(ThemeManager.fg(chip.getContext(), 0xFF4B5563));
             }
             chip.setOnClickListener(v -> {
                 stopAllAudio();
@@ -140,7 +142,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
         tvGuide.setText("🎧 Cách luyện Shadowing: Nghe chậm 2 lần → Nghe chuẩn 2 lần → Đọc nhại theo đúng nhịp chữ IN HOA → Ghi âm nghe lại so sánh!");
         tvGuide.setTextColor(0xFF5B21B6);
         tvGuide.setTextSize(12);
-        tvGuide.setBackgroundColor(0xFFF5F3FF);
+        tvGuide.setBackgroundColor(ThemeManager.bg(tvGuide.getContext(), 0xFFF5F3FF));
         tvGuide.setPadding(dp(12), dp(10), dp(12), dp(10));
         LinearLayout.LayoutParams lpG = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -156,7 +158,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
         card.setLayoutParams(lpC);
         card.setRadius(dp(16));
         card.setCardElevation(dp(3));
-        card.setCardBackgroundColor(done ? 0xFFF0FDF4 : 0xFFFFFFFF);
+        card.setCardBackgroundColor(ThemeManager.bg(card.getContext(), done ? 0xFFF0FDF4 : 0xFFFFFFFF));
 
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -167,14 +169,14 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
         tvCount.setText("Câu " + (sentenceIdx + 1) + " / " + set.sentences.size() + (done ? "  •  ✓ Đã đạt" : ""));
         tvCount.setTextSize(12);
         tvCount.setTypeface(null, Typeface.BOLD);
-        tvCount.setTextColor(done ? 0xFF059669 : 0xFF6B7280);
+        tvCount.setTextColor(ThemeManager.fg(tvCount.getContext(), done ? 0xFF059669 : 0xFF6B7280));
         box.addView(tvCount);
 
         TextView tvEn = new TextView(this);
         tvEn.setText("\"" + cur.en + "\"");
         tvEn.setTextSize(24);
         tvEn.setTypeface(null, Typeface.BOLD);
-        tvEn.setTextColor(0xFF111827);
+        tvEn.setTextColor(ThemeManager.fg(tvEn.getContext(), 0xFF111827));
         tvEn.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams lpEn = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -187,7 +189,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
             tvRhythm.setText("Nhịp nhấn: " + cur.rhythm);
             tvRhythm.setTextSize(13);
             tvRhythm.setTypeface(null, Typeface.BOLD);
-            tvRhythm.setTextColor(0xFF7C3AED);
+            tvRhythm.setTextColor(ThemeManager.fg(tvRhythm.getContext(), 0xFF7C3AED));
             tvRhythm.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams lpR = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -199,7 +201,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
         TextView tvVi = new TextView(this);
         tvVi.setText("↳ " + cur.vi);
         tvVi.setTextSize(15);
-        tvVi.setTextColor(0xFF4B5563);
+        tvVi.setTextColor(ThemeManager.fg(tvVi.getContext(), 0xFF4B5563));
         tvVi.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams lpV = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -246,7 +248,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
         recCard.setLayoutParams(lpRc);
         recCard.setRadius(dp(16));
         recCard.setCardElevation(dp(2));
-        recCard.setCardBackgroundColor(0xFFFFFFFF);
+        recCard.setCardBackgroundColor(ThemeManager.bg(recCard.getContext(), 0xFFFFFFFF));
 
         LinearLayout recBox = new LinearLayout(this);
         recBox.setOrientation(LinearLayout.VERTICAL);
@@ -256,7 +258,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
         tvRecTitle.setText("🎙️ Bước 2: Nhại lại & kiểm tra giọng của bạn");
         tvRecTitle.setTextSize(14);
         tvRecTitle.setTypeface(null, Typeface.BOLD);
-        tvRecTitle.setTextColor(0xFF1F2937);
+        tvRecTitle.setTextColor(ThemeManager.fg(tvRecTitle.getContext(), 0xFF1F2937));
         recBox.addView(tvRecTitle);
 
         LinearLayout recBtns = new LinearLayout(this);
@@ -297,7 +299,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
 
         TextView tvScoreResult = new TextView(this);
         tvScoreResult.setTextSize(13);
-        tvScoreResult.setTextColor(0xFF4B5563);
+        tvScoreResult.setTextColor(ThemeManager.fg(tvScoreResult.getContext(), 0xFF4B5563));
         LinearLayout.LayoutParams lpSr = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpSr.topMargin = dp(8);
@@ -333,8 +335,8 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
 
         TextView tvAiBox = new TextView(this);
         tvAiBox.setTextSize(12);
-        tvAiBox.setTextColor(0xFF1E3A8A);
-        tvAiBox.setBackgroundColor(0xFFEEF2FF);
+        tvAiBox.setTextColor(ThemeManager.fg(tvAiBox.getContext(), 0xFF1E3A8A));
+        tvAiBox.setBackgroundColor(ThemeManager.bg(tvAiBox.getContext(), 0xFFEEF2FF));
         tvAiBox.setPadding(dp(10), dp(8), dp(10), dp(8));
         tvAiBox.setVisibility(View.GONE);
         LinearLayout.LayoutParams lpAb = new LinearLayout.LayoutParams(
@@ -390,14 +392,14 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
                 if (startRecording()) {
                     btnRec.setText("⏹️ Dừng ghi");
                     btnReplay.setEnabled(false);
-                    tvScoreResult.setTextColor(0xFFDC2626);
+                    tvScoreResult.setTextColor(ThemeManager.fg(tvScoreResult.getContext(), 0xFFDC2626));
                     tvScoreResult.setText("● Đang ghi âm... Hãy đọc nhại lại câu trên rồi bấm Dừng.");
                 }
             } else {
                 stopRecording();
                 btnRec.setText("🎙️ Ghi âm lại");
                 btnReplay.setEnabled(lastRecFile != null && lastRecFile.exists());
-                tvScoreResult.setTextColor(0xFF059669);
+                tvScoreResult.setTextColor(ThemeManager.fg(tvScoreResult.getContext(), 0xFF059669));
                 tvScoreResult.setText("✓ Đã ghi xong! Bấm 'Nghe lại giọng tôi' rồi bấm 'Nghe chuẩn' để so sánh nhịp nhấn.");
             }
         });
@@ -526,7 +528,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
         }
         destroyRecognizer();
         speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
-        tvResult.setTextColor(0xFF2563EB);
+        tvResult.setTextColor(ThemeManager.fg(tvResult.getContext(), 0xFF2563EB));
         tvResult.setText("🎙️ Đang nghe... Hãy đọc to: \"" + targetSentence + "\"");
         btnScore.setEnabled(false);
 
@@ -542,7 +544,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
             @Override
             public void onError(int error) {
                 btnScore.setEnabled(true);
-                tvResult.setTextColor(0xFFDC2626);
+                tvResult.setTextColor(ThemeManager.fg(tvResult.getContext(), 0xFFDC2626));
                 tvResult.setText("Chưa nghe rõ. Hãy bấm thử lại và đọc rõ từng từ nhé!");
             }
 
@@ -551,7 +553,7 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
                 btnScore.setEnabled(true);
                 ArrayList<String> matches = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                 if (matches == null || matches.isEmpty()) {
-                    tvResult.setTextColor(0xFFDC2626);
+                    tvResult.setTextColor(ThemeManager.fg(tvResult.getContext(), 0xFFDC2626));
                     tvResult.setText("Không nhận diện được câu nói. Hãy thử lại!");
                     return;
                 }
@@ -568,10 +570,10 @@ public class BeginnerShadowingActivity extends AppCompatActivity {
                 if (bestPercent >= 70) {
                     BeginnerProgressManager.markShadowingDone(BeginnerShadowingActivity.this, targetSentence);
                     renderTabs();
-                    tvResult.setTextColor(0xFF059669);
+                    tvResult.setTextColor(ThemeManager.fg(tvResult.getContext(), 0xFF059669));
                     tvResult.setText("🎉 Tuyệt vời (" + bestPercent + "% khớp)! Máy nghe: \"" + bestHeard + "\" — Đã đánh dấu Hoàn thành ✓");
                 } else {
-                    tvResult.setTextColor(0xFFD97706);
+                    tvResult.setTextColor(ThemeManager.fg(tvResult.getContext(), 0xFFD97706));
                     tvResult.setText("💡 Khớp " + bestPercent + "%. Máy nghe: \"" + bestHeard + "\". Hãy bấm Nghe chậm rồi thử lại nhé!");
                 }
             }

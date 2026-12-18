@@ -1,5 +1,7 @@
 package com.hieunn.learnenglish.beginner;
 
+
+import com.hieunn.learnenglish.ThemeManager;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -67,9 +69,9 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
 
         TextView tvNote = new TextView(this);
         tvNote.setText("💡 Quy tắc vàng: Đừng học ngữ pháp phức tạp ngay từ đầu! Chỉ cần thuộc và ghép nhuần nhuyễn 12 mẫu câu siêu ngắn này là bạn đã nói được hầu hết tình huống cơ bản.");
-        tvNote.setTextColor(0xFF92400E);
+        tvNote.setTextColor(ThemeManager.fg(tvNote.getContext(), 0xFF92400E));
         tvNote.setTextSize(12);
-        tvNote.setBackgroundColor(0xFFFEF3C7);
+        tvNote.setBackgroundColor(ThemeManager.bg(tvNote.getContext(), 0xFFFEF3C7));
         tvNote.setPadding(dp(12), dp(10), dp(12), dp(10));
         LinearLayout.LayoutParams lpN = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -88,7 +90,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
             card.setLayoutParams(lp);
             card.setRadius(dp(14));
             card.setCardElevation(dp(2));
-            card.setCardBackgroundColor(done ? 0xFFF0FDF4 : 0xFFFFFFFF);
+            card.setCardBackgroundColor(ThemeManager.bg(card.getContext(), done ? 0xFFF0FDF4 : 0xFFFFFFFF));
 
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
@@ -100,8 +102,8 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
             badge.setTextSize(15);
             badge.setTypeface(null, Typeface.BOLD);
             badge.setGravity(Gravity.CENTER);
-            badge.setTextColor(done ? 0xFF059669 : 0xFFD97706);
-            badge.setBackgroundColor(done ? 0xFFD1FAE5 : 0xFFFEF3C7);
+            badge.setTextColor(ThemeManager.fg(badge.getContext(), done ? 0xFF059669 : 0xFFD97706));
+            badge.setBackgroundColor(ThemeManager.bg(badge.getContext(), done ? 0xFFD1FAE5 : 0xFFFEF3C7));
             badge.setLayoutParams(new LinearLayout.LayoutParams(dp(40), dp(40)));
             row.addView(badge);
 
@@ -115,20 +117,20 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
             tvPat.setText(p.pattern);
             tvPat.setTextSize(16);
             tvPat.setTypeface(null, Typeface.BOLD);
-            tvPat.setTextColor(0xFF111827);
+            tvPat.setTextColor(ThemeManager.fg(tvPat.getContext(), 0xFF111827));
             info.addView(tvPat);
 
             TextView tvMean = new TextView(this);
             tvMean.setText(p.meaningVi);
             tvMean.setTextSize(13);
-            tvMean.setTextColor(0xFF4B5563);
+            tvMean.setTextColor(ThemeManager.fg(tvMean.getContext(), 0xFF4B5563));
             info.addView(tvMean);
 
             if (!p.examples.isEmpty()) {
                 TextView tvEx = new TextView(this);
                 tvEx.setText("VD: \"" + p.examples.get(0).en + "\"");
                 tvEx.setTextSize(12);
-                tvEx.setTextColor(0xFF2563EB);
+                tvEx.setTextColor(ThemeManager.fg(tvEx.getContext(), 0xFF2563EB));
                 info.addView(tvEx);
             }
             row.addView(info);
@@ -137,7 +139,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
             tvArrow.setText("Luyện →");
             tvArrow.setTextSize(12);
             tvArrow.setTypeface(null, Typeface.BOLD);
-            tvArrow.setTextColor(0xFF2563EB);
+            tvArrow.setTextColor(ThemeManager.fg(tvArrow.getContext(), 0xFF2563EB));
             row.addView(tvArrow);
 
             card.addView(row);
@@ -157,20 +159,20 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
         // Formula box
         LinearLayout fBox = new LinearLayout(this);
         fBox.setOrientation(LinearLayout.VERTICAL);
-        fBox.setBackgroundColor(0xFFEFF6FF);
+        fBox.setBackgroundColor(ThemeManager.bg(fBox.getContext(), 0xFFEFF6FF));
         fBox.setPadding(dp(12), dp(12), dp(12), dp(12));
 
         TextView tvF = new TextView(this);
         tvF.setText("📐 Công thức: " + p.formula);
         tvF.setTextSize(14);
         tvF.setTypeface(null, Typeface.BOLD);
-        tvF.setTextColor(0xFF1E3A8A);
+        tvF.setTextColor(ThemeManager.fg(tvF.getContext(), 0xFF1E3A8A));
         fBox.addView(tvF);
 
         TextView tvTip = new TextView(this);
         tvTip.setText("💡 " + p.tip);
         tvTip.setTextSize(12);
-        tvTip.setTextColor(0xFF374151);
+        tvTip.setTextColor(ThemeManager.fg(tvTip.getContext(), 0xFF374151));
         LinearLayout.LayoutParams lpT = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpT.topMargin = dp(4);
@@ -183,7 +185,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
         tvExTitle.setText("🔊 Câu mẫu (chạm để nghe giọng người thật):");
         tvExTitle.setTextSize(13);
         tvExTitle.setTypeface(null, Typeface.BOLD);
-        tvExTitle.setTextColor(0xFF1F2937);
+        tvExTitle.setTextColor(ThemeManager.fg(tvExTitle.getContext(), 0xFF1F2937));
         LinearLayout.LayoutParams lpEh = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpEh.topMargin = dp(12);
@@ -195,7 +197,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
             TextView tv = new TextView(this);
             tv.setText("🔊 " + ex.en + "\n     ↳ " + ex.vi);
             tv.setTextSize(13);
-            tv.setTextColor(0xFF111827);
+            tv.setTextColor(ThemeManager.fg(tv.getContext(), 0xFF111827));
             tv.setBackgroundResource(R.drawable.bg_card_rounded);
             tv.setPadding(dp(12), dp(8), dp(12), dp(8));
             LinearLayout.LayoutParams lpE = new LinearLayout.LayoutParams(
@@ -212,7 +214,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
             tvQuizHeader.setText("🧩 Thực hành ghép câu (bấm lần lượt các từ):");
             tvQuizHeader.setTextSize(13);
             tvQuizHeader.setTypeface(null, Typeface.BOLD);
-            tvQuizHeader.setTextColor(0xFF1F2937);
+            tvQuizHeader.setTextColor(ThemeManager.fg(tvQuizHeader.getContext(), 0xFF1F2937));
             LinearLayout.LayoutParams lpQh = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             lpQh.topMargin = dp(12);
@@ -222,7 +224,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
 
             LinearLayout quizBox = new LinearLayout(this);
             quizBox.setOrientation(LinearLayout.VERTICAL);
-            quizBox.setBackgroundColor(0xFFF9FAFB);
+            quizBox.setBackgroundColor(ThemeManager.bg(quizBox.getContext(), 0xFFF9FAFB));
             quizBox.setPadding(dp(12), dp(12), dp(12), dp(12));
             root.addView(quizBox);
 
@@ -235,7 +237,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
         tvOwnHeader.setText("✍️ Tự gõ 1 câu của riêng bạn để AI chấm, sửa & đọc mẫu:");
         tvOwnHeader.setTextSize(12);
         tvOwnHeader.setTypeface(null, Typeface.BOLD);
-        tvOwnHeader.setTextColor(0xFF374151);
+        tvOwnHeader.setTextColor(ThemeManager.fg(tvOwnHeader.getContext(), 0xFF374151));
         LinearLayout.LayoutParams lpOh = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lpOh.topMargin = dp(12);
@@ -307,8 +309,8 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
             btnAiGrade.setEnabled(false);
             btnAiGrade.setText("✨ Đang chấm...");
             tvAiGradeResult.setVisibility(View.VISIBLE);
-            tvAiGradeResult.setBackgroundColor(0xFFEEF2FF);
-            tvAiGradeResult.setTextColor(0xFF1E3A8A);
+            tvAiGradeResult.setBackgroundColor(ThemeManager.bg(tvAiGradeResult.getContext(), 0xFFEEF2FF));
+            tvAiGradeResult.setTextColor(ThemeManager.fg(tvAiGradeResult.getContext(), 0xFF1E3A8A));
             tvAiGradeResult.setText("✨ Gia sư AI đang kiểm tra câu của bạn...");
 
             String prompt = "Người mới học tiếng Anh từ số 0 đang luyện mẫu câu \"" + p.pattern + "\" (" + p.meaningVi + ").\n"
@@ -339,8 +341,8 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
                                 String vi = obj.optString("vietnamese", "").trim();
                                 String exp = obj.optString("explanation", "").trim();
 
-                                tvAiGradeResult.setBackgroundColor(ok ? 0xFFECFDF5 : 0xFFFFFBEB);
-                                tvAiGradeResult.setTextColor(ok ? 0xFF065F46 : 0xFF92400E);
+                                tvAiGradeResult.setBackgroundColor(ThemeManager.bg(tvAiGradeResult.getContext(), ok ? 0xFFECFDF5 : 0xFFFFFBEB));
+                                tvAiGradeResult.setTextColor(ThemeManager.fg(tvAiGradeResult.getContext(), ok ? 0xFF065F46 : 0xFF92400E));
                                 tvAiGradeResult.setText((ok ? "🎉 Chuẩn rồi!\n" : "✏️ Sửa nhẹ cho tự nhiên hơn:\n")
                                         + "🔊 \"" + corrected + "\""
                                         + (vi.isEmpty() ? "" : "\n↳ " + vi)
@@ -361,8 +363,8 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
                             if (isFinishing()) return;
                             btnAiGrade.setEnabled(true);
                             btnAiGrade.setText("✨ AI chấm & sửa câu");
-                            tvAiGradeResult.setBackgroundColor(0xFFFEF2F2);
-                            tvAiGradeResult.setTextColor(0xFF991B1B);
+                            tvAiGradeResult.setBackgroundColor(ThemeManager.bg(tvAiGradeResult.getContext(), 0xFFFEF2F2));
+                            tvAiGradeResult.setTextColor(ThemeManager.fg(tvAiGradeResult.getContext(), 0xFF991B1B));
                             tvAiGradeResult.setText("⚠️ " + errorMessage);
                         }
                     }
@@ -391,7 +393,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
             renderList();
             TextView tvDone = new TextView(this);
             tvDone.setText("🎉 Tuyệt vời! Bạn đã ghép đúng tất cả " + p.quizzes.size() + " câu mẫu này!");
-            tvDone.setTextColor(0xFF059669);
+            tvDone.setTextColor(ThemeManager.fg(tvDone.getContext(), 0xFF059669));
             tvDone.setTextSize(13);
             tvDone.setTypeface(null, Typeface.BOLD);
             quizBox.addView(tvDone);
@@ -403,15 +405,15 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
         tvPrompt.setText("Câu " + (qIdx[0] + 1) + "/" + p.quizzes.size() + ": \"" + q.vi + "\"");
         tvPrompt.setTextSize(13);
         tvPrompt.setTypeface(null, Typeface.BOLD);
-        tvPrompt.setTextColor(0xFF111827);
+        tvPrompt.setTextColor(ThemeManager.fg(tvPrompt.getContext(), 0xFF111827));
         quizBox.addView(tvPrompt);
 
         TextView tvBuilt = new TextView(this);
         tvBuilt.setText("(Chạm các từ bên dưới để ghép câu...)");
         tvBuilt.setTextSize(15);
         tvBuilt.setTypeface(null, Typeface.BOLD);
-        tvBuilt.setTextColor(0xFF2563EB);
-        tvBuilt.setBackgroundColor(0xFFFFFFFF);
+        tvBuilt.setTextColor(ThemeManager.fg(tvBuilt.getContext(), 0xFF2563EB));
+        tvBuilt.setBackgroundColor(ThemeManager.bg(tvBuilt.getContext(), 0xFFFFFFFF));
         tvBuilt.setPadding(dp(10), dp(10), dp(10), dp(10));
         LinearLayout.LayoutParams lpB = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -459,7 +461,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
                     chip.setTextSize(13);
                     chip.setTypeface(null, Typeface.BOLD);
                     chip.setGravity(Gravity.CENTER);
-                    chip.setTextColor(0xFF1F2937);
+                    chip.setTextColor(ThemeManager.fg(chip.getContext(), 0xFF1F2937));
                     chip.setBackgroundResource(R.drawable.bg_card_rounded);
                     chip.setPadding(dp(10), dp(8), dp(10), dp(8));
                     LinearLayout.LayoutParams lpC = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -473,7 +475,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
                         tvBuilt.setText(joined);
                         if (shuffled.isEmpty()) {
                             if (joined.equalsIgnoreCase(q.answer)) {
-                                tvFeedback.setTextColor(0xFF059669);
+                                tvFeedback.setTextColor(ThemeManager.fg(tvFeedback.getContext(), 0xFF059669));
                                 tvFeedback.setText("✓ Chính xác! " + q.answer);
                                 NaturalVoicePlayer.speak(BeginnerPatternsActivity.this, q.answer, "en", 0.92f);
                                 quizBox.postDelayed(() -> {
@@ -481,7 +483,7 @@ public class BeginnerPatternsActivity extends AppCompatActivity {
                                     renderInteractiveQuiz(p, quizBox, qIdx);
                                 }, 1000);
                             } else {
-                                tvFeedback.setTextColor(0xFFDC2626);
+                                tvFeedback.setTextColor(ThemeManager.fg(tvFeedback.getContext(), 0xFFDC2626));
                                 tvFeedback.setText("✗ Chưa đúng thứ tự! Đáp án: \"" + q.answer + "\". Bấm Đặt lại để thử lại nhé.");
                             }
                         }

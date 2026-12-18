@@ -3,14 +3,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3F4F6">
+    android:background="@color/bg_screen">
 
     <!-- Header -->
     <RelativeLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@android:color/white"
+        android:background="@color/surface_card"
         android:elevation="2dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp">
@@ -22,7 +22,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_close"
-            android:tint="#1F2937" />
+            android:tint="@color/text_primary" />
 
         <TextView
             android:id="@+id/tvQuestionCount"
@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:text="1 / 10"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -74,13 +74,13 @@
             android:src="@drawable/ic_keyboard"
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="16dp" 
-            android:tint="#9CA3AF"/>
+            android:tint="@color/text_hint"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Định nghĩa"
-            android:textColor="#9CA3AF"
+            android:textColor="@color/text_hint"
             android:textSize="16sp" />
 
         <TextView
@@ -89,7 +89,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Khoanh tròn"
-            android:textColor="#1F2937"
+            android:textColor="@color/text_primary"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -157,7 +157,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Sai rồi. Đáp án đúng là:"
-                android:textColor="#DC2626"
+                android:textColor="@color/accent_red"
                 android:textSize="14sp"
                 android:textStyle="bold" />
             <TextView
@@ -165,7 +165,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Word"
-                android:textColor="#059669"
+                android:textColor="@color/accent_green"
                 android:textSize="20sp"
                 android:textStyle="bold" />
             <TextView
@@ -173,9 +173,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#EEF2FF"
+                android:background="@color/surface_tint_indigo"
                 android:padding="10dp"
-                android:textColor="#1E3A8A"
+                android:textColor="@color/accent_blue_dark"
                 android:textSize="13sp"
                 android:lineSpacingExtra="2dp"
                 android:visibility="gone" />
@@ -185,7 +185,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Hãy gõ lại để tiếp tục!"
-                android:textColor="#4B5563"
+                android:textColor="@color/text_secondary"
                 android:textSize="14sp" />
             <TextView
                 android:id="@+id/btnSkipQuestion"
@@ -193,7 +193,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Bỏ qua câu này để tiếp tục →"
-                android:textColor="#4F46E5"
+                android:textColor="@color/accent_indigo"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:paddingTop="6dp"
